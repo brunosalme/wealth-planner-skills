@@ -1,47 +1,47 @@
-# Test Report — v5.7.0 Four-Bucket Cashflow System
+# Relatório de testes — v5.7.0, sistema de fluxo de caixa em quatro baldes
 
-**Date:** 2026-11-02 · **Branch:** `feat/four-bucket-v5.7` (from `main` @ `9eb67f9`) · **Interpreter:** Python 3.12 (local macOS), CI matrix 3.10–3.13 (ubuntu-latest)
+**Data:** 2026-11-02 · **Branch:** `feat/four-bucket-v5.7` (a partir de `main` @ `9eb67f9`) · **Interpretador:** Python 3.12 (macOS local), matriz de CI 3.10–3.13 (ubuntu-latest)
 
-**Scope disclaimer:** all fixtures are **synthetic**. These are offline structural/deterministic tests, NOT real host end-to-end runs, NOT licensed-planner review, NOT evidence of financial outcomes. Every assertion checks actual numbers or hard invariants; no keyword-only assertions.
+**Aviso de escopo:** todas as fixtures são **sintéticas**. São testes estruturais e determinísticos offline, **NÃO** execuções ponta a ponta em host real, **NÃO** revisão por planejador licenciado, **NÃO** evidência de resultados financeiros. Cada asserção verifica números reais ou invariantes rígidos; não há asserções baseadas apenas em palavras-chave.
 
-## 1. New suite — `tests/test_four_bucket_v57.py` (41 tests, 41 PASS)
+## 1. Nova suíte — `tests/test_four_bucket_v57.py` (41 testes, 41 PASS)
 
-| Class | Tests | What is actually asserted |
+| Classe | Testes | O que é efetivamente verificado |
 |---|---|---|
-| PersonaDifferentiationTests | 2 | Three personas (stable / family-with-debt / crossborder-ample-reserve) produce pairwise-different bucket shares; family ⇒ financial=0, crossborder ⇒ safety top-up=0 while investment>0; conservation holds for each |
-| StableSalaryTests | 2 | Exact amounts: floor 10200.00, safety 7400.00, social 2000.00, capability 2000.00, financial 1700.00, unallocated 1700.00; tax KNOWN_NET; stress coverage 1.96; status-quo viable |
-| VolatileIncomeTests | 4 | Band low/typical/high = 16000/23000/35000; 18% debt blocks financial investment and free social; extra repayment 6650.00; dependents ⇒ 9-month heuristic target (143100.00) vs user override 6 = USER_INPUT |
-| CrossborderTests | 3 | USD 1500 × 7.23 dated FX converted exactly once (allocatable 42845.00); ample reserve ⇒ zero top-up; goal earmark funded from existing assets, not re-saved |
-| DeficitTests | 1 | Status DEFICIT, gap 500.00, reserve draw 500.00, all other buckets 0, conservation holds on **funded** living (8000.00 of 8500.00 floor) |
-| UnknownDataTests | 4 | 2-month history ⇒ INSUFFICIENT_HISTORY, no scenario band, CONDITIONAL status, retention-rate claims rejected in unknowns; unknown tax ⇒ UNKNOWN_TAX_CONDITIONAL; missing safety cash ⇒ gap not computable; unreceived income excluded (allocatable 0.00, DEFICIT) |
-| FailClosedTests | 8 | Mixed currency without dated FX rejected; negative/NaN/Infinity amounts rejected; invalid month `2026-13` rejected; invalid `as_of` rejected; wrong schema_version rejected; missing required field rejected with field name; PF funds never count as safety cash |
-| OversubscriptionTests | 2 | Over-income reported pattern flagged UNSUSTAINABLE; engine output conserves exactly on all five plan fixtures (Σ buckets + funded living + unallocated = allocatable, Decimal equality) |
-| ReviewTests | 5 | REALLOCATION_NOT_NEW_SAVINGS + unexplained flags on the overspend fixture; positive month: net new savings 12500.00, transfers 3000.00 excluded, coverage 2.16; variance vs plan 5800.00; wrong plan version and missing actuals rejected |
-| BoundarySemanticsTests | 5 | Capability vs financial tracked separately; internal transfer excluded from savings math (net 13000.00 with 12000 transfer); debt service inside living exactly once (6400.00, allocatable still 31000.00); defensive < balanced social; markdown render shows all four buckets + conservation line |
-| StdinPrivacyTests | 1 | `--input -` result identical to file result |
-| NoFixedTemplateTests | 2 | Same income, different starting cash ⇒ safety 0 and higher financial (gap-driven, not ratio-driven); high-cost-debt priority inversion recorded |
-| ExitCodeContractTests | 1 | exit 0 = OK, 2 = DEFICIT, 3 = invalid input |
+| PersonaDifferentiationTests | 2 | Três perfis (estável / família com dívida / transfronteiriço com reserva ampla) geram percentuais dos baldes diferentes entre si; família ⇒ financeiro = 0, transfronteiriço ⇒ complemento de segurança = 0 enquanto o investimento é > 0; conservação vale em cada caso |
+| StableSalaryTests | 2 | Valores exatos: piso 10200,00, segurança 7400,00, social 2000,00, capacidade 2000,00, financeiro 1700,00, não alocado 1700,00; imposto KNOWN_NET; cobertura de estresse 1,96; status quo viável |
+| VolatileIncomeTests | 4 | Faixa baixa/típica/alta = 16000/23000/35000; dívida de 18% bloqueia investimento financeiro e social livre; amortização extra de 6650,00; dependentes ⇒ meta heurística de 9 meses (143100,00) versus substituição pelo usuário de 6 = USER_INPUT |
+| CrossborderTests | 3 | USD 1500 × 7,23 com câmbio datado convertido exatamente uma vez (alocável 42845,00); reserva ampla ⇒ complemento zero; reserva para meta financiada com ativos existentes, não poupada de novo |
+| DeficitTests | 1 | Status DEFICIT, lacuna de 500,00, saque da reserva de 500,00, todos os outros baldes 0, conservação vale com vida **financiada** (8000,00 de 8500,00 do piso) |
+| UnknownDataTests | 4 | Histórico de 2 meses ⇒ INSUFFICIENT_HISTORY, sem faixa de cenário, status CONDITIONAL, alegações de taxa de retenção recusadas nos desconhecidos; imposto desconhecido ⇒ UNKNOWN_TAX_CONDITIONAL; caixa de segurança ausente ⇒ lacuna não calculável; renda não recebida excluída (alocável 0,00, DEFICIT) |
+| FailClosedTests | 8 | Soma de moedas diferentes sem câmbio datado recusada; valores negativos, NaN e Infinity recusados; mês inválido `2026-13` recusado; `as_of` inválido recusado; `schema_version` errada recusada; campo obrigatório ausente recusado com o nome do campo; fundos simulados da PF nunca contam como caixa de segurança |
+| OversubscriptionTests | 2 | Padrão de excesso de renda declarada marcado como INSUSTENTÁVEL; a saída do motor conserva exatamente nas cinco fixtures de plano (Σ baldes + vida financiada + não alocado = alocável, igualdade em Decimal) |
+| ReviewTests | 5 | REALLOCATION_NOT_NEW_SAVINGS e flags de não explicado na fixture de gasto excessivo; mês positivo: novas poupanças líquidas de 12500,00, transferências de 3000,00 excluídas, cobertura 2,16; variação frente ao plano de 5800,00; versão de plano errada e realizados ausentes recusados |
+| BoundarySemanticsTests | 5 | Capacidade e financeiro acompanhados separadamente; transferência interna excluída do cálculo de poupança (líquido 13000,00 com transferência de 12000); serviço da dívida dentro da vida exatamente uma vez (6400,00, alocável continua 31000,00); defensivo < social equilibrado; a renderização em markdown mostra os quatro baldes e a linha de conservação |
+| StdinPrivacyTests | 1 | Resultado com `--input -` idêntico ao resultado com arquivo |
+| NoFixedTemplateTests | 2 | Mesma renda, caixa inicial diferente ⇒ segurança 0 e financeiro maior (guiado pela lacuna, não por proporção); inversão de prioridade de dívida de custo alto registrada |
+| ExitCodeContractTests | 1 | saída 0 = OK, 2 = DEFICIT, 3 = entrada inválida |
 
-**Regression-fix notes (honest record):** 3 initial test-side errors (2dp rounding expectations, one over-broad `assertNotIn`) were corrected in the tests, not the engine; the exit-code contract was *documented but unwired* in the first calculator draft and then implemented in the engine (`_die_exit` → 3, DEFICIT → 2) with CI and tests locking it.
+**Notas honestas de correção de regressão:** três erros iniciais nos próprios testes (expectativas de arredondamento de 2 casas e um `assertNotIn` amplo demais) foram corrigidos nos testes, não no motor. O contrato de códigos de saída estava *documentado mas não conectado* no primeiro rascunho da calculadora e foi então implementado no motor (`_die_exit` → 3, DEFICIT → 2), com CI e testes travando o comportamento.
 
-## 2. Smoke of all 8 fixtures (CLI, matches CI step)
+## 2. Smoke das 8 fixtures (CLI, equivalente ao passo do CI)
 
-- 4 positive plans exit 0 (three personas + two-months-only CONDITIONAL); review exits 0; deficit exits **2**; both invalid fixtures exit **3** with named errors (mixed-currency names the missing dated FX; amounts name `>= 0`/finite violations).
+- As 4 planilhas positivas saem com código 0 (três perfis + um de apenas dois meses, CONDITIONAL); a revisão sai com 0; o déficit sai com **2**; as duas fixtures inválidas saem com **3**, com erros nomeados (a soma de moedas diferentes aponta o câmbio datado ausente; os valores apontam violações de `>= 0`/finito).
 
-## 3. Regression — existing suites
+## 3. Regressão — suítes existentes
 
-- `tools/check_architecture.py --strict`: **PASS** (10/10 domains, 12/12 states, baseline SHA256 `552ac0ae…`, all v5.2→v5.7 gates including new four-bucket markers).
-- Full `tests/` + skill-internal unittest discovery and manifest verify: run in the release-gate step below (see §4) — **rerun before merge; results recorded here**.
-- Not modified: v5.3–v5.6 layers, memory system, legacy calculator; `SKILL_RELEASE='5.1.0'` compat assertion still passes unchanged.
+- `tools/check_architecture.py --strict`: **PASS** (10/10 domínios, 12/12 estados, SHA256 da linha de base `552ac0ae…`, todos os portões v5.2→v5.7, incluindo os novos marcadores de quatro baldes).
+- `tests/` completo + descoberta unittest interna da Skill e verificação do manifesto: executados no passo de portão de liberação abaixo (ver §4) — **repetir antes do merge; resultados registrados aqui**.
+- Não modificados: camadas v5.3–v5.6, sistema de memória, calculadora legada; a asserção de compatibilidade `SKILL_RELEASE='5.1.0'` continua passando sem alteração.
 
-## 4. Release gate (to be executed on the final commit before PR)
+## 4. Portão de liberação (a executar sobre o commit final, antes do PR)
 
-| Step | Command | Result |
+| Etapa | Comando | Resultado |
 |---|---|---|
-| Architecture | `python tools/check_architecture.py --strict` | **PASS** (10/10 domains, 12/12 states) |
-| Repo tests | `python -m unittest discover -s tests -p 'test_*.py' -q` | **341 tests OK** (skipped=4: pre-existing optional-`jsonschema` skips, unchanged from prior releases) |
-| Skill tests | `python -m unittest discover -s skills/personal-finance-planner/tests -p 'test_*.py' -q` | **46 tests OK** |
-| Manifest | `python tools/manifest.py --write && python tools/manifest.py --verify` | **PASS — 259 files** |
-| CI (GitHub) | matrix 3.10–3.13 incl. new v5.7 smoke step | **SUCCESS 4/4** on `80373c5` (first run `eeb8b5f` caught a stale MANIFEST digest — report edited after manifest write; fixed by rebuilding manifest, a real catch by CI) |
+| Arquitetura | `python tools/check_architecture.py --strict` | **PASS** (10/10 domínios, 12/12 estados) |
+| Testes do repositório | `python -m unittest discover -s tests -p 'test_*.py' -q` | **341 testes OK** (skipped=4: pulos opcionais preexistentes por falta de `jsonschema`, sem mudança em relação às versões anteriores) |
+| Testes da Skill | `python -m unittest discover -s skills/personal-finance-planner/tests -p 'test_*.py' -q` | **46 testes OK** |
+| Manifesto | `python tools/manifest.py --write && python tools/manifest.py --verify` | **PASS — 259 arquivos** |
+| CI (GitHub) | matriz 3.10–3.13 incluindo o novo passo de smoke da v5.7 | **SUCESSO 4/4** no commit `80373c5` (a primeira execução, em `eeb8b5f`, detectou um digest de MANIFEST desatualizado — o relatório foi editado depois de gerar o manifesto; corrigido reconstruindo o manifesto, uma detecção real do CI) |
 
-**NOT TESTED / NOT RUN:** authenticated Codex/Claude Code host E2E with private user data; Skill-vs-no-Skill budget-adherence A/B; licensed CFP review; live bank/broker integration and automated scheduling (both prohibited by design). Passing these tests is not proof of financial suitability or of behavioral improvement.
+**NÃO TESTADO / NÃO EXECUTADO:** execução ponta a ponta autenticada de Codex/Claude Code com dados privados do usuário; teste A/B de aderência a orçamento com e sem Skill; revisão por CFP licenciado; integração viva com banco ou corretora e agendamento automático (ambos proibidos por desenho). Passar nestes testes não é prova de adequação financeira nem de melhoria de comportamento.

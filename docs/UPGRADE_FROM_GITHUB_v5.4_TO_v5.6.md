@@ -1,10 +1,10 @@
-# 从 GitHub main v5.4 升级到本地候选 v5.6 的说明
+# Atualização da v5.4 da `main` do GitHub para a candidata local v5.6
 
-1. **先比较当前远端main提交。** 准备此包时GitHub `main` 为 `ae0f043f0e19ef49c8915fd2a53e324d10561245`，`SKILL.md`版本是v5.4.0。若已变化，请先进行实际代码差异合并，不要盲目覆盖。
-2. v5.6 基于**未推送v5.5开发候选**继续实现。所以从GitHub main v5.4升级，必须同时包含 v5.5资金归属纠错和v5.6 Master Plan，不能只复制一个最新SKILL.md。
-3. 推荐在单独分支上解压此完整仓库，保留 GitHub 上用户自定义的产品首页 `README.md`，并更新其版本与Master Plan入口；不要把技术型 README 覆盖成用户产品首页，除非自行决定。
-4. 安装到 Codex/Claude Code仅需 `skills/personal-finance-planner` 整个文件夹，而不是全部GitHub仓库。执行 `SKILL.md` 的版本必须在宿主实际上已加载，不可从README版本猜测。
-5. 在真实Git工作区运行：
+1. **Compare primeiro o commit atual da `main` remota.** Ao preparar este pacote, a `main` do GitHub estava em `ae0f043f0e19ef49c8915fd2a53e324d10561245`, com `SKILL.md` na versão v5.4.0. Se isso tiver mudado, faça primeiro a mesclagem das diferenças reais de código, sem sobrescrever às cegas.
+2. A v5.6 foi desenvolvida **a partir da candidata v5.5 ainda não enviada**. Portanto, ao atualizar a partir da v5.4 da `main` do GitHub, é preciso incluir ao mesmo tempo a correção de atribuição de recursos da v5.5 e o Master Plan da v5.6; não basta copiar apenas o `SKILL.md` mais recente.
+3. Recomenda-se descompactar este repositório completo em uma branch separada, preservar o `README.md` de página inicial do produto personalizado pelo usuário no GitHub e atualizar a versão e a entrada do Master Plan nele; não substitua o README técnico pelo README da página inicial do produto, a menos que você decida fazê-lo.
+4. Para instalar no Codex/Claude Code, basta a pasta inteira `skills/personal-finance-planner`, e não o repositório inteiro do GitHub. A versão de `SKILL.md` executada deve ser a que o host realmente carregou; não deduza a versão a partir do README.
+5. Execute no checkout real do Git:
 
 ```bash
 python tools/check_architecture.py --strict
@@ -14,5 +14,5 @@ python tools/manifest.py --write
 python tools/manifest.py --verify
 ```
 
-6. 检查 diff 和安全文件清单，只提交规范、脚本、模板和**合成案例**；不提交账号信息、密钥、私人记忆或客户真实财务报告。先发 PR，并填写 `docs/ARCHITECTURE_ALIGNMENT_v5.6.0.md` 的验收差异。
-7. 本地资料不是实时金融法律事实；产物没有替用户GitHub自动推送，亦没有真的在Codex/Claude Code开展联网E2E测试。
+6. Revise o diff e a lista de arquivos de segurança; inclua apenas as normas, os scripts, os modelos e os **casos sintéticos**; não inclua informações de conta, chaves, memória privada nem relatórios financeiros reais de clientes. Abra primeiro um PR e preencha as diferenças de aceitação de `docs/ARCHITECTURE_ALIGNMENT_v5.6.0.md`.
+7. Os materiais locais não são fatos financeiros ou jurídicos em tempo real; o trabalho não foi enviado automaticamente ao GitHub em nome do usuário, e não houve E2E de rede real no Codex/Claude Code.

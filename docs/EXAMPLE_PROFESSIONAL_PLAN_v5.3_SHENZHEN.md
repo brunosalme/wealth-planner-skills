@@ -1,55 +1,55 @@
-# Wealth Planner v5.3｜综合财务规划示例（全部虚构）
+# Wealth Planner v5.3｜exemplo de planejamento financeiro integrado (todo fictício)
 
-> **情景与日期**：2026-10-12，深圳，28岁，月净到账20,000元、必要支出8,000元、可选支出3,000元、可动用的无负债现金100,000元；其他负债、家庭开支、大额短期负担假设为零。收入净额及税务并未实际核实。本报告不是投资产品推荐，不构成个别税务建议。
+> **Cenário e data**: 2026-10-12, Shenzhen, 28 anos, recebimento líquido mensal de 20.000 yuans, despesas essenciais de 8.000 yuans, despesas opcionais de 3.000 yuans, 100.000 yuans de caixa livre sem dívidas; outras dívidas, despesas familiares e encargos grandes de curto prazo são considerados zero. A renda líquida e os impostos **não foram verificados**. Este relatório não é uma recomendação de produto de investimento nem uma orientação tributária individual.
 >
-> **本次决策问题**：五年内实现100万元净金融资产，在不使用杠杆或侵占应急金的前提下是否可行？
+> **Questão de decisão desta análise**: é viável atingir 1 milhão de yuans em ativos financeiros líquidos em cinco anos, sem alavancagem e sem usar a reserva de emergência?
 
-## 第一页结论（先诊断，不先推荐ETF）
+## Página inicial de conclusões (primeiro o diagnóstico; ETFs depois)
 
-**主要问题不是买什么产品，而是每月真实可投入资金与目标期限之间的缺口。**
+**O problema principal não é qual produto comprar, mas a lacuna entre o valor mensal realmente disponível e o prazo da meta.**
 
-- 月可用现金流的**条件值**：20,000 − 8,000 − 3,000 = **9,000元**。核实家庭负担和税负后才可当成实际可投资金额。
-- 按「6个月必要支出」这一**可修改经验参数**计算，初始应急现金目标为48,000元，10万元可动用现金扣除后，最多52,000元可作长期资金候选（还未考虑3年内目标）。
-- 假设长期资产未来每年**固定获得5%名义净收益**，初始52,000元、每月末投入9,000元，60个月的数学结果为 **676,690元**，与100万元目标相差 **323,310元**。
-- 若保持60个月期限，理想固定收益条件下每月需投入 **13,767.61元**，比当前条件结余多 **4,767.61元**。
-- 不应为了弥补缺口而自动提高权益占比或采用杠杆：5%不是承诺的回报，实际收入、投资回撤和税费均可能使目标进一步延迟。
+- Valor **condicional** de fluxo de caixa mensal: 20.000 − 8.000 − 3.000 = **9.000 yuans**. Só pode ser tratado como valor efetivamente investível depois de verificar as obrigações familiares e os impostos.
+- Com o parâmetro **editável** de "6 meses de despesas essenciais" como referência empírica, a reserva inicial de emergência é de 48.000 yuans; descontando-a dos 100.000 yuans de caixa disponível, o máximo de 52.000 yuans pode ser candidato a capital de longo prazo (sem considerar metas de até 3 anos).
+- Supondo um **retorno líquido nominal fixo de 5% ao ano** sobre os ativos de longo prazo, com 52.000 yuans iniciais e aportes de 9.000 yuans no fim de cada mês, o resultado matemático em 60 meses é **676.690 yuans**, faltando **323.310 yuans** para a meta de 1 milhão.
+- Para manter o prazo de 60 meses, nas condições ideais de retorno fixo, seria preciso aportar **13.767,61 yuans por mês**, ou seja, **4.767,61 yuans a mais** do que o saldo condicional atual.
+- Não se deve aumentar automaticamente a proporção de ações nem recorrer a alavancagem para fechar essa lacuna: os 5% não são um retorno garantido, e a renda real, as perdas de investimento e os impostos podem atrasar ainda mais a meta.
 
-## 专业诊断：原因、证据、优先顺序
+## Diagnóstico profissional: causas, evidências e ordem de prioridade
 
-| 优先 | 观察 | 原因 / 机制 | 对目标的影响 | 下一项验证 |
+| Prioridade | Observação | Causa / mecanismo | Efeito sobre a meta | Próxima verificação |
 |---|---|---|---|---|
-| HIGH | 结余9,000元，要求13,767.61元/月 | 目标金额和60个月期限与目前可投入现金流不匹配 | 固定回报数学差距：4,767.61元/月 | 用户是否接受延长期限，或能否证明可持续新增税后收入 |
-| MEDIUM | 10万元现金中需要保留48,000元应急储备 | 不能将应急现金当成长线投资本金 | 若错误把10万元全视为长期本金，将高估风险承担能力 | 真实必要开支、支出及家庭责任、现有现金所有权 |
-| BLOCKED | 真实税务、养老金、未来买房安排未知 | 无法确定净可投资现金与可用于资本市场的资产 | 不输出精确税后资产配置方案 | 工资单和未来0–3年大额支出汇总；不需要提供账号密码 |
+| ALTA | Saldo de 9.000 yuans, exigência de 13.767,61 yuans/mês | O valor da meta e o prazo de 60 meses não combinam com o fluxo de caixa atual | Diferença matemática com retorno fixo: 4.767,61 yuans/mês | Se o usuário aceita estender o prazo ou se é possível comprovar uma renda adicional líquida de impostos e sustentável |
+| MÉDIA | Dos 100.000 yuans em caixa, é preciso reservar 48.000 yuans de emergência | Não se pode tratar o caixa de emergência como capital de longo prazo | Se os 100.000 yuans fossem tratados todos como capital de longo prazo, a capacidade de risco seria superestimada | Despesas essenciais reais, responsabilidades familiares e a titularidade do caixa existente |
+| BLOQUEADA | Impostos reais, previdência complementar e planos de moradia futura são desconhecidos | Sem eles, não é possível determinar o caixa líquido investível nem os ativos disponíveis para o mercado de capitais | Não se apresenta um plano preciso de alocação após impostos | Holerite e resumo das grandes despesas dos próximos 0 a 3 anos; não é preciso fornecer senhas ou números de conta |
 
-## 三种路径（展示机会成本）
+## Três caminhos (mostrando o custo de oportunidade)
 
-| 方案 | 每月长期资金 | 数学条件效果 | 主要代价 / 风险 | 状态 |
+| Alternativa | Capital mensal de longo prazo | Efeito matemático nas condições | Principal custo / risco | Situação |
 |---|---:|---|---|---|
-| **A 保持现状** | 9,000元 | 五年约676,690元 | 五年100万达不到，但生活消费不需大改 | 在虚构假设下可行 |
-| **B 保持五年目标** | 13,767.61元 | 五年约100万元 | 须额外获得至少4,767.61元/月**真实税后现金流**；仅3,000元娱乐支出不足以完全弥补 | **有条件**；须先找到可行增收来源 |
-| **C 目标延长至八年** | 9,000元 | 八年约1,131,557元 | 达成时间推后三年；长期通胀及市场波动仍未模拟 | **有条件**；需要用户接受目标延期 |
+| **A Manter a situação atual** | 9.000 yuans | Cerca de 676.690 yuans em cinco anos | Não se atinge 1 milhão em cinco anos, mas o consumo cotidiano não precisa mudar muito | Viável nas premissas fictícias |
+| **B Manter a meta de cinco anos** | 13.767,61 yuans | Cerca de 1 milhão em cinco anos | É preciso obter pelo menos 4.767,61 yuans/mês de **renda líquida real após impostos**; apenas cortar 3.000 yuans de lazer não basta | **Condicional**; é preciso primeiro encontrar uma fonte de renda adicional viável |
+| **C Estender a meta para oito anos** | 9.000 yuans | Cerca de 1.131.557 yuans em oito anos | O objetivo é alcançado três anos depois; inflação de longo prazo e oscilações de mercado não foram simuladas | **Condicional**; depende de o usuário aceitar o adiamento da meta |
 
-**建议优先研究C，而不是要求用户无根据地“争取更高年化收益”。** 这是一项基于目前现金流假设的条件排序；如果五年内确实必须达标，则重做职业收入增长、支出和其他确定性资金来源分析。上述金额均为**固定回报的理想名义数学算例**，不是预计能够获得的收益或未来市场概率。
+**Recomendação: estudar primeiro a alternativa C, em vez de exigir do usuário um "retorno mais alto" sem fundamento.** Esta é uma ordenação condicional com base nas premissas atuais de fluxo de caixa; se for mesmo indispensável cumprir o prazo de cinco anos, é preciso refazer a análise de crescimento da renda profissional, de despesas e de outras fontes de recursos confiáveis. Todos os valores acima são **exemplos numéricos ideais, com retorno fixo nominal**, e não rendimentos esperados nem probabilidades de mercado.
 
-## 30 / 90 / 365天执行计划
+## Plano de execução de 30 / 90 / 365 dias
 
-| 时间 | 谁来做 | 可观察行动 | 验收标准 | 状态 |
+| Prazo | Responsável | Ação observável | Critério de aceitação | Status |
 |---|---|---|---|---|
-| 30天 | 用户 | 整理近三个月税后到账、基本开支、个人现金与借款汇总 | 确认收入和负债的来源、日期；检验48,000元应急储备是否合理 | **PROPOSED** |
-| 90天 | 用户 | 选择五年目标+额外增收，或八年方案；监测三个月真实结余 | 有一个用户认可的期限；实际平均月结余是否≥9,000元 | **PROPOSED** |
-| 365天 | 用户 | 年度复盘资产、目标、通胀、工作情况和现金储备 | 记录实际进度与原模型的差异；更新新一年计划 | **PROPOSED** |
+| 30 dias | Usuário | Organizar o recebimento líquido real dos últimos três meses, as despesas básicas, o caixa pessoal e o resumo de empréstimos | Confirmar a origem e a data das receitas e dívidas; verificar se a reserva de 48.000 yuans é adequada | **PROPOSTO** |
+| 90 dias | Usuário | Escolher entre a meta de cinco anos com renda adicional ou a meta de oito anos; acompanhar o saldo real dos três meses | Ter um prazo aprovado pelo usuário; a média real mensal de saldo é ≥ 9.000 yuans? | **PROPOSTO** |
+| 365 dias | Usuário | Revisão anual de ativos, metas, inflação, situação de trabalho e reserva de caixa | Registrar a diferença entre o progresso real e o modelo original; atualizar o plano do ano seguinte | **PROPOSTO** |
 
-**这不是自动化资金调拨任务。** 需要银行账户、税务处理或实际投资时，必须另行验证本地规则并得到用户授权；Skill不会自动执行。
+**Isto não é uma tarefa automática de transferência de fundos.** Quando for necessário usar conta bancária, tratar impostos ou fazer investimentos efetivos, é preciso verificar as regras locais em separado e obter autorização do usuário; a Skill não executa essas ações sozinha.
 
-## 变更监控（按需复核，不伪称后台运行）
+## Revisão de mudanças (sob demanda, sem fingir execução em segundo plano)
 
-建议在实际月结余连续两个月低于7,000元、收入中断、家庭/住房目标变化或地区税务身份变化时重新规划。如果用户授权本地记忆，可保留最小化的日期事实、决策与执行状态；否则每次只依照当前对话使用数据。当前样例记忆为OFF。
+Recomenda-se replanejar quando o saldo mensal real ficar abaixo de 7.000 yuans em dois meses seguidos, houver interrupção de renda, mudança nas metas familiares ou de moradia, ou alteração da situação tributária na região. Se o usuário autorizar a memória local, é possível guardar fatos datados mínimos, decisões e o status de execução; caso contrário, cada conversa usa apenas os dados informados nela. A memória deste exemplo está DESLIGADA.
 
-## 证据与计算审计
+## Auditoria de evidências e cálculos
 
-- 数学工具：`scripts/consultation_math.py` 与 `scripts/plan_quality.py`，只验证有限恒等式及报告完整性。
-- 来源：**完全虚构的输入数据**；没有检索或验证2026年深圳的实际税率、社保/公积金或投资产品。
-- 需要核实：真正税后净收入、负债、保险、3年内住房/婚育开支、投资风险承担能力，以及所得税真实义务。
-- 前瞻限制：年化5%只是条件性年净收益假设；不包含收益路径波动、收入变动、额外税费或人民币购买力变化。
-- **专业咨询验收：** 明确根因，三种不同方案，各有现金流/期限机制，量化差距，30/90/365行动和验证条件；这不等同于真实宿主A/B实验。
+- Ferramentas matemáticas: `scripts/consultation_math.py` e `scripts/plan_quality.py`, que verificam apenas identidades finitas e a completude do relatório.
+- Fontes: **dados de entrada totalmente fictícios**; não houve pesquisa nem verificação das alíquotas reais de 2026 em Shenzhen, das contribuições de previdência social/fundo de moradia nem de produtos de investimento.
+- A verificar: renda líquida tributável real, dívidas, seguros, despesas com moradia/casamento/filhos nos próximos três anos, capacidade real de assumir risco e as obrigações efetivas de imposto de renda.
+- Limitações prospectivas: os 5% ao ano são apenas uma premissa condicional de retorno líquido nominal; não incluem a volatilidade do caminho de retornos, variações de renda, impostos adicionais nem a evolução do poder de compra do yuan.
+- **Aceitação da consultoria profissional:** diagnóstico de causa raiz explícito, três caminhos diferentes, cada um com mecanismo de fluxo de caixa e prazo, lacuna quantificada, ações de 30/90/365 dias e condições de verificação; isso não equivale a um experimento real A/B no host.

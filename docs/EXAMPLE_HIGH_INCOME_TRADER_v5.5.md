@@ -1,58 +1,58 @@
-# v5.5 合成案例：跨境 PF + 自有券商的完整财务规划起点
+# v5.5 caso sintético: ponto de partida do planejamento financeiro completo de um trader transfronteiriço com PF e corretora própria
 
-> **完全虚构，仅演示工作方法。** 所有数字来自 `examples/v5.5-crossborder-mixed-trader-SYNTHETIC.json`，不是客户流水、税务计算或产品建议。
+> **Totalmente fictício, apenas para demonstrar o método de trabalho.** Todos os números vêm de `examples/v5.5-crossborder-mixed-trader-SYNTHETIC.json`; não são extratos de cliente, cálculo tributário nem recomendação de produto.
 
-## 客户已提供／未知
+## O que o cliente informou / o que é desconhecido
 
-- 生活城市中国内地；个人银行收到的 PF 现金按**用户自述**每月 USD 24,000；没有任何实读银行流水。
-- 个人券商月收益为 USD 15,000–70,000 的**用户自述区间**，实现状态不明，**不作为银行现金，也不加在券商净资产之上**。
-- 当前明确支出：房租 USD 1,800、基本生活 USD 1,250、车贷月供 USD 900；早前娱乐开支 USD 700/月尚未再次确认。
-- 银行自由现金、券商当日净权益、车贷本金/利率、经营总费用及各司法辖区真实税款**未知**。
+- Cidade de residência na China continental; os recebimentos PF em conta bancária pessoal, **informados pelo usuário**, são de USD 24.000 por mês; não há extrato bancário real lido.
+- Faixa de lucro mensal da corretora pessoal de USD 15.000 a 70.000, **informada pelo usuário**, com status de realização desconhecido; **não é tratada como caixa bancário nem somada ao patrimônio líquido da corretora**.
+- Despesas explícitas atuais: aluguel USD 1.800, custo de vida básico USD 1.250, parcela do financiamento do veículo USD 900; a despesa anterior de lazer de USD 700 por mês ainda não foi confirmada novamente.
+- **Desconhecidos:** caixa bancário livre, patrimônio líquido da corretora na data, saldo devedor do financiamento do veículo, taxas e condições de quitação antecipada, custos totais da atividade de trading e os impostos reais em cada jurisdição.
 
-## 两张表，不能合并成一个收入数字
+## Duas tabelas, que não devem ser unidas em um único número de renda
 
-| 现金流（每月USD） | 当前明确支出版本 | 旧娱乐支出仍持续版本 |
+| Fluxo de caixa (USD por mês) | Versão com as despesas explícitas | Versão com a despesa antiga de lazer ainda ativa |
 |---|---:|---:|
-| 自报外部PF已到账 | 24,000 | 24,000 |
-| 已明确当前消费 + 车贷月供 | 3,950 | 3,950 |
-| 旧娱乐支出 | 未确认 | 700 |
-| **税费与经营费用之前的条件性现金差额** | **20,050** | **19,350** |
+| PF recebida no banco, informada pelo usuário | 24.000 | 24.000 |
+| Consumo já explícito + parcela do financiamento do veículo | 3.950 | 3.950 |
+| Despesa antiga de lazer | não confirmada | 700 |
+| **Diferença condicional de caixa antes de impostos e custos operacionais** | **20.050** | **19.350** |
 
-以上**不是最终税后可投资现金**，经营费/个人税务和资产来源尚不能核实。券商利润 USD 15k–70k 没有加入现金流。
+Esses valores **não são o caixa final investível depois de impostos**: os custos operacionais e os impostos pessoais e a origem dos ativos ainda não podem ser verificados. Os lucros da corretora de USD 15 mil a 70 mil **não foram incluídos** no fluxo de caixa.
 
-| 资产负债快照 | 本次可确定的信息 |
+| Instantâneo de ativos e passivos | O que pode ser determinado nesta etapa |
 |---|---|
-| 银行账户当前余额（可自由使用） | UNKNOWN |
-| 个人券商实际净权益、是否融资 | UNKNOWN |
-| 车贷剩余本金、APR/提前还款条款 | UNKNOWN |
-| 个人净金融资产 | UNKNOWN，不凭月利润倒推 |
+| Saldo bancário atual disponível livremente | DESCONHECIDO |
+| Patrimônio líquido real da corretora pessoal, e se há financiamento | DESCONHECIDO |
+| Saldo devedor do financiamento do veículo, taxa de juros / condições de quitação antecipada | DESCONHECIDO |
+| Patrimônio financeiro pessoal líquido | DESCONHECIDO; não deve ser deduzido a partir do lucro mensal |
 
-## 现金储备并非已经完成
+## A reserva de caixa ainda não está constituída
 
-选择可修改的12个月现金需求缓冲作为**演示假设**：核心生活费和车贷支付的12个月现金需求 USD 47,400；若旧娱乐消费继续则 USD 55,800。这只是目标额；没有银行净现金余额就不能称“一个月就能建立储备”。实际期限还需要考虑税款、经营资金和额外依赖人。
+Usando como **cenário de demonstração** uma reserva editável de 12 meses de necessidades de caixa: a necessidade de caixa de 12 meses para o custo de vida básico e a parcela do veículo é de USD 47.400; se a despesa de lazer continuar, de USD 55.800. Isto é apenas uma meta; sem saldo bancário líquido conhecido, não é possível afirmar que "a reserva fica pronta em um mês". O prazo real também depende de impostos, capital operacional e outras pessoas que dependam do usuário.
 
-## 真正不同的三种财富管理决策
+## Três decisões patrimoniais realmente diferentes
 
-**A. 优先核账和保全：** 对齐PF已到账银行记录、券商NAV和风险保证金、贷款与经营费用；先不承诺未经核实的可投资额度。好处是减少流动性和税务缺口；代价是短期投资机会成本。
+**A. Priorizar a conferência e a proteção:** conciliar os recebimentos PF efetivamente creditados no banco, o patrimônio líquido da corretora e a margem, o financiamento e os custos operacionais; por enquanto, não assumir um valor investível sem comprovação. Vantagem: reduz o risco de lacunas de liquidez e tributárias; desvantagem: custo de oportunidade no curto prazo, com menos exposição a novos riscos de mercado.
 
-**B. 验证后释放长期个人资本：** 在确认税费、生活/短期目标资金以及经营本金后，按用户目标制定**税后真实结余**的长期资产转移策略；建立衡量指标“个人长期资产新增本金”，不得把银行→券商自有账户划转误判为总财富增长。好处是降低财富对交易业务的单一依赖；代价是交易可运用资本可能减少，长期资产也会有波动。
+**B. Liberar capital pessoal de longo prazo depois de validar:** após confirmar os impostos, as necessidades de vida/metas de curto prazo e o capital operacional, definir uma estratégia de transferência para ativos de longo prazo com base no **resultado real após impostos**, com um indicador de "novo capital de longo prazo retido"; não confundir a transferência de conta bancária para a corretora própria com crescimento do patrimônio. Vantagem: reduz a dependência do patrimônio em relação ao negócio de trading; desvantagem: pode reduzir o capital disponível para negociação e os ativos de longo prazo continuam sujeitos a oscilações.
 
-**C. 保留更多交易经营资金：** 如果能证实必要运营规模和完整风险预算，可研究留更多资本于业务；代价是更高的收入/资产同向下跌与对交易基础设施的依赖。**不能以过去某几个月巨额盈利证明未来长期收益率。**
+**C. Manter mais capital para a atividade de trading:** se for possível comprovar o capital operacional necessário e um orçamento de risco completo, pode-se estudar a retenção de mais recursos no negócio; desvantagem: maior exposição a quedas simultâneas de renda e de patrimônio, além de dependência da infraestrutura de trading. **Não se pode provar um retorno futuro de longo prazo com base em alguns meses de lucro alto.**
 
-## 联合压力与条件
+## Estresse combinado
 
-在没有券商净资产、贷款条款、银行自由现金时，模拟“PF收入连续停止六个月 + 券商同月大幅下跌 + 税款/贷款继续到期”应得到**真实存活期 UNKNOWN**，而不是将每月高收入外推后声称风险很低。必要现金流仍能列出，但安全性无法证明。
+Em uma hipótese em que o pagamento da PF é interrompido por 6 meses, a corretora cai ao mesmo tempo e não pode ser liquidada imediatamente, enquanto o financiamento e as despesas de vida continuam e os impostos podem vencer: para o usuário fictício, as necessidades de caixa dos 6 meses são de pelo menos USD 23.700 (ou USD 27.900 com o lazer), e as de 12 meses são de USD 47.400 / USD 55.800. **Isso mostra apenas a necessidade de caixa, e não prova que o usuário conseguirá sobreviver.** Como o caixa real disponível é desconhecido, não é possível calcular a probabilidade de não ser forçado a vender títulos nem o número de meses em que se consegue se manter.
 
-## 30 / 90 / 365 天按需行动（全为 PROPOSED，未经客户执行）
+## Ações de 30 / 90 / 365 dias, com medição (nenhuma executada ainda)
 
-| 时间 | 用户应做什么 | 可核实的指标 |
+| Período | Ação do usuário (ainda não executada) | Evidência observável |
 |---|---|---|
-| 30 天 | 汇总PF实际银行入账、各券商对账后的账户净权益、现有现金、车贷本金与利率、可追溯经营费用 | 资产归属及资金来源三账可对上；同时确认旧娱乐预算是否持续 |
-| 90 天 | 按已确认税务/法规/家庭需求制定资金用途顺序，对比经营留资与长期财富资本的不同路径 | 税款义务状态、已完成储备比例、真正净新增长期财富本金 |
-| 365 天 | 以同期账目比较银行净财富、券商净权益、负债、真实新增投入和市值波动 | 账户内部划转不算新财富；计划执行进度与实际差异可以复核 |
+| 30 dias | Reunir, mês a mês, os recebimentos PF creditados no banco, o patrimônio líquido, o lucro realizado e não realizado e as movimentações da corretora, o saldo e as condições do financiamento do veículo, as despesas necessárias e os custos operacionais; conferir com um profissional as obrigações tributárias locais | Um balanço patrimonial com titularidade correta, evitando dupla contagem entre transferências internas e lucros |
+| 90 dias | Escolher a política A ou B depois que os impostos e as necessidades de caixa de curto prazo estiverem claros, registrando quanto do capital de negociação e quanto do patrimônio de longo prazo ficará retido | Cada mês: **novo capital de longo prazo retido**, percentual de cobertura da reserva e exposição ao risco; transferências internas não contam como riqueza nova |
+| 365 dias | Revisar os 12 meses de resultados reais, separando recebimento externo, custo de vida, impostos, resultado da negociação e retorno de investimentos | Variação real dos ativos efetivamente detidos, com a origem de cada mudança (comportamento, preço de mercado ou transferência interna) identificada |
 
-## Skill 价值必须能被检验
+**Ação real executada, aumento de patrimônio real e valor atribuível à Skill = nenhum deles observado.** Este caso apenas demonstra que cada recomendação deve dizer qual decisão muda, qual mecanismo financeiro a sustenta e como sua execução será comprovada.
 
-新版不能满足于“需要找税务师”的回答，而应明确提供**现金流与资产两张表、资金分层、候选策略、同时冲击和关键数据采集顺序**。但规划建议本身不会自动带来财务收益；每项观察仍应区分 `HYPOTHETICAL`、`USER_REPORTED`、`DOCUMENTED` 和因果效果（如有可靠对照）。
+## Relação com a arquitetura original
 
-**示例运行：** `python skills/personal-finance-planner/scripts/trader_wealth_reconcile.py --input skills/personal-finance-planner/examples/v5.5-crossborder-mixed-trader-SYNTHETIC.json`。计算属于通用算术，不是法税/投资核定。
+Os domínios usados aqui, D01, D02, D03, D04, D08, D09 e D10, pertencem aos dez domínios profissionais da arquitetura original v0.4. D05 (teoria), D06 (macro) e D07 (seleção de investimentos) são mantidos, mas não foram chamados neste caso porque não havia meta específica que os justificasse. O host faz toda a pesquisa real e os julgamentos; a Skill fornece apenas as regras e as ferramentas aritméticas opcionais.

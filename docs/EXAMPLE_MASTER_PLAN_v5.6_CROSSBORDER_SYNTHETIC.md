@@ -1,90 +1,90 @@
-# Personal Wealth Master Plan — 合成高收入跨境交易案例（v5.6 演示）
+# Personal Wealth Master Plan — caso sintético de alta renda transfronteiriça (demonstração v5.6)
 
-> **仅演示 Skill 输出样式，不是真实客户建议。** 日期：2026-10-12；所得类型、税务身份、账户权益、所有权、资产净值及当地最新法律均未核验。以下的月收款也只是场景假设，不代表可持续收入。此文件**不含真实用户个人记录**。规划状态：`CONDITIONAL`。
+> **Apenas demonstração do estilo de saída da Skill; não é uma recomendação real a cliente.** Data: 2026-10-12. Tipo de renda, situação tributária, direitos sobre contas, titularidade, patrimônio líquido dos ativos e legislação local atual **não foram verificados**. O recebimento mensal também é apenas um cenário hipotético, não uma renda sustentável. Este arquivo **não contém registros pessoais reais de nenhum usuário**. Status do planejamento: `CONDITIONAL`.
 
-## 0｜你的下一笔财务决策是什么？
+## 0｜Qual é a sua próxima decisão financeira?
 
-**目标：** 在不影响合理生活和交易经营能力的前提下，逐渐建立与交易体系分离、可供长期生活使用的个人财富。正式目标金额、时间和币种尚未确认。
+**Objetivo:** construir gradualmente um patrimônio pessoal separado do sistema de negociação, utilizável para a vida de longo prazo, sem prejudicar uma vida razoável nem a capacidade de operar a atividade. O valor-alvo, o prazo e a moeda ainda não foram confirmados.
 
-**目前必须先作的三项决策：**
+**Três decisões que precisam ser tomadas primeiro:**
 
-1. **核对个人真正拥有什么。** PF 平台名义额度不算净资产；每月报告的券商收益 $100k–300k 不是净权益数字；应核对个人券商净权益、已提款/未提款、银行现金和贷款余额，避免重复计算。
-2. **将已到账收入与未来义务隔离。** 模拟每月 PF 现金到账 $60k，但税务性质和真正适用税负未核实；不能以 $60k 减消费得到最终可投资资金。先确立条件性保护规则，税务核定与非税务现金规划并行。
-3. **建立一份可批准的财富政策。** 定义交易经营资本、生活/债务资金、未来长期生活资本的职责和资金转换触发条件；所有实际操作由用户决定。
+1. **Verificar o que a pessoa realmente possui.** Um limite nominal de plataforma PF não é patrimônio líquido; o lucro mensal de corretora de US$ 100 mil a 300 mil não é o valor líquido da conta. É preciso conferir o patrimônio líquido pessoal na corretora, o montante já sacado ou ainda não sacado, o caixa bancário e o saldo devedor de empréstimos, para evitar dupla contagem.
+2. **Separar o dinheiro já recebido das obrigações futuras.** Suponha que a PF recebe mensalmente US$ 60 mil em caixa, mas a natureza tributária e a carga real de imposto não foram verificadas. Não é possível calcular o valor final investível subtraindo os gastos de US$ 60 mil. Primeiro estabelecer regras condicionais de proteção; a apuração tributária e o planejamento financeiro não tributário seguem em paralelo.
+3. **Montar uma política de patrimônio aprovável.** Definir a função do capital operacional da atividade, dos recursos para vida e dívidas, e do capital de longo prazo futuro, além das condições para transferir recursos de uma função a outra. Toda operação real fica a critério do usuário.
 
-**暂不做：** 精确计算税额；承诺某个投资比例；基于未知证券净值推断现有净资产；未经批准执行划款。
+**Por ora, não fazemos:** cálculo preciso de impostos; compromisso com uma proporção de investimento; inferência do patrimônio a partir de valores de títulos desconhecidos; transferência de recursos sem aprovação.
 
-## 1｜全资产与债务底账
+## 1｜Inventário de ativos e passivos
 
-| 位置与事项 | 所有权与流动性 | 已有信息 | 仍需核对 | 净资产处理 |
+| Local e item | Titularidade e liquidez | Informações disponíveis | Ainda precisa ser conferido | Tratamento no patrimônio líquido |
 |---|---|---|---|---|
-| 香港银行现金 | 若为个人名下现金，原则上属于个人资产 | 假设 PF 每月入账 $60k | 当前账户余额、支付渠道、收入性质、实际汇入证明 | **余额 UNKNOWN**；月现金流与存量区分 |
-| 个人券商 | 如属本人净权益，是资产 | 假设账户月收益 $100k–300k | 当前**净权益**、融资余额、利润是已实现还是浮动、提现历史 | **净权益 UNKNOWN**；不要再加月利润 |
-| PF 模拟资金 | 不归个人拥有 | 示意 PF 50k名义额度 | 平台合同及真实银行出金 | **不计净资产** |
-| 车辆贷款 | 债务及合同付款 | 月付款约 $1.5k（虚构场景） | 余额、利率、本金/利息、到期日、车辆价值 | 月付款影响现金流；余额影响净资产 |
-| 全部其他资产/义务 | UNKNOWN | — | 房产、家庭支持、医疗、保险、税务等 | 暂不宣称任何个人净财富总额 |
+| Caixa em banco de Hong Kong | Se estiver em nome da pessoa, em princípio é ativo pessoal | Suposição de US$ 60 mil de entrada mensal na PF | Saldo atual, canal de pagamento, natureza da receita, comprovante da transferência efetiva | **Saldo UNKNOWN**; separar fluxo mensal de estoque |
+| Corretora pessoal | Se for patrimônio líquido próprio, é ativo | Suposição de lucro mensal da conta de US$ 100 mil a 300 mil | **Patrimônio líquido** atual, saldo de financiamento, lucro realizado ou não, histórico de saques | **Patrimônio líquido UNKNOWN**; não somar o lucro mensal novamente |
+| Recursos simulados da PF | Não pertencem à pessoa | Exemplo de limite nominal da PF de US$ 50 mil | Contrato da plataforma e saques bancários reais | **Não entra no patrimônio líquido** |
+| Financiamento do veículo | Dívida e pagamento contratual | Parcela mensal de cerca de US$ 1,5 mil (cenário fictício) | Saldo devedor, taxa, principal e juros, vencimento, valor do veículo | A parcela afeta o fluxo de caixa; o saldo afeta o patrimônio líquido |
+| Todos os demais ativos e obrigações | UNKNOWN | — | Imóveis, apoio à família, saúde, seguros, impostos etc. | Nenhum total de patrimônio pessoal é declarado por enquanto |
 
-**支出核对：** 确知的房租 $2k、日常 $1k、车贷 $1.5k，合计 $4.5k/月；若旧版旅游娱乐 $1k 仍然存在，维持原有生活方式支出为 $5.5k/月。两者是 **不同假设**，不是已核验消费。
+**Conferência de gastos:** aluguel de US$ 2 mil, despesas do dia a dia de US$ 1 mil e parcela do carro de US$ 1,5 mil somam US$ 4,5 mil por mês; se a antiga despesa de lazer e viagens de US$ 1 mil ainda existir, o custo de vida se mantém em US$ 5,5 mil por mês. São **hipóteses diferentes**, não gastos verificados.
 
-## 2｜人生目标与未来资金需求
+## 2｜Objetivos de vida e necessidades futuras de recursos
 
-| 目标 | 时间/必要程度 | 今日可以确定的资金需求 | 如何补齐信息 |
+| Objetivo | Prazo / grau de necessidade | Necessidade de recursos conhecida hoje | Como completar a informação |
 |---|---|---|---|
-| 不依赖交易的生活保障 | 长期／重要 | **未知**，需要家庭消费、年龄及退休时间 | 用户指定期望生活标准和退出工作时间 |
-| 交易停止后的生活连续性 | 近期／必要 | 作为示例：12×$4.5k = **$54k**；若包含娱乐则 12×$5.5k = **$66k** | 当前可用现金 + 确认开支；12月仅为假设 |
-| 未来税务与经营合同 | 待核定／必要 | **UNKNOWN** | 适用法律、交易经营成本、税务专业意见 |
-| 家庭、置业或传承 | 用户未声明 | **不虚构** | 仅在用户确认时启动 |
+| Segurança de vida independente da negociação | Longo prazo / importante | **Desconhecida**; depende do padrão de consumo da família, da idade e do momento de parar de trabalhar | A pessoa define o padrão de vida desejado e a data em que deixaria de trabalhar |
+| Continuidade da vida após parar de negociar | Curto prazo / essencial | Como exemplo: 12 × US$ 4,5 mil = **US$ 54 mil**; com lazer, 12 × US$ 5,5 mil = **US$ 66 mil** | Caixa disponível atual + gastos confirmados; os 12 meses são apenas uma hipótese |
+| Futuros impostos e contratos de atividade | A definir / essencial | **UNKNOWN** | Legislação aplicável, custos da atividade de negociação, parecer tributário profissional |
+| Família, imóvel ou sucessão | Não declarado pelo usuário | **Não inventar** | Só iniciar se o usuário confirmar |
 
-## 3｜按用途组织财富（非真实划款）
+## 3｜Organizar a riqueza por finalidade (sem transferência real)
 
-- **Liquidity / Lifestyle（短期保护）：** 已核实的个人现金中优先 earmark 现金储备及合同支出，数额随实际开支/责任更新。
-- **Tax / Operating（义务与经营）：** 将可能的税务责任与交易经营需求作为独立约束；尚未确定具体税率、金额，不假装已留足。
-- **Longevity（长期生活）：** 仅从真实属于个人、且经过税务与短期用途核对的资源中研究长年期资金计划。
-- **Growth（可承担风险的长期资本）：** 用户选择承担适当风险后再讨论资产类别，不提前开具具体买卖单。
-- **Legacy（传承）：** 尚无用户意愿，记为 `NOT_APPLICABLE`，不强制设计信托。
+- **Liquidez / estilo de vida (proteção de curto prazo):** dar prioridade ao caixa pessoal já verificado para reserva e gastos contratados; o valor é atualizado conforme os gastos e obrigações reais.
+- **Impostos / operação (obrigações e atividade):** tratar as possíveis obrigações tributárias e as necessidades da atividade de negociação como restrições independentes; sem alíquota ou valor definidos, não se deve fingir que o montante já está reservado.
+- **Longevidade (vida de longo prazo):** estudar um plano de recursos de longo prazo apenas com valores que sejam de fato da pessoa e que já tenham passado pela verificação tributária e de uso de curto prazo.
+- **Crescimento (capital de longo prazo com risco aceitável):** só discutir classes de ativos depois que o usuário escolher assumir um risco adequado; não há ordens de compra ou venda antecipadas.
+- **Herança (sucessão):** sem desejo declarado pelo usuário, registrar como `NOT_APPLICABLE`; não é obrigatório desenhar trust.
 
-**重要：** 现在各池**实际 earmarked 余额未知**；上面只是作用与分配顺序，不能声称已经创建了 $54k 储备或任何投资账户。
+**Importante:** o **saldo efetivamente reservado em cada função é desconhecido**. As descrições acima tratam apenas da função e da ordem de alocação; não se pode afirmar que a reserva de US$ 54 mil ou qualquer conta de investimento já foi criada.
 
-## 4｜个人财富政策（首版草案）
+## 4｜Política pessoal de patrimônio (rascunho inicial)
 
-| 规则 | WHEN（触发） | THEN（允许的下一项研究/决策） | BLOCK IF（禁止越过） | 责任人和核验 |
+| Regra | QUANDO (gatilho) | ENTÃO (próximo passo de pesquisa ou decisão permitido) | BLOQUEAR SE (proibido avançar) | Responsável e verificação |
 |---|---|---|---|---|
-| P-01 账本核对 | 新一笔PF银行入账或券商月结 | 核对真正新增的个人现金/净值及内部转账 | 账户所有权或出金未证实 | 用户；月度到账和券商NAV表 |
-| P-02 生活保护 | 准备将现金投入长期风险资产之前 | 核算12个月生活/车贷储备是否真实可用 | 税务、必需开支或其他近期义务未知 | 用户；实际现金/开支月数 |
-| P-03 税务与经营 | 新税年、改变交易结构、重大出金 | 由合资格人士核对税务、经营义务及可转移资本 | 无有效法条或收入定性 | 用户+合资格税务人员；书面结论 |
-| P-04 长期资本建立 | P-01/02/03完成并经用户同意 | 提出可承受的定期资本转移政策和风险预算 | 自有交易资本不足或短期目标缺口 | 用户；季度实际长期净新增资本 |
-| P-05 联合风险 | 交易现金流中断及自有券商资产同时回撤 | 暂停新增不可逆长期资金承诺、重新核对偿付与储备 | 不得自动下单/卖出 | 用户；压力期间现金月数 |
+| P-01 Conciliação de contas | Novo crédito bancário da PF ou fechamento mensal da corretora | Conferir o que é de fato novo patrimônio/caixa pessoal e as transferências internas | Titularidade da conta ou saque não comprovados | Usuário; extrato mensal e relatório de patrimônio líquido da corretora |
+| P-02 Proteção de vida | Antes de colocar caixa em ativos de risco de longo prazo | Calcular se a reserva de 12 meses de vida e de parcela do carro está realmente disponível | Impostos, gastos essenciais ou outras obrigações de curto prazo desconhecidos | Usuário; número real de meses de gastos cobertos pelo caixa |
+| P-03 Impostos e atividade | Novo ano fiscal, mudança da estrutura de negociação, saque relevante | Verificar com profissional qualificado as obrigações tributárias, de atividade e o capital transferível | Sem norma aplicável nem classificação da receita | Usuário + profissional tributário qualificado; parecer por escrito |
+| P-04 Construção de capital de longo prazo | P-01, P-02 e P-03 concluídos e aprovados pelo usuário | Propor uma política periódica e sustentável de transferência de capital e orçamento de risco | Capital próprio de negociação insuficiente ou lacuna de metas de curto prazo | Usuário; capital líquido de longo prazo novo por trimestre |
+| P-05 Risco conjunto | Interrupção do fluxo de negociação e queda simultânea do patrimônio na corretora | Suspender novos compromissos irreversíveis de capital de longo prazo e reavaliar obrigações e reservas | Não executar compra ou venda automática | Usuário; número de meses de caixa durante o estresse |
 
-所有规则当前状态是 `PROPOSED`，不是生效的用户授权。下次正常运行应由宿主**询问用户哪一条政策愿意采纳**，确认之后方可记录（存储另需独立授权）。
+Todas as regras estão atualmente com status `PROPOSED`, o que **não** significa autorização efetiva do usuário. Na próxima execução normal, o host deve **perguntar ao usuário quais políticas ele aceita adotar**; só depois disso elas podem ser registradas (o armazenamento exige autorização separada).
 
-## 5｜两套可比较的政策
+## 5｜Duas políticas comparáveis
 
-**现状维持：** 不改变交易资金布局，优点是经营灵活，问题是交易净资本与家庭长期资本可能难以分离；暂不能量化真实风险。
+**Manter a situação atual:** não mudar a distribuição dos recursos da atividade de negociação. Vantagem: flexibilidade operacional. Problema: o capital líquido da atividade e o capital de longo prazo da família podem ser difíceis de separar; por ora, não é possível quantificar o risco real.
 
-**分阶段保全：** 先核对现金及贷款、明确税/经营资金义务；然后由用户批准将真正可承担长期风险的资本定期单独记录/安排。优点是明确用途和审计，代价是交易可用资本减少，且交易盈利可能下降。**没有任何无来源的固定转移比例。**
+**Preservação em fases:** primeiro conferir caixa e empréstimos e esclarecer as obrigações tributárias e de atividade; depois, com aprovação do usuário, registrar ou programar periodicamente o capital que de fato pode assumir risco de longo prazo. Vantagem: finalidade clara e auditoria. Custo: menos capital disponível para a negociação, o que pode reduzir os lucros da atividade. **Não há nenhuma proporção fixa de transferência sem base.**
 
-**压力情景：** 未来连续六个月交易入账为0，同时拥有的股票净权益下跌40%（仅为假设）。若生活支出 $4.5k/月，则六个月现金需要 $27k；若 $5.5k/月，则需要 $33k。由于银行余额未知，不得据此宣称抗压通过。股票亏损金额也必须等待净权益确认。
+**Cenário de estresse:** suponha seis meses seguidos sem entradas de negociação, com queda de 40% no patrimônio líquido em ações (apenas hipótese). Com gastos de US$ 4,5 mil por mês, seis meses exigem US$ 27 mil de caixa; com US$ 5,5 mil por mês, US$ 33 mil. Como o saldo bancário é desconhecido, não se pode dizer que a pessoa suporta esse estresse. A perda nas ações também só pode ser calculada depois de confirmado o patrimônio líquido.
 
-## 6｜30 / 90 / 365天责任行动
+## 6｜Ações de responsabilidade em 30 / 90 / 365 dias
 
-| 时限 | 责任 | 具体行动 | 通过证据 | 状态 |
+| Prazo | Responsável | Ação concreta | Evidência de conclusão | Status |
 |---|---|---|---|---|
-| 30天 | 用户 | 确认实际银行现金、券商净值与提款、车贷余额及现有支出范围 | 经过自己核对的余额与收支汇总 | 提案 |
-| 90天 | 合格的跨境税务人员（用户委托） | 核定适用税务主体、收入性质和申报义务 | 书面核对/意见及未解决事项 | 依赖外部专业服务，未执行 |
-| 365天 | 用户 | 对照政策检查长期资本真正新增额与交易经营影响 | 个人拥有的长期资产净新增、流动储备、交易资本变动 | 提案 |
+| 30 dias | Usuário | Confirmar o saldo bancário real, o patrimônio líquido e saques da corretora, o saldo do financiamento do carro e o intervalo real de gastos | Resumo de saldos e despesas conferido pelo próprio usuário | Proposta |
+| 90 dias | Profissional tributário transfronteiriço qualificado (contratado pelo usuário) | Definir a entidade tributável aplicável, a natureza da receita e as obrigações de declaração | Parecer ou conferência por escrito, com pendências listadas | Depende de serviço profissional externo; não executado |
+| 365 dias | Usuário | Conferir contra a política o novo capital de longo prazo efetivamente criado e o impacto na atividade de negociação | Aumento líquido de ativos de longo prazo pessoais, reserva de liquidez e variação do capital de negociação | Proposta |
 
-## 7｜月度/季度/年度治理与复盘
+## 7｜Governança e revisão mensal, trimestral e anual
 
-**月度：** 实际到账、家庭开支、净新储蓄（不含银行—券商内部划转）、贷款义务、收入中断风险。
+**Mensal:** recebimentos reais, gastos da família, poupança líquida nova (sem contar transferências internas entre banco e corretora), obrigações de financiamento e risco de interrupção de renda.
 
-**季度：** 自有券商NAV与交易收入是否高度同向，目标资金覆盖率是否发生变化，政策是否被用户执行；出现偏差时核查原因，**不因为单月行情波动自动修改战略**。
+**Trimestral:** verificar se o patrimônio da corretora própria e o resultado da negociação estão altamente correlacionados, se a cobertura da meta de recursos mudou e se o usuário está executando a política. Quando houver desvio, investigar a causa; **não alterar a estratégia automaticamente por causa de um mês de oscilação de mercado.**
 
-**年度：** 完整资产负债与税务状态、真实家庭目标、未来购买力、政策执行和下一年度选择。
+**Anual:** balanço patrimonial e de passivos completo, situação tributária, metas familiares reais, poder de compra futuro, execução da política e as escolhas para o ano seguinte.
 
-**授权和存储：** 这里没有实际授权交易、转款、税务申报或自动化监控。只有用户额外同意，才可把短摘要保存至私人加密记忆；不向公共 GitHub 写真实财务资料。
+**Autorização e armazenamento:** aqui não há autorização de transações, transferências, declarações tributárias nem monitoramento automatizado. Só com consentimento adicional do usuário é possível guardar um resumo curto na memória privada criptografada; dados financeiros reais nunca são gravados no GitHub público.
 
-### 与普通金融问答的可观察区别
+### Diferença observável em relação a uma resposta comum de finanças
 
-普通问答容易停在“税务风险高、分散投资”。这份 Master Plan 进一步说明：**哪些资产真正属于本人、承担哪些未来责任、钱该按什么条件分配、谁可以决定、何时不能执行，以及如何用实际数据检查制度是否有效。**
+Uma resposta financeira comum costuma parar em "o risco tributário é alto, diversifique". Este Master Plan vai além e explica: **quais ativos realmente pertencem à pessoa, quais responsabilidades futuras ela tem, como o dinheiro deve ser distribuído e sob quais condições, quem pode decidir, quando não se deve executar nada e como verificar com dados reais se o sistema funciona.**
 
-此合成案例所体现的是流程设计，不证明这些规则已让真实用户获得更高收益或降低真实损失。
+Este caso sintético mostra o processo de desenho; ele **não comprova** que essas regras tenham dado a usuários reais retornos maiores ou prejuízos menores.

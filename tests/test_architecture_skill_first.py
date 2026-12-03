@@ -101,7 +101,7 @@ class OriginalArchitectureAlignmentTests(unittest.TestCase):
     def test_host_e2e_not_claimed(self):
         manual=(ROOT/'tests/host_e2e/ACCEPTANCE_v5.1.md').read_text()
         self.assertIn('NOT_TESTED',manual)
-        self.assertIn('actual tool calls',manual)
+        self.assertIn('chamadas reais de ferramentas',manual)
 
 
 class LegacyOptionalMathSmokeTests(unittest.TestCase):

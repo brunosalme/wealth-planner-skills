@@ -1,20 +1,20 @@
-# Claude Code integration — Wealth Planner Skill v5.7 Developer Preview
+# Integração com Claude Code — Wealth Planner Skill v5.7 Developer Preview
 
-Place the entire `skills/personal-finance-planner/` directory under a Claude Code-supported user (`~/.claude/skills/personal-finance-planner/`) or project Skill location. Check documentation for your actual Claude Code version and available permissions.
+Coloque o diretório inteiro `skills/personal-finance-planner/` em um local de Skills do Claude Code no nível do usuário (`~/.claude/skills/personal-finance-planner/`) ou do projeto. Consulte a documentação da sua versão do Claude Code e as permissões disponíveis.
 
-**The host executes; the Skill advises.** For a comprehensive financial planning prompt, Claude should load `SKILL.md` and `workflows/professional-consultation.md`, then perform scoped client interview, root-cause diagnosis, two or more materially different decisions, conditional financial math, 30/90/365-day actionable handoff and on-demand review. It should NOT blindly summarize the theory reference directory as its deliverable.
+**O host executa; a Skill orienta.** Para um pedido completo de planejamento financeiro, o Claude deve carregar `SKILL.md` e `workflows/professional-consultation.md` e, então, realizar uma entrevista de cliente com escopo definido, diagnóstico de causa raiz, duas ou mais decisões materialmente diferentes, cálculos financeiros condicionais, entrega acionável de 30/90/365 dias e revisão sob demanda. Ele **não** deve simplesmente resumir o diretório de referências teóricas como se fosse o entregável.
 
-Example synthetic client prompt:
+Exemplo de prompt sintético de cliente:
 
-> Use `personal-finance-planner` for a **full professional financial diagnosis** of a 28-year-old in Shenzhen: hypothetical net income CNY20,000/month, essential expenses CNY8,000, discretionary CNY3,000, no debts, unrestricted cash CNY100,000, goal CNY1 million in five years. What is the true constraint? Compare keeping the timeline vs extending it, including emergency liquidity, math assumptions and observable next actions.
+> Use `personal-finance-planner` para um **diagnóstico financeiro profissional completo** de uma pessoa de 28 anos em Shenzhen: renda líquida hipotética de CNY 20.000/mês, despesas essenciais de CNY 8.000, gastos discricionários de CNY 3.000, sem dívidas, caixa sem restrição de CNY 100.000, meta de CNY 1 milhão em cinco anos. Qual é a verdadeira restrição? Compare manter o prazo com estendê-lo, considerando liquidez de emergência, premissas matemáticas e próximas ações observáveis.
 
-If authorized, Claude can run bundled `scripts/consultation_math.py` and `scripts/plan_quality.py` for arithmetic/quality checks. These scripts do **not** constitute an independent model or legal/financial consultant. No network/account tool permission, data persistence, trading or recurring scheduling is granted by installing a Skill.
+Se autorizado, o Claude pode executar os scripts incluídos `scripts/consultation_math.py` e `scripts/plan_quality.py` para verificações aritméticas e de qualidade. Esses scripts **não** constituem um modelo independente nem um consultor jurídico ou financeiro. Instalar uma Skill não concede permissão de rede, de acesso a contas, de persistência de dados, de negociação nem de agendamento recorrente.
 
-**v5.7 four-bucket budget requests** (预算管理 / 收入分配 / 月度复盘): Claude should load only `workflows/four-bucket-cashflow.md` and may run, on user-supplied private data via stdin:
+**Pedidos de orçamento em quatro contas da v5.7** (gestão de orçamento / distribuição de renda / revisão mensal): o Claude deve carregar apenas `workflows/four-bucket-cashflow.md` e pode executar, sobre dados privados fornecidos pelo usuário via stdin:
 
 ```bash
-python skills/personal-finance-planner/scripts/four_bucket_math.py plan --input -   # exit 0 OK/CONDITIONAL, 2 DEFICIT, 3 invalid
+python skills/personal-finance-planner/scripts/four_bucket_math.py plan --input -   # saída 0 OK/CONDITIONAL, 2 DEFICIT, 3 inválido
 python skills/personal-finance-planner/scripts/four_bucket_math.py review --input -
 ```
 
-True Claude Code host E2E and blind skill-vs-baseline evaluation: **NOT_TESTED** until actually run and documented.
+Teste E2E real no host Claude Code e avaliação cega Skill-versus-baseline: **NOT_TESTED** até serem efetivamente executados e documentados.

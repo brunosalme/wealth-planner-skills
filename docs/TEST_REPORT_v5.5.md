@@ -1,41 +1,41 @@
-# Wealth Planner Skill v5.5.0 — 实际执行测试与剩余缺口
+# Wealth Planner Skill v5.5.0 — testes de execução real e lacunas remanescentes
 
-**时间：** 2026-10-12。**本地开发目录：** `wealth-planner-skills-v5.5-working`，基于公开 GitHub main `ae0f043f0e19ef49c8915fd2a53e324d10561245`（v5.4.0）。**原始基线：** v0.4 SHA256 `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb`，未改动。**本报告属于本地开发验收，非产品专业认证。**
+**Data:** 2026-10-12. **Diretório de desenvolvimento local:** `wealth-planner-skills-v5.5-working`, baseado na main pública do GitHub `ae0f043f0e19ef49c8915fd2a53e324d10561245` (v5.4.0). **Linha de base original:** v0.4 SHA256 `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb`, não alterada. **Este relatório é uma aceitação de desenvolvimento local, não uma certificação profissional do produto.**
 
-## 实际运行结果
+## Resultados reais de execução
 
-| 验收项目 | 运行结果 | 证据与边界 |
+| Item de aceitação | Resultado da execução | Evidência e limites |
 |---|---|---|
-| 最初 v0.4 严格架构 `python tools/check_architecture.py --strict` | **PASS** | 原文 SHA 不变；D01–D10 10/10；十二状态 12/12。仅静态验证 |
-| 原有 Skill 子目录 `unittest discover` | **46/46 PASS** | 原有逻辑/脚本回归 |
-| 仓库根 `unittest discover` | **250/250 PASS** | v5.5 含 42 项合成核对/报告门槛测试 |
-| **合计独立测试** | **296/296 PASS** | 没有真实用户数据或真实投资绩效验证 |
-| 5个历史财务案例 CLI smoke | **5/5 PASS** | 深圳、上海、纽约、芝加哥和 CN/HK/PF，全为合成/演示，不代表现行法税计算 |
-| v5.5 会计核对 CLI 正例 | **PASS** | PF 用户自报入账 $24k，当前支出 $3,950，含旧娱乐支出变体 $4,650；税费和经营成本未知，因此可投现金 UNKNOWN |
-| v5.5 规划质量门槛正例 | **PASS** | 有两条以上有差别的决策、资金瀑布、收入停止+券商下跌联合风险、30/90/365 日行动 |
-| v5.5 故意负例 | **PASS（应拒绝）** | PF 模拟账户/券商内部转账当新收入、假税率、虚构流动性、错误净资产、跨币种混加等被拒绝（单元测试） |
-| 字段与金额守卫 | **PASS** | 金额用 Decimal；非法日期/负支出/重复ID/不可核对币种被拒绝 |
-| 版本检查 | **PASS（本地规范）** | 合成报告 `skill_version_loaded = 5.5.0`；无法自动认证真实宿主已加载正确版本 |
-| 本地源码 Python 语法检查 | **PASS** | 本地Python环境；不代表其他平台安全 |
-| 真正 Codex/Claude Code 研究、读取及授权工作流 | **NOT_TESTED** | 必须实际安装并运行 `tests/host_e2e/ACCEPTANCE_TRADER_v5.5.md` |
-| 真实税务法律研究、适当性、投资/税收专业审核 | **NOT_VERIFIED** | 没有用户税务居民事实，也没有受权券商银行资料 |
-| Skill vs 原生AI盲测 | **NOT_RUN** | 不得声称真实专业能力优于无Skill模型 |
-| 真实用户财务改善及投资收益 | **NOT_PROVEN** | 仅演示条件情景，不能形成因果收益结论 |
+| Verificação arquitetural estrita original v0.4 `python tools/check_architecture.py --strict` | **PASS** | SHA do texto original inalterado; D01–D10 10/10; doze estados 12/12. Apenas verificação estática |
+| `unittest discover` da subpasta da Skill original | **46/46 PASS** | Regressão da lógica e dos scripts originais |
+| `unittest discover` da raiz do repositório | **250/250 PASS** | A v5.5 inclui 42 testes sintéticos de conciliação e de limiares de relatório |
+| **Total de testes independentes** | **296/296 PASS** | Sem dados reais de usuários nem validação de desempenho real de investimentos |
+| Smoke CLI dos 5 casos financeiros históricos | **5/5 PASS** | Shenzhen, Xangai, Nova York, Chicago e CN/HK/PF; todos sintéticos/demonstrativos, não representam cálculo tributário vigente |
+| Caso positivo do CLI de conciliação contábil da v5.5 | **PASS** | PF com $24k informados pelo usuário como entrada; gasto atual de $3.950, com variante que inclui lazer antigo de $4.650; tributos e custos operacionais desconhecidos, portanto caixa investível **UNKNOWN** |
+| Caso positivo do portão de qualidade do plano da v5.5 | **PASS** | Pelo menos duas decisões diferenciadas, cascata de recursos, risco conjunto de interrupção de renda com queda da corretora e ações de 30/90/365 dias |
+| Casos negativos deliberados da v5.5 | **PASS (devem ser recusados)** | Conta simulada da PF e transferência interna da corretora tratadas como nova renda, alíquota tributária inventada, liquidez fictícia, patrimônio líquido errado e soma de moedas diferentes foram recusados (testes unitários) |
+| Guardas de campos e valores | **PASS** | Valores em `Decimal`; datas inválidas, despesas negativas, IDs duplicados e moedas não conferíveis foram recusados |
+| Verificação de versão | **PASS (especificação local)** | Relatório sintético com `skill_version_loaded = 5.5.0`; não é possível certificar automaticamente que o host carregou a versão correta |
+| Verificação de sintaxe Python do código-fonte local | **PASS** | Ambiente Python local; não representa segurança em outras plataformas |
+| Pesquisa e fluxo de autorização reais no Codex / Claude Code | **NOT_TESTED** | É preciso instalar e executar `tests/host_e2e/ACCEPTANCE_TRADER_v5.5.md` |
+| Pesquisa tributária jurídica real, adequação e revisão especializada de investimentos/tributos | **NOT_VERIFIED** | Não há fatos de residência fiscal do usuário nem extratos autorizados de corretora ou banco |
+| Comparação cega Skill versus IA nativa | **NOT_RUN** | Não se pode afirmar que o modelo com Skill tenha competência profissional real superior ao modelo sem Skill |
+| Melhoria financeira real do usuário e retorno de investimentos | **NOT_PROVEN** | Há apenas cenários condicionais de demonstração, que não estabelecem causalidade de retorno |
 
-## 具体防错案例说明
+## Casos específicos de prevenção de erros
 
-1. PF 自报银行收款 $24,000/月作为 `USER_REPORTED` 暂定外部现金，未查实流水情况下 `documented_external_received=0`；持仓券商的 $15,000–70,000 月度利润区间不能再次当作银行新现金，但其账户 **净权益如确有受益所有权则应纳入资产表**。
-2. 当前现金支出 $3,950/月，之前尚未再次确认的旅游支出 $700/月。情景保留两版（$3,950 和 $4,650），没有默默丢失历史开支或假装一直持续。
-3. 12个月核心现金缓冲 $47,400／含旧旅游消费 $55,800 都只是演示目标；现有自由现金未知时，系统输出储备缺口和生存月数 **UNKNOWN**，不声称“只需一个月即可备足”。
-4. 税负及经营成本未知时，`conditional_new_long_term_cashflow_ceiling` 保持 `null`；系统不把 35%–45% 当成税法，也不据此硬性停止所有风险/现金流分析。
-5. 借款月供完整计入现金流；它包含利息和本金偿还，不能将其经济意义全部表述为消费。券商资金划回银行是资产位置变化，不是新增净资产。
-6. 在用户提供现金、券商NAV和车贷本金时，计算 `known_components_subtotal_NOT_TOTAL_NET_WORTH`，**始终不声称这是完整家庭净资产**，因为缺少其它资产、预留税款和负债。
+1. O saldo bancário de PF informado pelo próprio usuário, de $24.000 por mês, é tratado como caixa externo `USER_REPORTED` provisório; sem comprovação por extrato, `documented_external_received = 0`. O intervalo de lucro mensal da corretora, de $15.000 a 70.000, não pode voltar a ser contado como novo caixa bancário; porém, **se o patrimônio líquido da conta for de fato de propriedade beneficiária do usuário, ele deve entrar na tabela de ativos**.
+2. Os gastos atuais em caixa são de $3.950 por mês; o gasto de viagens de $700 por mês, ainda não confirmado de novo, aparece como estimativa. O cenário mantém as duas versões ($3.950 e $4.650), sem descartar silenciosamente o histórico de despesas nem fingir que ele continua.
+3. As reservas de caixa essencial de 12 meses, $47.400 ou $55.800 com o lazer, são apenas metas de demonstração; enquanto o caixa livre atual for desconhecido, o sistema informa a lacuna de reserva e os meses de sobrevivência como **UNKNOWN**, sem afirmar que "basta um mês para formar a reserva".
+4. Com tributos e custos operacionais desconhecidos, `conditional_new_long_term_cashflow_ceiling` permanece `null`; o sistema não trata a faixa de 35% a 45% como lei tributária, e também não usa isso para interromper de forma rígida todas as análises de risco e de fluxo de caixa.
+5. A parcela do financiamento do veículo entra integralmente no fluxo de caixa; ela inclui juros e amortização de principal, por isso não pode ser descrita inteiramente como consumo. A transferência de recursos da corretora para o banco é uma mudança de localização do ativo, e não um aumento do patrimônio líquido.
+6. Quando o usuário informa caixa, patrimônio da corretora e saldo do carro, o sistema calcula `known_components_subtotal_NOT_TOTAL_NET_WORTH`, e **nunca afirma que se trata do patrimônio líquido familiar completo**, pois faltam outros ativos, reservas de impostos e passivos.
 
-## 上线与隐私限制
+## Limites de publicação e de privacidade
 
-- 新增强化了专业咨询的指导流程，但 **不会启动自己的LLM Agent，也不在后台持续运行**。宿主负责搜索、核对和用户审批。
-- 所有公开合成测试数据都不包含实际用户账户资料；不应将真实交易、银行资料写入公开Git仓库。
-- Python加密记忆为独立可选组件；本次不宣称新一轮跨系统密钥/ACL审核通过。
-- GitHub `main` 写入权限本轮工具不可用，交付为本地发布候选源码与可安装Skill压缩包；**不声称已推送 v5.5**。
+- A v5.5 reforça o fluxo de orientação de consultoria profissional, mas **não inicia um Agente LLM próprio nem roda em segundo plano**. Pesquisa, conferência e aprovação do usuário são responsabilidade do host.
+- Todos os dados de teste públicos são sintéticos e não contêm contas de usuários reais; transações e extratos bancários reais não devem ser gravados no repositório Git público.
+- A criptografia opcional da memória em Python é um componente independente; esta versão **não afirma** que uma nova revisão de chaves e de ACL entre sistemas tenha sido aprovada.
+- A ferramenta de escrita na main do GitHub não estava disponível nesta rodada; a entrega foi feita como código-fonte local candidato a release e pacote ZIP instalável da Skill. **Não se afirma que a v5.5 tenha sido enviada.**
 
-**逐项基线比较：** `docs/ARCHITECTURE_ALIGNMENT_v5.5.0.md`。**执行样例：** `docs/EXAMPLE_HIGH_INCOME_TRADER_v5.5.md`。**真实宿主待测：** `tests/host_e2e/ACCEPTANCE_TRADER_v5.5.md`。
+**Comparação item a item com a linha de base:** `docs/ARCHITECTURE_ALIGNMENT_v5.5.0.md`. **Exemplo executado:** `docs/EXAMPLE_HIGH_INCOME_TRADER_v5.5.md`. **Teste no host real pendente:** `tests/host_e2e/ACCEPTANCE_TRADER_v5.5.md`.

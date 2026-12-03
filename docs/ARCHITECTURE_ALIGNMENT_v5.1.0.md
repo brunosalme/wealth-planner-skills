@@ -1,94 +1,94 @@
-# v5.1.0 开发完成后架构逐项对照及验收记录
+# Registro de comparação arquitetural item a item e de aceitação após o desenvolvimento da v5.1.0
 
-**总体结论：结构回归原始 v0.4 设计；当前仍是 Developer Preview，不等于十个模块已全部实现。**
+**Conclusão geral: a estrutura retorna ao desenho original v0.4; o projeto continua em Developer Preview e isso não significa que os dez módulos estejam totalmente implementados.**
 
-- 架构唯一基线：[`BASELINE_ORIGINAL_v0.4.md`](BASELINE_ORIGINAL_v0.4.md)，2026-10-11 原稿原文，SHA256：`552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb`。
-- 对照对象：上一工程版本 v5.0.0 → 本次 v5.1.0 **Skill-First 架构回归**。不引入未经核验的当地税率/资本市场预测。
-- 版本关系：`Skill = 5.1.0`；保留并复用 `wealth_core` v5.0 数学后端（仍为开发预览），不将“更新 Skill 指令”等同于“升级金融模型”。
-- **宿主执行**：联网、论文与法规搜索、文件操作、推理、工具调用、用户报告；**Skill 提供规范**：研究流程/证据裁决/规则/权限；**可选算术程序**：确定性计算、输入核验、用户情景，不自行启动独立 Agent。
-- **工具联调真实状态：NOT_TESTED。** 未在真实 Codex / Claude Code 会话执行并记录宿主对官方原始法律文档的实际检索；仅本地文本/程序和离线示例测试。
+- Base arquitetural única: [`BASELINE_ORIGINAL_v0.4.md`](BASELINE_ORIGINAL_v0.4.md), texto original de 2026-10-11, SHA256: `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb`.
+- Objeto da comparação: a versão de engenharia anterior, v5.0.0 → a presente v5.1.0, **regressão à arquitetura Skill-First**. Não introduz alíquotas locais nem previsões de mercado de capitais não verificadas.
+- Relação de versões: `Skill = 5.1.0`; mantém e reutiliza o backend matemático `wealth_core` v5.0 (ainda em Developer Preview); não se deve tratar "atualizar as instruções da Skill" como equivalente a "atualizar o modelo financeiro".
+- **Execução pelo host**: buscas na internet e em literatura e legislação, operações com arquivos, raciocínio, chamadas de ferramentas e relatório ao usuário. **A Skill fornece a norma**: fluxo de pesquisa, arbitragem de evidências, regras e permissões. **Programa aritmético opcional**: cálculo determinístico, verificação de entradas e cenários do usuário; não inicia nenhum Agente independente por conta própria.
+- **Estado real da integração com ferramentas: NOT_TESTED.** Não foi executado nem registrado, em sessões reais do Codex / Claude Code, o host consultando de fato documentos jurídicos oficiais primários; apenas testes locais de texto/programa e exemplos offline.
 
-## A. 相对于原始架构，v5.0 → v5.1 究竟改变什么？
+## A. Em relação à arquitetura original, o que muda da v5.0 para a v5.1?
 
-| 架构要素 | 最初 v0.4 规划要求 | v5.0 实际偏离/保留 | v5.1 本次修正及文件 | 是否符合 / 未解决 |
+| Elemento arquitetural | Exigência original do planejamento v0.4 | Desvio/manutenção na v5.0 | Correção desta v5.1 e arquivos | Conformidade / pendências |
 |---|---|---|---|---|
-| 执行主体 | 宿主 Codex/Claude 执行研究和工具调用；Skill 非独立 Agent | 主集成 CLI 把若干研究决策编排固化为流程，易被误认作独立 Agent | `SKILL.md` 明确 **host-native 执行优先**，`host-queue` 降级为非必需兼容工具；`workflows/host-research-protocol.md` | **设计符合**；真实宿主调用未 E2E |
-| 专业知识 | 证据分类、理论间条件性冲突，不以人物权威代替方法 | 已有理论关系 JSON 和条件匹配代码，但与开放式研究有缝隙 | `workflows/theory-evidence-and-conflicts.md` 把可验证 claim 作为单位、要求原始来源和外部有效性分析，保持争议 | **研究规约已强化**；尚无实证系统文献评价流水线 |
-| 财务决策 | 法律与权限 → 家庭可生存 → 目标期限 → 模型证据 → 风险成本优化 | 有局部代码和声明，但入口强调 CLI | `policies/core-decision.md` 与 `workflows/skill-first-execution.md` 恢复硬约束顺序 | **流程定义符合**；决策质量未真实宿主验证 |
-| 长期宏观 | 本币真实利率、通胀、估值慢变量；不短线择时 | 现有宏观校验工具但没有实时宏观调用证明 | `SKILL.md` 和原 `references/long-horizon-macro.md` 明确宿主取官方数据、慢变量低频 | **规约符合**；长期预测校准未实现 |
-| 数学计算 | 可复算程序、假设明确、与 LLM/宿主解耦 | v5.0 Python 代码较重，但有可测试性 | 保留 `scripts/wealth_v5.py` 为**可选工具**；不要求每个问题强制调用；保留数学行为回归 | **兼容保留**；后端拆减属未来技术债 |
-| 法税合规 | 国内外分法域与税年、有效法律原文、拒绝推测确定税额 | 仅预检与用户虚构税档算术 | `workflows/host-research-protocol.md`、`workflows/jurisdiction-tax.md` 强制现实宿主原始来源与 `NOT_VERIFIED` | **规约符合**；正式准确税负引擎缺失 |
-| 动态复盘 | 条件驱动按需/外部授权调度；保持历史审计 | 有旧新报告比对，不存在后台自主运行 | `workflows/dynamic-review-protocol.md` 明确触发、分类、原因与授权状态；不因新闻自动交易 | **按需协议符合**；持续管理需私有存储/授权调度 |
-| 安全与审计 | 可复算、区分真实资产/模拟利润、敏感数据不外传 | 现有测试和有条件阻断 | 加 `tools/check_architecture.py` 守卫、精确保留原稿 SHA、每次发布强制对照文档、CI 审核 | **结构守卫完成**；缺专业复核及真实 host E2E |
+| Quem executa | Host Codex/Claude executa pesquisa e chamadas de ferramentas; a Skill não é um Agente independente | O CLI principal de integração fixava algumas decisões de pesquisa em um fluxo, o que favorecia a leitura como Agente independente | `SKILL.md` deixa explícita a **prioridade da execução nativa pelo host**; o `host-queue` passa a ser ferramenta de compatibilidade não obrigatória; `workflows/host-research-protocol.md` | **Desenho conforme**; chamada real pelo host sem E2E |
+| Conhecimento especializado | Classificação de evidências, conflitos condicionais entre teorias, sem usar a autoridade de pessoas no lugar de método | Já existiam o JSON de relações entre teorias e o código de correspondência condicional, mas havia lacunas em relação à pesquisa aberta | `workflows/theory-evidence-and-conflicts.md` torna cada afirmação verificável a unidade de análise, exige fontes primárias e análise de validade externa e mantém as controvérsias | **Norma de pesquisa reforçada**; ainda não há pipeline empírico de avaliação sistemática da literatura |
+| Decisão financeira | Lei e permissões → sobrevivência da família → horizonte da meta → evidência de modelo → otimização de risco e custo | Há trechos locais e declarações, mas a entrada enfatizava a CLI | `policies/core-decision.md` e `workflows/skill-first-execution.md` restabelecem a ordem das restrições rígidas | **Definição do fluxo conforme**; qualidade das decisões não verificada em host real |
+| Macroeconomia de longo prazo | Juro real local, inflação e avaliações como variáveis de evolução lenta; nada de timing de curto prazo | Havia ferramentas de validação macro, mas nenhuma prova de chamadas macro em tempo real | `SKILL.md` e `references/long-horizon-macro.md` (original) deixam explícito que o host busca dados oficiais e que as variáveis lentas têm baixa frequência de atualização | **Norma conforme**; calibração das previsões de longo prazo não implementada |
+| Cálculos matemáticos | Cálculos reproduzíveis, premissas explícitas, desacoplados do LLM/host | O código Python da v5.0 é pesado, mas testável | Mantém `scripts/wealth_v5.py` como **ferramenta opcional**; não se exige chamá-la em cada pergunta; mantém os testes de regressão do comportamento matemático | **Compatibilidade mantida**; redução do backend é dívida técnica futura |
+| Conformidade jurídica e tributária | Domínios e anos fiscais separados por jurisdição, leis em vigor com texto oficial, recusa de estimar impostos determinados por suposição | Apenas pré-verificação e aritmética com faixas fictícias fornecidas pelo usuário | `workflows/host-research-protocol.md` e `workflows/jurisdiction-tax.md` exigem fonte original real do host e `NOT_VERIFIED` | **Norma conforme**; falta um motor tributário preciso e oficial |
+| Revisão dinâmica | Gatilhos condicionais acionados sob demanda ou por agendamento externo autorizado; manter o histórico de auditoria | Existia comparação entre relatórios antigos e novos, mas nenhuma execução autônoma em segundo plano | `workflows/dynamic-review-protocol.md` explicita gatilhos, classificação, causas e status de autorização; nenhuma negociação automática por causa de notícias | **Protocolo sob demanda conforme**; gestão contínua depende de armazenamento privado e de agendamento autorizado |
+| Segurança e auditoria | Reprodutibilidade, distinção entre ativos reais e lucros simulados, dados sensíveis não transmitidos | Testes existentes e bloqueios condicionais | Acrescenta a guarda `tools/check_architecture.py`, preserva o SHA do original, exige o documento de comparação em cada versão e a revisão no CI | **Guarda estrutural concluída**; faltam revisão profissional e E2E real no host |
 
-## B. 十个专业域（D01–D10）逐项对照
+## B. Comparação dos dez domínios profissionais (D01–D10)
 
-> **状态解释：** 此处 `PARTIAL` 表示存在程序和/或规约，但尚未达到原始总体架构所描述的端到端能力。不能把文件存在视为业务已实现。
+> **Nota de status:** aqui `PARTIAL` significa que existem programas e/ou normas, mas ainda não se alcançou a capacidade fim a fim descrita na arquitetura original. A existência de um arquivo não equivale a implementação do negócio.
 
-| ID | 原始规定能力 | v5.1 现有实现证据 | 当前成熟度 | 未完成/偏差及风险 | 下一阶段的检验或补齐 |
+| ID | Capacidade original prevista | Evidência de implementação na v5.1 | Maturidade atual | Lacunas/desvios e riscos | Verificação ou complemento na próxima etapa |
 |---|---|---|---|---|---|
-| D01 | `profile_and_data_quality` 数据真实性、归属、币种 | `schemas/profile-v5.schema.json`; `lib/wealth_core/profile.py`; `references/architecture-10-domains.md` | **PARTIAL** | 银行流水无授权自动对账；用户口述与已验证文件不能等同 | 测试数据冲突/所有权/重复账户；未来只读连接器 |
-| D02 | `jurisdiction_and_compliance` 地区身份/合同/税务/资产法 | `workflows/jurisdiction-tax.md`; `lib/wealth_core/jurisdiction_v5.py`; `workflows/host-research-protocol.md` | **PARTIAL** | 无完整年度地方税引擎；官方法规当前有效期未有宿主实机核验 | 先验收深圳上海纽约芝加哥官方法条获取与准确身份边界 |
-| D03 | `personal_cashflow` 到账/支出/债务/现金池 | `lib/wealth_core/finance.py`; `lib/wealth_core/household.py` | **PARTIAL** | 非银行核验的税后可投资额为条件金额；社保养老金和债务多合同摊销不全 | 现金流勾稽；净资产与受限权益不得重复入账 |
-| D04 | `life_cycle_and_goals` 家庭与10–30年生命周期 ALM | `lib/wealth_core/household.py`; `workflows/lifecycle-and-safety.md` | **PARTIAL** | 婚姻/继承/保险/跨境移居/退休制度尚未形成完整数值模型 | 期限与负债匹配、养老/保障合规案例 |
-| D05 | `economics_and_evidence` 数学/实证/经验/法律分开、冲突裁决 | `policies/theory_graph.json`; `lib/wealth_core/evidence.py`; **新增** `workflows/theory-evidence-and-conflicts.md`; `assets/claim-card-example.json` | **PARTIAL** | 12项理论/7组关系非全面系统综述；真实论文检索和质量分级需宿主完成 | 真实研究 source→claim→decision 链抽样核验，反例测试 |
-| D06 | `long_term_macro` 真实利率、本币通胀、估值慢变量 | `references/long-horizon-macro.md`; `lib/wealth_core/macro_review.py` | **PARTIAL** | 无校准资本市场长期收益分布；来源数据不自动变成预测 | 宿主真实官方宏观抓取、货币匹配、情景敏感性 |
-| D07 | `investment_policy` 费用/资产配置/风险预算和税务位置 | `lib/wealth_core/portfolio.py`; `workflows/portfolio-and-macro.md`; `policies/core-decision.md` | **PARTIAL** | 实际各地适格投资渠道与净税后组合尚未建成 | 先建立 IPS 模板，测费用、税、流动性和可访问性 |
-| D08 | `simulation_and_risk` 现金流、真实复利、冲击和概率 | `lib/wealth_core/simulation.py`; `lib/wealth_core/goal_math.py`; `workflows/models-and-reporting.md` | **PARTIAL** | MC仅用户输入假设/种子；样本份额不是校准现实概率 | 资产/收入相关冲击、历史重放和样本外校准 |
-| D09 | `decision_and_execution` 硬约束→多个候选→审批与比较 | **新增** `policies/core-decision.md`; `workflows/skill-first-execution.md`; 原 `lib/wealth_core/integrated.py` 仅计算辅助 | **PARTIAL** | 真实宿主调用和最终报告流程未 E2E；缺多方案质量评估 | 手工 rubric + 两客户端真实执行核查 |
-| D10 | `audit_and_monitoring` 来源/版本/触发/纠错 | **新增** `workflows/dynamic-review-protocol.md`; `workflows/report-contract.md`; `lib/wealth_core/dynamic.py`; 架构审查脚本 | **PARTIAL** | 无经同意的安全存储/定时工作流；守卫只查结构 | 真实前后计划差异记录、数据删除验证、授权调度验收 |
+| D01 | `profile_and_data_quality`: veracidade, titularidade e moeda dos dados | `schemas/profile-v5.schema.json`; `lib/wealth_core/profile.py`; `references/architecture-10-domains.md` | **PARTIAL** | Sem conciliação automática de extratos bancários autorizada; informações ditas pelo usuário não equivalem a documentos verificados | Testar conflitos de dados, titularidade e contas duplicadas; no futuro, conector somente leitura |
+| D02 | `jurisdiction_and_compliance`: identidade regional, contrato, tributação e direito patrimonial | `workflows/jurisdiction-tax.md`; `lib/wealth_core/jurisdiction_v5.py`; `workflows/host-research-protocol.md` | **PARTIAL** | Não há motor tributário local anual completo; a vigência atual das normas oficiais não foi verificada pelo host em uma execução real | Validar primeiro a obtenção das normas oficiais de Shenzhen, Xangai, Nova York e Chicago e os limites corretos de identidade |
+| D03 | `personal_cashflow`: recebimentos, despesas, dívidas e pools de caixa | `lib/wealth_core/finance.py`; `lib/wealth_core/household.py` | **PARTIAL** | A renda líquida investível sem verificação bancária é um valor condicional; a previdência social, a aposentadoria e a amortização de contratos de dívida não estão completas | Conciliação de fluxo de caixa; patrimônio líquido e direitos restritos não podem ser contabilizados duas vezes |
+| D04 | `life_cycle_and_goals`: ALM familiar e ciclo de vida de 10–30 anos | `lib/wealth_core/household.py`; `workflows/lifecycle-and-safety.md` | **PARTIAL** | Casamento, herança, seguros, mudança transfronteiriça e aposentadoria ainda não formam um modelo numérico completo | Casos de correspondência entre prazo e dívida e de conformidade em previdência/proteção |
+| D05 | `economics_and_evidence`: matemática, evidências empíricas, experiência e direito separados; arbitragem de conflitos | `policies/theory_graph.json`; `lib/wealth_core/evidence.py`; **novo** `workflows/theory-evidence-and-conflicts.md`; `assets/claim-card-example.json` | **PARTIAL** | 12 teorias e 7 grupos de relações, sem uma revisão sistemática completa; a busca real de artigos e a classificação de qualidade cabem ao host | Amostragem de verificação real das cadeias fonte → afirmação → decisão e testes de contraexemplos |
+| D06 | `long_term_macro`: juro real, inflação na moeda local e avaliações como variáveis lentas | `references/long-horizon-macro.md`; `lib/wealth_core/macro_review.py` | **PARTIAL** | Não há distribuição calibrada de retornos de longo prazo do mercado de capitais; os dados da fonte não viram previsão automaticamente | Coleta oficial de dados macro pelo host, correspondência de moedas e sensibilidade a cenários |
+| D07 | `investment_policy`: custos, alocação de ativos, orçamento de risco e posição tributária | `lib/wealth_core/portfolio.py`; `workflows/portfolio-and-macro.md`; `policies/core-decision.md` | **PARTIAL** | Os canais de investimento elegíveis em cada jurisdição e a carteira líquida após impostos ainda não foram construídos | Primeiro criar um modelo de IPS, testando custos, impostos, liquidez e acessibilidade |
+| D08 | `simulation_and_risk`: fluxo de caixa, juros compostos reais, choques e probabilidades | `lib/wealth_core/simulation.py`; `lib/wealth_core/goal_math.py`; `workflows/models-and-reporting.md` | **PARTIAL** | Monte Carlo apenas com premissas e semente fornecidas pelo usuário; a fração de amostras não é probabilidade real calibrada | Choques correlacionados de ativos e renda, repetição histórica e calibração fora da amostra |
+| D09 | `decision_and_execution`: restrições rígidas → candidatos múltiplos → aprovação e comparação | **Novos** `policies/core-decision.md`; `workflows/skill-first-execution.md`; `lib/wealth_core/integrated.py` original, apenas como apoio de cálculo | **PARTIAL** | Chamadas reais do host e o fluxo final do relatório não passaram por E2E; falta avaliação de qualidade de planos múltiplos | Rubrica manual + verificação de execução real nos dois clientes |
+| D10 | `audit_and_monitoring`: fonte, versão, gatilho e correção de erros | **Novos** `workflows/dynamic-review-protocol.md`; `workflows/report-contract.md`; `lib/wealth_core/dynamic.py`; script de revisão da arquitetura | **PARTIAL** | Não há armazenamento seguro com consentimento nem fluxo de trabalho agendado; a guarda verifica apenas a estrutura | Registro real das diferenças entre planos anteriores e atuais, verificação de exclusão de dados e aceitação do agendamento autorizado |
 
-## C. 12 个原始工作流状态逐项对照
+## C. Os 12 estados originais do fluxo de trabalho, item a item
 
-| 状态 | 执行责任 | v5.1 规范/实现 | 验收结论 |
+| Estado | Responsabilidade de execução | Norma/implementação na v5.1 | Conclusão da aceitação |
 |---|---|---|---|
-| `INTAKE` | Host | `workflows/intake.md` + `workflows/skill-first-execution.md` | **规约具备**，只取相关财务事实 |
-| `CAPABILITY_CHECK` | Host | `workflows/host-research-protocol.md` | **规约具备**；真实能力清单未宿主实机核验 |
-| `FACT_VERIFICATION` | Host + 可选计算 | `SKILL.md`; `lib/wealth_core/profile.py` | **部分**；只能检查提供的数据，不能验证银行真伪 |
-| `JURISDICTION_GATE` | Host 使用官方来源 | `workflows/jurisdiction-tax.md`; `policies/core-decision.md` | **部分**；法律实质尚未通过当前资料的独立认证 |
-| `HOUSEHOLD_SOLVENCY` | Host + Math | `workflows/lifecycle-and-safety.md`; `lib/wealth_core/finance.py` | **部分**；保险/负债覆盖不足 |
-| `GOAL_AND_LIFECYCLE` | Host | `workflows/lifecycle-and-safety.md`; `lib/wealth_core/household.py` | **部分**；正式长期负债匹配模型不足 |
-| `EVIDENCE_RESEARCH` | Host 查原始来源，Skill定方法 | `workflows/theory-evidence-and-conflicts.md` | **规约已加强**；真实文献研究未 E2E |
-| `MACRO_SCENARIOS` | Host + Math | `references/long-horizon-macro.md`; `lib/wealth_core/macro_review.py` | **部分**；模型无历史校准 |
-| `CANDIDATE_PLANS` | Host | `policies/core-decision.md` + `workflows/models-and-reporting.md` | **规约具备**；报告质量需 E2E |
-| `DETERMINISTIC_AND_STOCHASTIC_VALIDATION` | 可选 Math + Host复核 | `scripts/wealth_v5.py`; `lib/wealth_core/simulation.py` | **算术测试通过**；概率校准未实现 |
-| `POLICY_CHECK` | Host 遵守 Skill 规则 | `policies/core-decision.md` + `SKILL.md` | **规约具备**；实际不同工具权限需 E2E |
-| `EXPLAIN_AND_MONITOR` | Host + 用户审批，调度可选 | `workflows/report-contract.md`; `workflows/dynamic-review-protocol.md` | **按需复核规约具备**，后台监控不存在 |
+| `INTAKE` | Host | `workflows/intake.md` + `workflows/skill-first-execution.md` | **Norma presente**, coletando apenas os fatos financeiros relevantes |
+| `CAPABILITY_CHECK` | Host | `workflows/host-research-protocol.md` | **Norma presente**; a lista real de capacidades não foi verificada em host real |
+| `FACT_VERIFICATION` | Host + cálculo opcional | `SKILL.md`; `lib/wealth_core/profile.py` | **Parcial**; só é possível checar os dados fornecidos, não validar a autenticidade de extratos bancários |
+| `JURISDICTION_GATE` | Host, usando fontes oficiais | `workflows/jurisdiction-tax.md`; `policies/core-decision.md` | **Parcial**; o mérito jurídico ainda não passou por certificação independente das fontes atuais |
+| `HOUSEHOLD_SOLVENCY` | Host + matemática | `workflows/lifecycle-and-safety.md`; `lib/wealth_core/finance.py` | **Parcial**; cobertura insuficiente de seguros e passivos |
+| `GOAL_AND_LIFECYCLE` | Host | `workflows/lifecycle-and-safety.md`; `lib/wealth_core/household.py` | **Parcial**; falta um modelo formal de correspondência entre dívidas e metas de longo prazo |
+| `EVIDENCE_RESEARCH` | Host consulta as fontes originais; a Skill define o método | `workflows/theory-evidence-and-conflicts.md` | **Norma reforçada**; a pesquisa bibliográfica real não passou por E2E |
+| `MACRO_SCENARIOS` | Host + matemática | `references/long-horizon-macro.md`; `lib/wealth_core/macro_review.py` | **Parcial**; o modelo não tem calibração histórica |
+| `CANDIDATE_PLANS` | Host | `policies/core-decision.md` + `workflows/models-and-reporting.md` | **Norma presente**; a qualidade do relatório precisa de E2E |
+| `DETERMINISTIC_AND_STOCHASTIC_VALIDATION` | Matemática opcional + revisão do host | `scripts/wealth_v5.py`; `lib/wealth_core/simulation.py` | **Testes aritméticos aprovados**; calibração de probabilidades não implementada |
+| `POLICY_CHECK` | Host, seguindo as regras da Skill | `policies/core-decision.md` + `SKILL.md` | **Norma presente**; o comportamento com diferentes permissões de ferramentas precisa de E2E |
+| `EXPLAIN_AND_MONITOR` | Host + aprovação do usuário; agendamento opcional | `workflows/report-contract.md`; `workflows/dynamic-review-protocol.md` | **Norma de revisão sob demanda presente**; monitoramento em segundo plano não existe |
 
-**流程分支**：对“月薪 2 万元如何做预算”等问题可略过无关的复杂宏观/跨境研究；但任何实际法税决策均不能绕过适用法域与有效来源核验。`NOT_APPLICABLE` 应说明原因，不能随意删除状态定义。
+**Ramificações do fluxo:** em perguntas como "como fazer um orçamento com salário de 20 mil yuans" é possível omitir pesquisas macro ou transfronteiriças irrelevantes; mas nenhuma decisão tributária ou jurídica real pode contornar a verificação da jurisdição aplicável e da fonte vigente. `NOT_APPLICABLE` deve vir acompanhado da justificativa; não se pode excluir arbitrariamente a definição de um estado.
 
-## D. 边界、安全和证据核对
+## D. Limites, segurança e conferência de evidências
 
-| 原始硬约束 | v5.1 处理 | 仍有何风险 |
+| Restrição rígida original | Tratamento na v5.1 | Riscos remanescentes |
 |---|---|---|
-| L0–L3 权限与宿主工具能力 | `workflows/host-research-protocol.md`；L1/2需明示授权，L3金融/税务动作**默认不执行** | 真实宿主权限行为待端到端测试 |
-| 不把 PF 模拟收益或名义资金算作个人资产 | `SKILL.md`; `lib/wealth_core/finance.py`；跨境 PF 测试输入 | 无法核验真实平台/银行流水；仅对合成数据校验 |
-| 不混合 CNY/USD，除非注明日期和汇率 | `lib/wealth_core/fx.py`; `references/architecture-10-domains.md` | 用户需要提供可信估值及汇率来源 |
-| 当前法律与税率必须来自有效官方资料 | `workflows/host-research-protocol.md`; 法域预检仅给问题清单 | 没有联网/许可时输出 `NOT_VERIFIED` 而非精准税额 |
-| 不将模拟达标样本比率当成校准概率 | `SKILL.md`; `lib/wealth_core/simulation.py` | 用户输入收益分布未经科学校准 |
-| 不因单月宏观新闻触发自动交易 | `workflows/dynamic-review-protocol.md`; `references/long-horizon-macro.md` | 模拟假设更新仍需人工判断 |
-| 不在没有存储/定时权限时宣称持续监控 | `workflows/dynamic-review-protocol.md` | 真实持续监控未实现 |
-| 版权和隐私 | 存**索引/命题**而非受版权保护书籍全文；只用虚构例子、禁传私人数据 | 公开发布前仍需手动安全检查 |
+| Permissões L0–L3 e capacidades de ferramentas do host | `workflows/host-research-protocol.md`; L1/L2 exigem autorização explícita; ações financeiras/tributárias de L3 **não são executadas por padrão** | O comportamento real das permissões no host ainda precisa de teste E2E |
+| Não tratar lucro simulado da PF nem valores nominais como patrimônio pessoal | `SKILL.md`; `lib/wealth_core/finance.py`; entradas de teste da PF transfronteiriça | Não é possível verificar extratos reais de plataforma ou banco; a validação usa apenas dados sintéticos |
+| Não misturar CNY e USD sem indicar data e câmbio | `lib/wealth_core/fx.py`; `references/architecture-10-domains.md` | O usuário precisa fornecer avaliações confiáveis e fontes de câmbio |
+| Leis e alíquotas atuais devem vir de fontes oficiais vigentes | `workflows/host-research-protocol.md`; a pré-verificação jurisdicional fornece apenas uma lista de perguntas | Sem acesso à rede ou sem permissão, a saída deve ser `NOT_VERIFIED`, nunca um valor exato de imposto |
+| Não tomar como probabilidade calibrada a fração de cenários favoráveis em simulação | `SKILL.md`; `lib/wealth_core/simulation.py` | As distribuições de retorno fornecidas pelo usuário não são cientificamente calibradas |
+| Não acionar negociações automáticas por causa de um único dado macro mensal | `workflows/dynamic-review-protocol.md`; `references/long-horizon-macro.md` | Atualizar premissas hipotéticas ainda exige julgamento humano |
+| Não afirmar monitoramento contínuo sem armazenamento ou agendamento autorizados | `workflows/dynamic-review-protocol.md` | O monitoramento contínuo real não foi implementado |
+| Direitos autorais e privacidade | Armazena **índices/proposições**, e não o texto integral de livros protegidos; usa apenas exemplos fictícios e proíbe dados privados em trânsito | Antes da publicação pública, ainda é necessária uma verificação manual de segurança |
 
-## E. 本次测试与执行记录（2026-10-11）
+## E. Testes e registros de execução desta versão (2026-10-11)
 
-| 测试 | 运行命令或文件 | 状态 |
+| Teste | Comando ou arquivo executado | Estado |
 |---|---|---|
-| 架构结构守卫 | `python3 tools/check_architecture.py --strict` | `PASS`（10/10 域，12/12 状态，原稿哈希一致，须有本报告） |
-| 旧版回归 | `python3 -m unittest discover -s skills/personal-finance-planner/tests -p 'test_*.py' -q` | `PASS`（46项） |
-| v5 原有功能 + 本版架构守卫负例测试 | `python3 -m unittest discover -s tests -p 'test_*.py' -q` | `PASS`（原86项 + 两组架构守卫测试共22项 = 108项，合计 154 项） |
-| 五案例离线试运行 | 深圳、上海、纽约、芝加哥、跨境 PF，`wealth_v5.py run --format json` | `PASS`（仅用户输入与模型约束核查，不核验真实税额） |
-| 断网、跨宿主权限和直接研究 | 手工宿主测试文档 `tests/host_e2e/ACCEPTANCE_v5.1.md` | **NOT_TESTED**：没有 Codex/Claude 实机记录 |
-| 正式全球税务/宏观数据的实质正确性 | 独立专业验证 | **NOT_TESTED/NOT_IMPLEMENTED** |
+| Guarda estrutural da arquitetura | `python3 tools/check_architecture.py --strict` | `PASS` (10/10 domínios, 12/12 estados, hash do original conferido, este relatório presente) |
+| Regressão da versão anterior | `python3 -m unittest discover -s skills/personal-finance-planner/tests -p 'test_*.py' -q` | `PASS` (46 itens) |
+| Funcionalidades originais da v5 + testes negativos da guarda desta versão | `python3 -m unittest discover -s tests -p 'test_*.py' -q` | `PASS` (86 originais + 22 dos dois grupos de testes da guarda arquitetural = 108 itens; total de 154 itens) |
+| Teste offline com cinco casos | Shenzhen, Xangai, Nova York, Chicago e PF transfronteiriça, `wealth_v5.py run --format json` | `PASS` (apenas verificação de entradas do usuário e restrições do modelo; não verifica impostos reais) |
+| Ferramentas de rede, permissões cruzadas entre hosts e pesquisa direta | Documento de teste manual de host `tests/host_e2e/ACCEPTANCE_v5.1.md` | **NOT_TESTED**: não há registro real no Codex/Claude |
+| Exatidão substantiva de dados tributários globais e macro | Verificação profissional independente | **NOT_TESTED/NOT_IMPLEMENTED** |
 
-> 测试总数以执行日志为准；增加或修订测试后必须同步更新本节。守卫检测的是架构一致性和必要资料**存在性**，不验证实际研究质量。
+> O total de testes segue o registro de execução; sempre que testes forem acrescentados ou revisados, esta seção deve ser atualizada. A guarda verifica a consistência arquitetural e a **existência** dos materiais exigidos, mas não avalia a qualidade real da pesquisa.
 
-## F. 技术债、偏离与下一阶段顺序
+## F. Dívida técnica, desvios e ordem da próxima etapa
 
-1. **v5.0 主集成代码仍较大**：目前作为兼容的辅助程序保留，不能把其 `host-queue` 输出看成宿主已执行。下一阶段择机将宿主规划逻辑与确定性数学计算拆开，不应影响用户可复算性。
-2. **循证动态研究未形成现实宿主闭环**：指令已存在，须先通过 Codex 和 Claude Code 各自实机工具链测试，完整留存检索的官方文本、日期、逻辑、降级及报告证据。
-3. **跨法域税法范围太大**：以四城市 + 跨境 PF 五个标准案例为有限范围验收，不可直接宣布全球覆盖；优先官方有效规则、家庭身份、收入性质。
-4. **长期实际收益分布未科学校准**：先抓取真实且许可使用的长期市场数据，再做资本市场假设、敏感性、历史重放和失效边界研究。
-5. **缺安全数据持久化和自动复核**：在获用户授权、完成威胁建模及数据生命周期设计前，不增加默认后台功能。
+1. **O código principal da v5.0 ainda é grande**: ele é mantido como auxiliar compatível e a saída do `host-queue` não deve ser lida como execução pelo host. Na próxima etapa, separar, no momento oportuno, a lógica de planejamento do host do cálculo determinístico, sem prejudicar a reprodutibilidade para o usuário.
+2. **O ciclo de pesquisa dinâmica baseada em evidências ainda não se fechou no host real**: as instruções existem, mas é preciso primeiro testar no Codex e no Claude Code, com as respectivas cadeias de ferramentas, e guardar o texto oficial consultado, as datas, a lógica, as degradações e as evidências do relatório.
+3. **O escopo tributário entre jurisdições é grande demais**: a aceitação limita-se a quatro cidades mais cinco casos padronizados de PF transfronteiriça; não se pode anunciar cobertura global. Priorize as regras oficiais vigentes, a identidade familiar e a natureza da renda.
+4. **Os retornos reais de longo prazo ainda não foram calibrados cientificamente**: primeiro obter dados reais de mercado de longo prazo cujo uso seja permitido, depois fazer hipóteses de mercado de capitais, sensibilidade, repetição histórica e estudo dos limites de validade.
+5. **Ainda faltam persistência segura de dados e revisão automática**: antes de obter autorização do usuário, concluir a modelagem de ameaças e o desenho do ciclo de vida dos dados, não se deve adicionar funcionalidades de segundo plano por padrão.
 
-**结论：** v5.1.0 回归并保留原始 v0.4 的十域十二态、Skill/Host职责、法税和现金安全硬门槛以及可复算性；所有领域成熟度仍为**PARTIAL**。本次完成的是架构对齐和发布治理工程，不得宣称“完整财务规划 Agent 已完成”。
+**Conclusão:** a v5.1.0 mantém e preserva o original v0.4 (dez domínios, doze estados, responsabilidades entre Skill e host, barreiras rígidas de tributação e de caixa, e reprodutibilidade); todos os níveis de maturidade dos domínios continuam **PARTIAL**. O que foi concluído nesta versão é o alinhamento arquitetural e a engenharia de governança de publicação; não se deve afirmar que "o Agente completo de planejamento financeiro está pronto".

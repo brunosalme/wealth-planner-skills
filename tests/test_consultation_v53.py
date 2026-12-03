@@ -192,7 +192,7 @@ class ProfessionalConsultationTests(unittest.TestCase):
         t=(ROOT/'tests/skill_vs_baseline/README.md').read_text()
         self.assertIn('NOT_RUN',t)
         self.assertIn('same',t.lower())
-        self.assertIn('not a substitute',t.lower())
+        self.assertIn('não é substituto',t.lower())
 
 
 if __name__=='__main__':unittest.main()

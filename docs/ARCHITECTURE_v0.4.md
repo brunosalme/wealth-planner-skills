@@ -1,64 +1,64 @@
-# Wealth Planner Skill — v0.4 implementation architecture
+# Wealth Planner Skill — arquitetura de implementação v0.4
 
-Date: 2026-10-11. This document records what *exists in code*; it is not a speculative roadmap.
+Data: 2026-10-11. Este documento registra o que *existe no código*; não é um roteiro especulativo.
 
-## Three-layer model
+## Modelo em três camadas
 
 ```text
-Claude Code / Codex host Agent  [understands request, permissions, host tools]
+Agente HOST do Claude Code / Codex  [entende a solicitação, as permissões e as ferramentas do host]
                  |
-          Skill SKILL.md         [intake/research/model/evidence workflow]
+          Skill SKILL.md         [fluxo de trabalho de entrevista/pesquisa/modelo/evidência]
                  |
-          wealth_cli.py         [stdlib validation/router/local conditional math]
+          wealth_cli.py         [validação, roteamento e matemática condicional local, só biblioteca padrão]
                  |
        lib/wealth_core/
-       profile.py               [strict data contract]
-       capabilities.py          [declaration validation + conservative states]
-       orchestration.py         [jurisdiction map + required host actions + receipts]
-       finance.py               [Decimal currency-isolated finance snapshot]
-       report.py                [human-readable explainable output]
-       data/official_domains    [domain allowlist ONLY, not current law]
+       profile.py               [contrato de dados rigoroso]
+       capabilities.py          [validação das declarações de capacidade + estados conservadores]
+       orchestration.py         [mapa de jurisdições + ações obrigatórias do host + recibos]
+       finance.py               [instantâneo financeiro em Decimal com moedas isoladas]
+       report.py                [saída explicável em linguagem humana]
+       data/official_domains    [APENAS lista de domínios permitidos, não é a lei vigente]
 ```
 
-## Data flow
+## Fluxo de dados
 
 ```text
-User question + private profile (synthetic example as test)
- -> parse profile/schema v0.4, facts vs assumptions
- -> report declared capability manifest (offline is default)
- -> derive country/state/city and bank/income/asset contacts
- -> emit needed actions [research law / macro / read files only when requested]
- -> deterministic cashflow in currency-separated buckets
- -> inspect externally supplied receipts (optional, metadata only)
- -> 12 workflow-stage statuses + blocked decisions + source/amount audit hashes
- -> host converts to user-facing explanation and invokes REAL tools where permitted
+Pergunta do usuário + perfil privado (exemplo sintético como teste)
+ -> analisa o perfil/esquema v0.4, fatos separados das premissas
+ -> declara o manifesto de capacidades (offline é o padrão)
+ -> deriva país/estado/cidade e contatos de banco/renda/ativos
+ -> emite as ações necessárias [pesquisar a lei / macro / ler arquivos só quando solicitado]
+ -> fluxo de caixa determinístico em contas separadas por moeda
+ -> inspeciona recibos fornecidos externamente (opcional, apenas metadados)
+ -> 12 status de etapas do fluxo + decisões bloqueadas + hashes de auditoria de fontes e valores
+ -> o host converte em explicação ao usuário e chama ferramentas REAIS quando permitido
 ```
 
-### Hand-off protocol
+### Protocolo de transferência
 
-`python scripts/wealth_cli.py plan --input X --capabilities Y --format json` returns:
+`python scripts/wealth_cli.py plan --input X --capabilities Y --format json` retorna:
 
-- `requested_host_actions[].{id,kind,requires,scope,state,fallback}`: what a host with those declarations should consider doing. **This is not execution.**
-- `host_action_receipts.items[]`: source metadata provided by the host, checked for action ID, date, hash, apparent official-domain match, tax year. The program DOES NOT parse the source content or conclude law applicability.
-- `financial_snapshot.currency_buckets`: conditional declared personal cash flow, not definitive tax-adjusted investable wealth.
-- `blocked_decisions`: fixed safety constraints that cannot be removed by a citation or tool manifest alone.
-- `audit` SHA256 IDs to compare identical inputs and declared capabilities across runs; no private persistent store.
+- `requested_host_actions[].{id,kind,requires,scope,state,fallback}`: o que um host com essas declarações deveria considerar fazer. **Isto não é execução.**
+- `host_action_receipts.items[]`: metadados das fontes fornecidos pelo host, verificados quanto ao ID da ação, data, hash, correspondência aparente com domínio oficial e ano-base. O programa **NÃO** lê o conteúdo das fontes nem conclui sobre a aplicabilidade da lei.
+- `financial_snapshot.currency_buckets`: fluxo de caixa pessoal condicional declarado, não patrimônio definitivo líquido de impostos.
+- `blocked_decisions`: restrições fixas de segurança que não podem ser removidas apenas por uma citação ou por um manifesto de ferramentas.
+- `audit`: IDs SHA256 para comparar entradas idênticas e capacidades declaradas entre execuções; sem armazenamento privado persistente.
 
-### Why the core is inside Skill
+### Por que o núcleo fica dentro da Skill
 
-Copying just `SKILL.md` or just `skills/personal-finance-planner/` should preserve portable execution. A root-level `wealth_core/` package would disappear when a Skill installer fetches only the Skill subfolder. Canonical code is therefore `skills/personal-finance-planner/lib/wealth_core` in v0.4; a future service can import or publish this package separately with proper packaging.
+Copiar apenas o `SKILL.md` ou apenas `skills/personal-finance-planner/` deve preservar a execução portátil. Um pacote `wealth_core/` na raiz desapareceria quando um instalador da Skill buscasse apenas a subpasta da Skill. Por isso, o código canônico fica em `skills/personal-finance-planner/lib/wealth_core` na v0.4; um serviço futuro poderá importar ou publicar este pacote separadamente, com empacotamento adequado.
 
-## Boundaries
+## Limites
 
-The Skill is NOT a scheduler or independent Agent; it has no web/network method and doesn't know what tools Codex/Claude really have. The host must map logical capabilities to actual tool calls and give consent and outputs. The financial snapshot includes only realized, bank-received net amounts, not untransferred PF simulated profits. If tax is unknown, the account's available invested income is unverified. Cross-currency units never silently convert. Debt payments are counted exactly once from liabilities. No automatic external side effects.
+A Skill NÃO é um agendador nem um Agente independente; não tem método de web/rede e não sabe quais ferramentas o Codex/Claude realmente possuem. O host precisa mapear as capacidades lógicas para chamadas de ferramentas reais e obter o consentimento e as saídas. O instantâneo financeiro inclui apenas valores realizados e líquidos já recebidos no banco, e não lucros simulados da PF ainda não transferidos. Se o imposto for desconhecido, a renda investível da conta fica não verificada. Unidades de moedas diferentes nunca são convertidas silenciosamente. Pagamentos de dívida são contados exatamente uma vez a partir dos passivos. Não há efeitos externos automáticos.
 
-## Next version dependencies
+## Dependências das próximas versões
 
-- v0.5: effective-dated tax, payroll and jurisdiction-specific calculators, authoritative evidence interpretation, official source replay fixtures.
-- v0.6: portfolios, social security/401(k) and pensions, multi-currency ledger with dated FX, goals-based asset-liability matching and estate/insurance review.
-- v0.7: long-term calibrated capital market models, historical scenarios, loss/sequence risks and sensitivity analysis.
-- v0.8+: authorized private account integrations, local/private persistence, controlled scheduling, security and compliance evaluation.
+- v0.5: calculadoras de impostos, de folha de pagamento e específicas por jurisdição com vigência datada, interpretação autoritativa de evidências, fixtures de reprodução de fontes oficiais.
+- v0.6: carteiras, previdência social/401(k) e pensões, livro-razão multimoeda com câmbio datado, correspondência de ativos e passivos por metas e revisão de herança e seguros.
+- v0.7: modelos de mercado de capitais de longo prazo calibrados, cenários históricos, riscos de perda e de sequência e análise de sensibilidade.
+- v0.8+: integrações privadas autorizadas com contas, persistência local/privada, agendamento controlado, avaliação de segurança e de conformidade.
 
-## Manual real-host acceptance (not yet done)
+## Aceitação manual em host real (ainda não feita)
 
-See `tests/host_e2e/README.md`. CI does NOT certify real Claude/Codex invocation, latest laws or internet access. All external host capabilities are simulated by input manifests in unit tests.
+Veja `tests/host_e2e/README.md`. O CI NÃO certifica a invocação real de Claude/Codex, as leis mais recentes nem o acesso à internet. Todas as capacidades externas do host são simuladas por manifestos de entrada nos testes unitários.

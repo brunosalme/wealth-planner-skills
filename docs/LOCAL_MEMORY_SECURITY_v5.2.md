@@ -1,63 +1,63 @@
-# v5.2 Opt-in Local Financial Memory — design, consent and threat model
+# v5.2 Memória financeira local opcional com consentimento — desenho, consentimento e modelo de ameaças
 
-**Status:** Developer Preview; Linux POSIX behavior covered by local tests. macOS and Windows are specified but NOT independently tested. This optional support utility is not an Agent, backend daemon, scheduler, financial account integration or hosted data store.
+**Status:** Developer Preview; o comportamento em POSIX do Linux é coberto pelos testes locais. macOS e Windows estão especificados, mas NÃO foram testados de forma independente. Este utilitário de apoio opcional não é um Agente, um daemon de back-end, um agendador, uma integração com contas financeiras nem um armazenamento de dados hospedado.
 
-## Product contract
+## Contrato do produto
 
-The Skill is always usable without memory. On first launch, **do not create or read a private profile**. A host Agent may offer persistence after completing a normal planning task; only user approval unlocks each operation. The host (not this package) executes all command-line actions using the permissions actually available. The host must not derive approval from the presence of a vault, a chat history snippet, a `--consent-*` flag, or the preview checksum.
+A Skill sempre pode ser usada sem memória. No primeiro uso, **não crie nem leia um perfil privado**. Um Agente hospedeiro pode oferecer persistência depois de concluir uma tarefa normal de planejamento; somente a aprovação do usuário libera cada operação. O host (e não este pacote) executa todas as ações de linha de comando, usando as permissões efetivamente disponíveis. O host não pode deduzir aprovação pela existência de um cofre, por um trecho do histórico de conversa, por uma flag `--consent-*` ou pelo checksum da prévia.
 
-| User action | Host flow | Who performs the operation | Permission | Result |
+| Ação do usuário | Fluxo no host | Quem executa a operação | Permissão | Resultado |
 |---|---|---|---|---|
-| Ask one-off financial question | No private memory access | Host + Skill guidance | Normal task | No vault |
-| Enable local memory | Explain scope, storage location, risks; ask before initialization | Host invokes `init` | Explicit L2 | Encrypted vault, key in separate private folder |
-| Resume planning from prior records | Ask permission to access existing vault, read minimal summary | Host invokes `read` | Explicit L1 each read | Date-stamped facts, freshness warnings |
-| Propose new observations/plan | Normalize facts, check evidence/ownership, preview exact JSON | Host invokes `preview` | Explicit L1 | Preview + `change_sha256`, no write |
-| Save new observations/plan | Show proposed changes and digest, wait for approval; use expected revision and checksum | Host invokes `update` | Explicit L2 each write | Atomic revision increment |
-| Compare old/new | Inspect two revision snapshots and explain *observed differences* | Host invokes `compare` | Explicit L1 | Change list, no automatic financial action |
-| Correct/forget facts | Explain consequences for derived plans and other records | Host invokes `forget`/`purge` | Explicit L2 | Encrypted state overwritten with redaction |
-| Remove local profile | Explain effect and deletion limits, verify exact profile ID | Host invokes `delete` | Explicit L2 | Deletes vault and matching local key |
-| Export JSON | Explain plaintext risk; user prepares private output directory | Host invokes `export` | L1 + acknowledgement | New mode-0600 plaintext JSON; never public repo |
+| Fazer uma pergunta financeira pontual | Sem acesso à memória privada | Host + orientação da Skill | Tarefa normal | Nenhum cofre |
+| Ativar a memória local | Explicar o escopo, o local de armazenamento e os riscos; pedir autorização antes da inicialização | Host invoca `init` | L2 explícito | Cofre criptografado, chave em pasta privada separada |
+| Retomar o planejamento a partir de registros anteriores | Pedir permissão para acessar o cofre existente e ler um resumo mínimo | Host invoca `read` | L1 explícito a cada leitura | Fatos com data, avisos de desatualização |
+| Propor novas observações/plano | Normalizar os fatos, verificar as evidências e a titularidade, pré-visualizar o JSON exato | Host invoca `preview` | L1 explícito | Prévia + `change_sha256`, sem gravação |
+| Salvar novas observações/plano | Mostrar as alterações propostas e o digest, aguardar aprovação; usar a revisão esperada e o checksum | Host invoca `update` | L2 explícito a cada gravação | Incremento atômico de revisão |
+| Comparar antigo/novo | Inspecionar dois instantâneos de revisão e explicar as *diferenças observadas* | Host invoca `compare` | L1 explícito | Lista de alterações, sem ação financeira automática |
+| Corrigir/esquecer fatos | Explicar as consequências para os planos derivados e outros registros | Host invoca `forget`/`purge` | L2 explícito | Estado criptografado sobrescrito com redação |
+| Remover o perfil local | Explicar o efeito e os limites da exclusão; confirmar o ID exato do perfil | Host invoca `delete` | L2 explícito | Apaga o cofre e a chave local correspondente |
+| Exportar em JSON | Explicar o risco do texto puro; o usuário prepara um diretório privado de saída | Host invoca `export` | L1 + reconhecimento | Novo JSON em texto puro com modo 0600; nunca no repositório público |
 
-**Preview fingerprint:** `change_sha256` hashes the profile id, revision and normalized change payload. It is **not authentication, a signature, evidence of human approval, or secret authorization token**. It prevents accidental substitution of payload between the displayed preview and subsequent update. The update also verifies the expected revision to avoid silently overwriting concurrent edits. Re-preview/reapprove if revision changes.
+**Impressão digital da prévia:** `change_sha256` faz o hash do ID do perfil, da revisão e do conteúdo normalizado das alterações. Ele **não é autenticação, nem assinatura, nem prova de aprovação humana, nem token secreto de autorização**. Serve para impedir a substituição acidental do conteúdo entre a prévia exibida e a atualização posterior. A atualização também verifica a revisão esperada, para evitar a sobrescrita silenciosa de edições concorrentes. Se a revisão mudar, faça nova prévia e nova aprovação.
 
-## Data minimization and meaning
+## Minimização de dados e significado
 
-- Four logical layers are kept inside ONE encrypted blob: `facts_current` (profile and latest aggregates), `snapshots` (past financial status), `plans` / `decisions` (short rationales, assumptions and approvals), `events` (revision/timestamp/fields changed).
-- Allowlisted fields are city/region/country claims, household status, income type and aggregate realized/gross/net money, basic expenses, restricted assets, liabilities, goals, risk preference. All facts include `as_of` date and `confidence`/`source_type`; money fields require an ISO currency code, and PF *bank received* differs from PF simulated account profit.
-- **No** account numbers, tax identifiers, exact addresses, passwords, OAuth keys, brokerage orders, raw transaction feeds, social security numbers, scanned IDs or complete bank statements. Free-text summaries are length-limited and filtered for common secrets, but this is NOT comprehensive DLP.
-- Verified financial facts need a verified source type, reviewed reference and verification date; the tool **cannot** independently inspect the original document. User-reported fields remain user-reported on resumption. Old balances, income and residency claims are marked stale for review; future-dated records are flagged.
-- Monetary values retain original currencies: the vault does not aggregate CNY and USD into one sum or silently apply FX rates.
-- The host may use retrieved facts for a new plan only within the user's authorized scope; any law, price, account value or macro input still needs independent current source verification.
+- Quatro camadas lógicas ficam dentro de UM único bloco criptografado: `facts_current` (perfil e agregados mais recentes), `snapshots` (situação financeira passada), `plans` / `decisions` (justificativas curtas, premissas e aprovações), `events` (revisão, data/hora e campos alterados).
+- Os campos da lista de permissões são: cidade/região/país declarados, situação familiar, tipo de renda e valores agregados realizados/brutos/líquidos, despesas básicas, ativos restritos, passivos, metas e preferência de risco. Todos os fatos incluem a data `as_of` e a `confidence`/`source_type`; os campos monetários exigem um código de moeda ISO, e o valor *recebido no banco* da PF é diferente do lucro da conta simulada da PF.
+- **Não** são armazenados números de conta, identificadores fiscais, endereços exatos, senhas, chaves OAuth, ordens de corretora, feeds brutos de transações, números de seguridade social, documentos digitalizados nem extratos bancários completos. Os resumos em texto livre têm tamanho limitado e são filtrados contra segredos comuns, mas isso NÃO é uma prevenção de perda de dados (DLP) abrangente.
+- Fatos financeiros verificados exigem um tipo de fonte verificada, uma referência revisada e a data da verificação; a ferramenta **não consegue** inspecionar o documento original. Campos informados pelo usuário continuam sendo informados pelo usuário ao serem retomados. Saldos, rendas e declarações de residência antigos são marcados como desatualizados para revisão; registros com data futura são sinalizados.
+- Os valores monetários mantêm suas moedas originais: o cofre não soma CNY e USD em um único total nem aplica taxas de câmbio em silêncio.
+- O host pode usar fatos recuperados em um novo plano apenas dentro do escopo autorizado pelo usuário; qualquer lei, preço, valor de conta ou dado macro ainda exige verificação independente e atual na fonte.
 
-## Local storage paths and portability
+## Caminhos de armazenamento local e portabilidade
 
-| Platform | Encrypted vault root | Key directory |
+| Plataforma | Raiz do cofre criptografado | Diretório da chave |
 |---|---|---|
 | Linux | `${XDG_DATA_HOME:-~/.local/share}/wealth-planner-skill` | `${XDG_CONFIG_HOME:-~/.config}/wealth-planner-skill/private-keys` |
 | macOS | `~/Library/Application Support/WealthPlannerSkill` | `~/Library/Preferences/WealthPlannerSkillKeys` |
 | Windows | `%LOCALAPPDATA%\WealthPlannerSkill` | `%LOCALAPPDATA%\WealthPlannerSkillKeys` |
 
-Inside the vault root: `profiles/<pseudonymous-id>/vault.enc` and a lock metadata file. The 32-byte key lives in the separate local key directory, `<id>.key`. Data paths may be customized to two *distinct*, private folders (`--data-dir`, `--keys-dir`), but are forbidden inside a detected Git repository or via symlink paths.
+Dentro da raiz do cofre: `profiles/<id-pseudonimo>/vault.enc` e um arquivo de metadados de bloqueio. A chave de 32 bytes fica no diretório de chaves local separado, como `<id>.key`. Os caminhos de dados podem ser personalizados para duas pastas *distintas* e privadas (`--data-dir`, `--keys-dir`), mas são proibidos dentro de um repositório Git detectado ou por caminhos de link simbólico.
 
-Codex and Claude Code can reuse the same data only if BOTH run with permitted access to exactly the same **local OS-user** data and key roots. Containers, different users and cloud environments do not automatically share these files. The system never uploads or synchronizes vaults or keys on its own. No personal data is included in the public Skill/release ZIP.
+Codex e Claude Code só podem reutilizar os mesmos dados se AMBOS rodarem com acesso permitido exatamente aos mesmos diretórios de dados e de chaves do **mesmo usuário do sistema operacional**. Contêineres, usuários diferentes e ambientes de nuvem não compartilham esses arquivos automaticamente. O sistema nunca envia nem sincroniza cofres ou chaves por conta própria. Nenhum dado pessoal está incluído no ZIP público da Skill/release.
 
-## Encryption and limitations
+## Criptografia e limitações
 
-- AES-256-GCM with fresh random 12-byte nonce for each save; authenticated ciphertext and profile-associated data binding. Separate local 256-bit key. Missing cryptography library fails closed.
-- Directories configured as 0700 and files as 0600 on tested POSIX hosts, private-file ownership/link checks, symlink defense, atomic replacement, file locking and revision checks. Windows filesystem ACL inheritance is **not a completed independent security evaluation**; review target-machine security before storing valuable personal financial data.
-- Encryption reduces damage from copying the `vault.enc` file **without its key**, but does not protect a compromised OS user or host that can read both, backups/filesystem snapshots/swap, AI session traces or private financial data already pasted into cloud chat.
-- Revocation/deletion destroys live local vault and key only. The program cannot remotely erase previous exports, prior backups, host conversations or connected-system copies. The `.write.lock` and empty profile directories may remain after deletion to avoid unsafe concurrent locking changes; they contain no finance contents but may reveal that a profile existed.
-- Do not promise complete forensic secure erase from solid-state drives, snapshots or backups. Consider disk-level encryption and private backup policies if needed.
+- AES-256-GCM com um nonce aleatório novo de 12 bytes a cada gravação; texto cifrado autenticado e vínculo com os dados associados ao perfil. Chave local separada de 256 bits. Biblioteca de criptografia ausente leva a uma falha fechada.
+- Diretórios configurados como 0700 e arquivos como 0600 nos hosts POSIX testados; verificação de propriedade e de links dos arquivos privados, defesa contra links simbólicos, substituição atômica, bloqueio de arquivo e verificação de revisão. A herança de ACL do sistema de arquivos do Windows **não é uma avaliação de segurança independente concluída**; revise a segurança da máquina de destino antes de guardar dados financeiros pessoais valiosos.
+- A criptografia reduz o dano de copiar o arquivo `vault.enc` **sem a chave**, mas não protege contra um usuário do sistema operacional ou um host comprometido que consiga ler ambos, nem contra backups, snapshots do sistema de arquivos, swap, rastros de sessões de IA ou dados financeiros privados já colados em um chat na nuvem.
+- A revogação/exclusão destrói apenas o cofre local vivo e a chave. O programa não consegue apagar remotamente exportações anteriores, backups antigos, conversas do host ou cópias em sistemas conectados. Os arquivos `.write.lock` e os diretórios de perfil vazios podem permanecer após a exclusão, para evitar mudanças inseguras no bloqueio concorrente; não contêm conteúdo financeiro, mas podem revelar que um perfil existiu.
+- Não prometa uma destruição forense completa dos dados em SSDs, snapshots ou backups. Se necessário, considere a criptografia de disco e políticas privadas de backup.
 
-## Testable invariants and blockers
+## Invariantes testáveis e bloqueios
 
-1. Default execution does not create private storage or read personal files.
-2. Authorization flags are *runtime assertions*; the Skill's workflow requires real user approval before host action. No model can authenticate consent solely through this CLI.
-3. No plaintext fallback; reject unexpected fields, malformed data, missing keys, weakened POSIX permissions, linked files and Git paths.
-4. Second CLI process with access to the same authorized data/key roots can read the same revised state. No implied sync to different machines.
-5. Out-of-date user data is review-needed, not treated as verified and current. Host must never silently promote it.
-6. Approved preview digest and revision must match update; conflicting updates fail and must be re-reviewed.
-7. Forget/clear remove derived summaries that may disclose the forgotten field; full deletion removes local vault/key. User must be told the limits.
-8. No background scheduler, monetary transfer, automated trade or tax filing capability is enabled by memory.
+1. A execução padrão não cria armazenamento privado nem lê arquivos pessoais.
+2. As flags de autorização são *afirmações de execução*; o fluxo de trabalho da Skill exige aprovação real do usuário antes de qualquer ação do host. Nenhum modelo consegue autenticar o consentimento apenas por esta CLI.
+3. Sem fallback para texto puro; rejeita campos inesperados, dados malformados, chaves ausentes, permissões POSIX enfraquecidas, arquivos com link e caminhos Git.
+4. Um segundo processo da CLI com acesso às mesmas raízes de dados/chaves autorizadas consegue ler o mesmo estado revisado. Não há sincronização implícita entre máquinas diferentes.
+5. Dados do usuário desatualizados precisam de revisão; não são tratados como verificados e atuais. O host nunca deve promovê-los silenciosamente.
+6. O digest da prévia aprovada e a revisão precisam coincidir com a atualização; atualizações conflitantes falham e devem ser revisadas de novo.
+7. Esquecer/limpar remove os resumos derivados que possam revelar o campo esquecido; a exclusão completa remove o cofre e a chave locais. O usuário deve ser informado sobre esses limites.
+8. Nenhum agendador em segundo plano, transferência monetária, negociação automática ou capacidade de declaração de impostos é habilitada pela memória.
 
-**Actual host E2E remains NOT_TESTED** for both Codex and Claude Code. Independent subprocess tests are an offline portability proxy only.
+**O E2E real no host continua NOT_TESTED** tanto para o Codex quanto para o Claude Code. Os testes independentes com subprocessos são apenas uma aproximação offline de portabilidade.

@@ -1,63 +1,63 @@
-# Wealth Planner Skill v5.6.0 — 与 ORIGINAL v0.4 总体架构的逐项对照
+# Wealth Planner Skill v5.6.0 — comparação item a item com a arquitetura geral ORIGINAL v0.4
 
-**原始基线：** `docs/BASELINE_ORIGINAL_v0.4.md`；SHA256 `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb`（本版不修改）。
+**Base original:** `docs/BASELINE_ORIGINAL_v0.4.md`; SHA256 `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb` (esta versão não o altera).
 
-**开发基础：** GitHub `bojing951-hash/wealth-planner-skills` main 曾核验为 v5.4.0（commit `ae0f043f0e19ef49c8915fd2a53e324d10561245`）+ 本地未推送 v5.5.0候选。v5.6.0 项目是本地开发结果，**尚未推送到 GitHub**。v5.3/5.4 的版本已有主分支合并记录；v5.5尚未合并。使用 GitHub 时先核对 HEAD、避免覆盖远端并发修改。
+**Base de desenvolvimento:** a `main` do GitHub `bojing951-hash/wealth-planner-skills` foi verificada como v5.4.0 (commit `ae0f043f0e19ef49c8915fd2a53e324d10561245`) + o candidato v5.5.0 local, ainda não enviado. O projeto v5.6.0 é um resultado de desenvolvimento local, **ainda não enviado ao GitHub**. As versões v5.3/5.4 já têm registro de merge na branch principal; a v5.5 ainda não foi mesclada. Ao usar o GitHub, confira antes o HEAD e evite sobrescrever alterações concorrentes no remoto.
 
-**不变目标：** 一套可移植、宿主执行的个人综合财富管理 Skill。主导工作是客观研究、条件化财务诊断、制定长期资源分配政策、明确人类决策者并按需复核。Skill 不拥有独立 Agent/账户操作权。用户提出普通问答时不用强制生成全套 Master Plan。
+**Objetivo inalterado:** um conjunto de Skill portátil, executado pelo host, para gestão patrimonial pessoal abrangente. O trabalho principal é a pesquisa objetiva, o diagnóstico financeiro condicional, a definição de políticas de alocação de recursos de longo prazo, a identificação do responsável humano pela decisão e a revisão sob demanda. A Skill não tem Agente independente nem poder de operar contas. Em perguntas comuns, não é obrigatório gerar o Plano Mestre completo.
 
-## 1. 十大专业域逐一对照
+## 1. Os dez domínios profissionais, um a um
 
-| ID | ORIGINAL v0.4 要求 | v5.6 保留／实现的具体证据 | 完成度 | 未完成／风险 |
+| ID | Exigência do ORIGINAL v0.4 | Evidência mantida/implementada na v5.6 | Grau de conclusão | Pendências e riscos |
 |---|---|---|---|---|
-| D01 用户画像及数据质量 | 真实归属、日期、收入到账/模拟差别 | 保留 v5.5 三账核对；`workflows/personal-wealth-master-plan.md` 建立统一资产负债账本、所有权、来源与净权益差异；`master_plan_quality.py` 否决 PF模拟自有化 | PARTIAL，增强交付规范 | 没有用户真实银行/券商核对与账户所有权确认 |
-| D02 法律税务及司法辖区 | 国家、省州、市、税年、税收居民、投资许可 | 目标资金须通过地区合规门槛；`wealth-policy-and-governance.md` 约束未知税负不能视作0，安排合资格专业转介 | PARTIAL，原域保持 | 尚无现行税法专家级核准、跨境申报自动完成 |
-| D03 现金流、债务、流动性 | 已拥有现金、偿付、应急储备、经营与税务 | `Master Plan` 定义生活/税务/经营/长期资本不可重复占用；资产 earmark<=资产值；基本支出和税未知时不伪造最终可投资现金 | PARTIAL，显著增强 | 无真实多账户同步、汽车贷款本息摊销、现金流实证 |
-| D04 生命周期及目标 | 购房、教育、退休、医疗、继承与不同期限资金 | 客户模板的 `goal/liability register`、目标币种、日期、重要性与 `Liquidity/Longevity/Legacy` 目的分类 | PARTIAL，显著增强 | 无完整终身精算、养老金和信托方案 |
-| D05 经济学、理论与证据 | 理论适用条件和科学冲突 | 保留原循证图谱；工作流标注 CFP、UBS、JPM 公共规划方法仅为**组织理念**、不替代科学验证或承诺收益 | PARTIAL，保留且增强知识适用性 | 尚无持续、全面的原始研究证据质量审查 |
-| D06 长期宏观 | 实际利率、通胀、长期假设 | 保留慢变量机制；Master Plan 分离近端义务与长期资本，不以新闻调仓 | PARTIAL，保留 | 真实跨币种长期资本市场假设缺少充分校准 |
-| D07 投资策略与组合 | 资金适格、风险预算、费用和再平衡 | 强化「资金用途→战略政策」先于产品名单；限定未核验法律/税务/目标时不强行给股票权重 | PARTIAL，保留且有意不扩展产品 | 具体交易品种、持仓优化、实际可投资产品适格性仍缺 |
-| D08 数学与风险 | 可复算、压力情景、无伪精度 | `master_plan_quality.py` 做资源分配唯一性、跨币种约束、行动状态校验；两案例要求联合收入停止/市场回撤等 | PARTIAL，新增静态验证 | 未提供经过校准的金融联合尾部风险概率 |
-| D09 专业决策与执行 | 受限方案优先、比较候选、用户批准 | 规则 `WHEN / THEN / BLOCK IF / OWNER / METRIC / REVIEW`；有状态 quo/改进方案；30/90/365人类责任与证据 | PARTIAL，核心交付升级 | 规则仍需真实宿主执行、专业判断与客户实际采纳 |
-| D10 审计与动态复核 | 来源、审批、快照、状态变化、年度审核 | 客户可更新的 Master Plan；月季年指标及变更触发；默认无记忆，批准后可用原v5.2加密状态记录**短摘要** | PARTIAL，核心交付升级 | 无跨宿主生产级E2E、账户自动同步或后台调度 |
+| D01 Perfil do usuário e qualidade dos dados | Titularidade real, datas, diferença entre recebimentos e valores simulados | Mantém a conferência de três registros da v5.5; `workflows/personal-wealth-master-plan.md` estabelece um livro único de ativos e passivos, com titularidade, fontes e diferença de patrimônio líquido; `master_plan_quality.py` rejeita a contagem de saldo simulado da PF como próprio | PARCIAL, com regras de entrega reforçadas | Não há conferência real de extratos bancários/da corretora nem confirmação de titularidade |
+| D02 Conformidade jurídica e tributária | País, estado/província, cidade, ano-base, residência fiscal, autorizações de investimento | Metas financeiras precisam passar pelo portão de conformidade regional; `wealth-policy-and-governance.md` impede tratar imposto desconhecido como zero e encaminha para profissional qualificado | PARCIAL, mantido | Nenhuma validação por especialista da legislação tributária vigente; declarações transfronteiriças não são feitas automaticamente |
+| D03 Fluxo de caixa, dívidas e liquidez | Caixa já disponível, pagamentos, reserva de emergência, operação e impostos | O `Master Plan` define que recursos de vida, de imposto, de operação e de longo prazo não podem ser ocupados duas vezes; a destinação de um ativo não pode exceder o valor do ativo; sem despesas básicas e impostos conhecidos, não se fabrica caixa final investível | PARCIAL, bastante reforçado | Sem sincronização real de múltiplas contas, sem amortização de financiamento de veículo (juros e principal) e sem evidência empírica do fluxo de caixa |
+| D04 Ciclo de vida e metas | Compra de imóvel, educação, aposentadoria, saúde, herança e recursos com prazos diferentes | `goal/liability register` do modelo do cliente; campos de meta, moeda, data, importância e classificação por finalidade `Liquidity/Longevity/Legacy` | PARCIAL, bastante reforçado | Sem atuária completa de longo prazo, nem modelo de previdência ou de trust |
+| D05 Economia, teoria e evidência | Condições de aplicação das teorias e conflitos científicos | Mantém o grafo de evidências original; o fluxo de trabalho deixa claro que os métodos de planejamento público de CFP, UBS e JPM são apenas **princípios organizacionais**, não substituem validação científica nem prometem retorno | PARCIAL, mantido e com maior aplicabilidade do conhecimento | Não há revisão contínua e abrangente da qualidade da pesquisa original |
+| D06 Macroeconomia de longo prazo | Juro real, inflação e premissas de longo prazo | Mantém as variáveis de evolução lenta; o Plano Mestre separa obrigações de curto prazo do capital de longo prazo e não faz ajuste de carteira por notícias | PARCIAL, mantido | Premissas de mercado de capitais de longo prazo, por moeda, sem calibração suficiente |
+| D07 Estratégia e carteira de investimentos | Elegibilidade dos recursos, orçamento de risco, custos e rebalanceamento | Reforça a ordem "finalidade do recurso → política estratégica" antes da lista de produtos; quando a questão jurídica, tributária ou a meta não estão verificadas, não se impõe um peso de ações | PARCIAL, mantido, sem ampliar produtos de propósito | Operações específicas, otimização de carteira e elegibilidade real dos produtos investíveis continuam faltando |
+| D08 Matemática e risco | Reprodutibilidade, cenários de estresse e ausência de falsa precisão | `master_plan_quality.py` verifica unicidade da alocação de recursos, restrições entre moedas e consistência das ações de 30/90/365; os dois casos exigem estresse conjunto de interrupção de renda e queda de mercado | PARCIAL, nova verificação estática | Não fornece probabilidades calibradas de risco de cauda conjunto |
+| D09 Decisão profissional e execução | Opções restritas primeiro, comparação entre candidatas, aprovação do usuário | Regras no formato `WHEN / THEN / BLOCK IF / OWNER / METRIC / REVIEW`; comparação entre situação atual e alternativas aprimoradas; ações humanas de 30/90/365 dias com responsabilidade e evidência | PARCIAL, entrega principal melhorada | As regras ainda dependem de execução real pelo host, de julgamento profissional e da adoção do plano pelo cliente |
+| D10 Auditoria e revisão dinâmica | Fonte, aprovação, instantâneos, mudanças de estado, revisão anual | Plano Mestre atualizável pelo cliente; indicadores mensais, trimestrais e anuais e gatilhos de mudança; sem memória por padrão; após aprovação, pode-se usar o registro criptografado da v5.2 apenas com **resumo curto** | PARCIAL, entrega principal melhorada | Sem E2E de produção entre hosts, sem sincronização automática de contas e sem agendador em segundo plano |
 
-**总体判定：原始10/10专业域保留、0个因本次升级直接宣告COMPLETE。** D01、D03、D04、D08、D09、D10增强；D02、D05、D06、D07保留并继续挂账缺口。
+**Julgamento geral: os 10/10 domínios profissionais do original foram mantidos; nenhum foi declarado COMPLETO por causa desta atualização.** D01, D03, D04, D08, D09 e D10 foram reforçados; D02, D05, D06 e D07 foram mantidos e continuam com pendências em aberto.
 
-## 2. 原始十二状态逐项对照（名称和顺序完全不变）
+## 2. Os doze estados originais, um a um (nomes e ordem idênticos)
 
-| 状态 | 本版Master Plan工作及Owner（Host执行、Skill指导） | 不可越过的门槛／降级 |
+| Estado | Trabalho do Plano Mestre nesta versão (Host executa, Skill orienta) | Portões que não podem ser ultrapassados / degradação |
 |---|---|---|
-| `INTAKE` | HOST 判断用户需要完整规划还是窄问题，采集人生目标与现有决策 | 目标未知只给条件性目标发现规则 |
-| `CAPABILITY_CHECK` | HOST 确认真实联网/计算/私有文件权限和已安装版本 | 没有工具则说明，不能冒称来源访问 |
-| `FACT_VERIFICATION` | HOST 核对唯一净资产账本、现金、券商NAV和义务 | PF名义额不属于客户，券商NAV不能加PnL再次计算 |
-| `JURISDICTION_GATE` | HOST 查材料法律和税年并纳入政策禁止条件 | 法务税务未核实不能形成确定税率/税后可投资额 |
-| `HOUSEHOLD_SOLVENCY` | HOST 先核对生活、负债、流动性、税务及经营需求 | 未足额保障就不能假装可长期冒险投资 |
-| `GOAL_AND_LIFECYCLE` | HOST 输出目标/负债日期与币种、优先级和资金用途 | 不虚构退休日期、传承义务和家庭目标 |
-| `EVIDENCE_RESEARCH` | HOST 按需检索真实理论与机构公开方法 | 理论组织方法≠收益保证；法律不能投票裁决 |
-| `MACRO_SCENARIOS` | HOST 仅为有重大影响的长期政策更新慢变量假设 | 单月新闻不触发战术交易 |
-| `CANDIDATE_PLANS` | HOST 对比现状与1个以上可行条件替代方案 | 不凭空规定固定百分比或投资收益 |
-| `DETERMINISTIC_AND_STOCHASTIC_VALIDATION` | HOST 使用代码或可选脚本检查单笔资产分配与条件情景 | 标准化检查不等于金融建议适合或法律证明 |
-| `POLICY_CHECK` | HOST 校验权限、资金占用、法律、流动性、作者与审批 | 未经用户许可没有任何划款/交易/记忆写入 |
-| `EXPLAIN_AND_MONITOR` | HOST 交付 Master Plan 与30/90/365责任清单和复核记分卡 | 没有授权定时工具不宣称自动监控 |
+| `INTAKE` | HOST decide se o usuário precisa de planejamento completo ou de resposta pontual e coleta as metas de vida e as decisões em curso | Metas desconhecidas geram apenas regras condicionais de descoberta de metas |
+| `CAPABILITY_CHECK` | HOST confirma as permissões reais de rede, cálculo e arquivos privados e a versão instalada | Sem ferramentas, informar isso; não se pode alegar acesso a fontes |
+| `FACT_VERIFICATION` | HOST confere um único livro de patrimônio líquido, caixa, patrimônio líquido da corretora e obrigações | Valor nominal da PF não pertence ao cliente; o patrimônio líquido da corretora não pode somar o P&L de novo |
+| `JURISDICTION_GATE` | HOST pesquisa a lei aplicável e o ano-base e incorpora as proibições na política | Impostos não verificados não podem gerar alíquota definitiva nem valor investível líquido de impostos |
+| `HOUSEHOLD_SOLVENCY` | HOST verifica primeiro as necessidades de vida, passivos, liquidez, impostos e operação | Sem proteção suficiente, não se pode fingir que é possível assumir risco de investimento de longo prazo |
+| `GOAL_AND_LIFECYCLE` | HOST registra as datas e moedas de metas e passivos, a prioridade e a finalidade dos recursos | Não se inventam datas de aposentadoria, obrigações de sucessão nem metas familiares |
+| `EVIDENCE_RESEARCH` | HOST busca, quando necessário, teorias reais e métodos públicos de instituições | Método organizacional não é garantia de retorno; a lei não é decidida por votação |
+| `MACRO_SCENARIOS` | HOST atualiza as premissas de variáveis lentas apenas para políticas de longo prazo com impacto relevante | Notícia de um único mês não aciona negociação tática |
+| `CANDIDATE_PLANS` | HOST compara a situação atual com pelo menos uma alternativa viável e condicional | Não se fixam percentuais ou retornos de investimento sem base |
+| `DETERMINISTIC_AND_STOCHASTIC_VALIDATION` | HOST usa código ou scripts opcionais para verificar a alocação de cada recurso e os cenários condicionais | A verificação estrutural não equivale a adequação de investimento nem prova jurídica |
+| `POLICY_CHECK` | HOST verifica permissões, ocupação de recursos, aspectos jurídicos, liquidez, autoria e aprovação | Sem permissão do usuário, não há transferência, negociação, gravação em memória ou declaração |
+| `EXPLAIN_AND_MONITOR` | HOST entrega o Plano Mestre, a lista de responsabilidades de 30/90/365 dias e o placar de revisão | Sem ferramenta de agendamento autorizada, não se alega monitoramento automático |
 
-**判定：12/12原始状态完全保留；Master Plan 是最终客户交付物，不增设第13个状态。**
+**Julgamento: os 12 estados originais foram mantidos integralmente; o Plano Mestre é o entregável final ao cliente, sem criar um 13.º estado.**
 
-## 3. Skill-First 与安全边界
+## 3. Skill-First e limites de segurança
 
-- 宿主负责编排、研究、真实工具调用、最终专业判断与客户沟通；Skill 不自带通用 Agent/搜索/同步/自动投顾。
-- 本版**新增的是指导文件、客户模板、JSON数据约定和一个纯标准库的可选静态校验器**。校验脚本不实现投资、报税、开户或回测结果生成。
-- L0公开资料按工具权限，L1读取真实财务文件需授权，L2私有记忆写入逐次批准，L3证券交易/转账/自动报税禁止。
-- 资产 earmark 是会计标记不是账户转移；未知税负阻断**精确金额**，不阻断其他条件性咨询。临时明文客户文件不能提交到公开项目。
-- 经典机构方法仅借鉴已公开的「按目标和期限分层」框架；不宣称与UBS/JPM/CFP背书或获得专业认证。
+- O host cuida da orquestração, da pesquisa, das chamadas reais de ferramentas, do julgamento profissional final e da comunicação com o cliente; a Skill não traz Agente genérico, busca, sincronização nem consultor automático.
+- Esta versão **acrescenta** arquivos de orientação, um modelo para o cliente, convenções de dados em JSON e um validador estático opcional que usa somente a biblioteca padrão. O script de validação não implementa investimento, declaração de impostos, abertura de conta ou geração de resultados de backtest.
+- L0 (informação pública, conforme as ferramentas disponíveis), L1 (leitura de arquivos financeiros reais exige autorização), L2 (gravação na memória privada aprovada caso a caso), L3 (negociação, transferência e declaração automática de impostos proibidas).
+- A marcação de finalidade de um ativo é uma anotação contábil, e não uma transferência de conta; um imposto desconhecido bloqueia o **valor exato**, mas não as demais consultas condicionais. Arquivos temporários de clientes em texto simples não podem ser enviados a projetos públicos.
+- Os métodos institucionais clássicos são usados apenas no que já é público — a estrutura de "separar por meta e prazo" —; não há endosso do UBS, do JPM ou do CFP nem certificação profissional.
 
-## 4. 新增/偏离/缺口/后续验收
+## 4. Itens novos, desvios, lacunas e aceitação posterior
 
-**新增：** `workflows/personal-wealth-master-plan.md`、`references/wealth-policy-and-governance.md`、`assets/personal-wealth-master-plan-template.md`、`schemas/master-plan-v5.6.schema.json`、`scripts/master_plan_quality.py`、合成（高收入跨境/深圳工资）正例和负例、完整规划范本、测试及CI。
+**Novos:** `workflows/personal-wealth-master-plan.md`, `references/wealth-policy-and-governance.md`, `assets/personal-wealth-master-plan-template.md`, `schemas/master-plan-v5.6.schema.json`, `scripts/master_plan_quality.py`, exemplos sintéticos positivos (alta renda transfronteiriça e salário em Shenzhen) e um negativo, um plano completo de referência, testes e CI.
 
-**保留：** v5.2记忆、v5.3访谈诊断、v5.4价值与行为归因、v5.5资金归属核对、原理论与本地可选数学计算工具、原始v0.4架构基线。投资产品深度选择仍后置。
+**Mantidos:** memória da v5.2, entrevista e diagnóstico da v5.3, atribuição de valor e comportamento da v5.4, conferência de titularidade dos recursos da v5.5, a biblioteca teórica original e a ferramenta matemática local opcional, além da linha de base arquitetural original v0.4. O aprofundamento na escolha de produtos de investimento continua adiado.
 
-**结构性偏离：** 未发现。**实现上的实质限制：** 首版 Master Plan 仍是方法论与结构化成果，不能证明客户采纳或从其获得真实经济收益；无真实Codex/Claude Code用户端到端记录；当地法律、税务和投资适当性需要另外验证。通过静态模板检查也可能生成形式完整但内容平庸的建议，须通过专家评分与盲测评估产品价值。
+**Desvios estruturais:** nenhum identificado. **Limitações materiais na implementação:** o primeiro Plano Mestre continua sendo uma metodologia e um resultado estruturado; não comprova que o cliente o adotou nem que obteve ganho econômico real. Não há registro de E2E real com Codex ou Claude Code de usuários. A lei local, a tributação e a adequação dos investimentos precisam de verificação separada. Uma validação por modelo estático também pode gerar um texto formalmente completo, porém de conteúdo medíocre; o valor do produto deve ser avaliado com pontuação de especialistas e testes cegos.
 
-**发布门槛：** `tools/check_architecture.py --strict`、两组 Python tests、5个合成既有场景 smoke、2个 Master Plan 合成正例、1个故意负例、JSON Schema验证、manifest重生及verify、独立 Skill 安装包可移植性、无私人资料泄漏扫描。真实宿主联调与A/B盲测若未执行必须写为 `NOT_TESTED/NOT_RUN`。
+**Portões de liberação:** `tools/check_architecture.py --strict`, os dois conjuntos de testes Python, os cinco cenários sintéticos já existentes, os 2 exemplos positivos do Plano Mestre, 1 exemplo negativo intencional, validação do JSON Schema, regeneração e verificação do manifesto, portabilidade do pacote independente da Skill e varredura de vazamento de dados privados. Testes reais com o host e A/B cego, se não forem executados, devem constar como `NOT_TESTED/NOT_RUN`.
 
-**源代码状态：** 本版源自 v5.5 local working copy。GitHub main 及远端用户自定义 README 更新需要以提交SHA确认并合并；无权限时只交付zip/变更包，**不宣称已推送**。
+**Origem do código-fonte:** esta versão nasce do working copy local da v5.5. A atualização da `main` do GitHub e do README personalizado pelo usuário depende da confirmação do SHA do commit e da mesclagem; sem permissão, entregar apenas o zip ou o pacote de alterações, **sem afirmar que houve publicação**.

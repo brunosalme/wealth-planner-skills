@@ -1,55 +1,55 @@
-# Wealth Planner Skill 5.7.0 — ORIGINAL v0.4 baseline comparison and differential audit
+# Wealth Planner Skill 5.7.0 — comparação com a linha de base ORIGINAL v0.4 e auditoria de diferenças
 
-**This is a feature-layer release, not a new architecture.** Original immutable source: `docs/BASELINE_ORIGINAL_v0.4.md`, SHA256 `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb`. Based on GitHub `main` commit `9eb67f9e42b19e0c20187b8ac21582fa9a0b8825` (merge of PR #4, v5.6.1), developed on branch `feat/four-bucket-v5.7`.
+**Esta é uma versão de camada de funcionalidades, não uma nova arquitetura.** Fonte original imutável: `docs/BASELINE_ORIGINAL_v0.4.md`, SHA256 `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb`. Baseada no commit `9eb67f9e42b19e0c20187b8ac21582fa9a0b8825` da `main` do GitHub (merge do PR #4, v5.6.1), desenvolvida na branch `feat/four-bucket-v5.7`.
 
-**Preserved contract:** the HOST Agent executes reasoning, authorized search, code/file tools and the actual report. The Skill supplies methodology, gates and optional deterministic helpers. v5.7 adds a **four-bucket monthly cashflow layer** (A safety & savings, B living floor, C necessary investment, D social & discretionary) with exact Decimal conservation, priority-based allocation instead of fixed ratios, fail-closed multi-currency handling, and a month-end review that separates net new savings from internal transfers. No new Agent, backend, scheduler, account access or L3 authority is introduced; v5.3→v5.6 layers are untouched except for routing.
+**Contrato preservado:** o Agente HOST executa o raciocínio, a busca autorizada, as ferramentas de código e arquivos e o relatório final. A Skill fornece a metodologia, os portões e os auxiliares determinísticos opcionais. A v5.7 acrescenta uma **camada de fluxo de caixa mensal em quatro contas** (A segurança e poupança, B piso de vida, C investimento necessário, D vida social e consumo livre), com conservação exata em `Decimal`, alocação por prioridade em vez de percentuais fixos, tratamento de múltiplas moedas com falha segura e uma revisão de fim de mês que separa a poupança nova real das transferências internas. Nenhum novo Agente, back-end, agendador, acesso a contas ou autoridade L3 foi introduzido; as camadas v5.3 a v5.6 não foram alteradas, exceto pelo roteamento.
 
-## A. Ten-domain item-by-item comparison
+## A. Comparação domínio a domínio (D01–D10)
 
-| ID | Original v0.4 responsibility | v5.7 actual implementation/evidence | Status | Remaining material gap and next check |
+| ID | Responsabilidade original v0.4 | Implementação e evidência reais da v5.7 | Estado | Lacuna material restante e próxima verificação |
 |---|---|---|---|---|
-| D01 | Profile, asset ownership, source freshness | `facts` input block separates safety-eligible cash from PF simulated funds, restricted investments, brokerage NAV and unreceived amounts; each counted exactly once | **PARTIAL / strengthened** | Still user-reported facts; no bank-document verification by code. |
-| D02 | Jurisdiction/tax legality | `tax_status` carries KNOWN_NET vs UNKNOWN_TAX_CONDITIONAL end-to-end; pre-tax figures make every investable amount conditional instead of being silently spent | **PARTIAL / preserved+** | No new tax law or formula; exact real-world tax remains host/professional scope. |
-| D03 | Cashflow, debt, reserves, investable funds | **Core of this release:** allocatable = Σ buckets + unallocated (exact, every run); obligations inside the living floor exactly once; high-cost debt (APR ≥ threshold) blocks risk investing; reserve gap uses eligible cash only | **PARTIAL / significantly extended** | No live account feeds, no amortization engine, no automated repayment. |
-| D04 | Life-cycle goals | near-term goals link to the L3 purpose pool via `master_plan_links` (funded_from existing-assets earmarks) without re-summing L2; goal deadlines not met by fabrication | **PARTIAL / preserved** | Long-horizon actuarial matching remains Master Plan scope. |
-| D05 | Evidence and conflicting theories | `references/budget-decision-method.md` cites 50/30/20-style fixed ratios as the rejected strawman; ordering conventions attributed as conventions, not outcome promises | **PARTIAL / preserved** | No new empirical claims introduced. |
-| D06 | Macro scenarios | variable income handled by 6–12 month history → low/typical/high quartile band; <6 months ⇒ INSUFFICIENT_HISTORY with explicit refusal of "normal income"/retention claims | **PARTIAL / improved for income** | Market return calibration unchanged and still absent. |
-| D07 | Investment policy, eligibility | financial investment is a *conditional ceiling* gated on eligibility, high-cost debt, liquidity and tax status; capability (human capital) tracked as separate real spending, never double-counted | **PARTIAL / improved gating** | Product suitability explicitly out of scope. |
-| D08 | Reproducible math | `four_bucket_math.py` stdlib+Decimal, quantized cents, conservation asserted in every plan; CLI exit codes 0/2/3 for OK-CONDITIONAL/DEFICIT/invalid | **PARTIAL / extended** | Deterministic only; no stochastic layer (by design for budgeting). |
-| D09 | Conditional decisions, ownership | assumption list with USER_INPUT/HEURISTIC_EDITABLE/CALCULATED sources; DEFICIT outputs gap + reserve draw option, never "negative savings"; `no_change_recommended` honest within 5% band | **PARTIAL / improved** | Execution remains 100% user-owned; no automated transfers. |
-| D10 | Audit, review, memory | month-end `review` command: planned-vs-actual variance, net new savings (income − consumption), internal-transfer exclusion, REALLOCATION_NOT_NEW_SAVINGS flag; memory unchanged (OFF by default) | **PARTIAL / extended** | Review depends on user-entered actuals; no account scraping. |
+| D01 | Perfil, titularidade de ativos, atualidade das fontes | O bloco de `facts` separa o caixa elegível para segurança, os fundos simulados da PF, os investimentos restritos, o patrimônio líquido da corretora e os valores não recebidos; cada um é contado exatamente uma vez | **PARCIAL / reforçado** | Continuam sendo fatos informados pelo usuário; o código não verifica documentos bancários. |
+| D02 | Legalidade jurídica e tributária | `tax_status` carrega KNOWN_NET versus UNKNOWN_TAX_CONDITIONAL de ponta a ponta; os valores antes de impostos tornam condicional todo valor investível, em vez de gastá-lo silenciosamente | **PARCIAL / mantido+** | Nenhuma nova lei ou fórmula tributária; a carga tributária real continua no âmbito do host e de profissionais. |
+| D03 | Fluxo de caixa, dívidas, reservas e recursos investíveis | **Núcleo desta versão:** o disponível para alocação = Σ das contas + não alocado (exato, em toda execução); obrigações dentro do piso de vida contadas exatamente uma vez; dívida de custo alto (APR acima do limite) bloqueia o investimento de risco; a lacuna de reserva usa apenas caixa elegível | **PARCIAL / bastante ampliado** | Sem alimentação de contas em tempo real, sem motor de amortização e sem pagamento automático de dívidas. |
+| D04 | Metas de ciclo de vida | Metas de curto prazo se vinculam ao pool de finalidades de L3 por meio de `master_plan_links` (`funded_from` com destinações de ativos existentes) sem somar novamente o L2; prazos de metas não são cumpridos por fabricação | **PARCIAL / mantido** | A correspondência atuarial de longo prazo continua no escopo do Plano Mestre. |
+| D05 | Evidência e teorias conflitantes | `references/budget-decision-method.md` cita as proporções fixas no estilo 50/30/20 como espantalho rejeitado; as convenções de ordenação são atribuídas como convenções, não como promessas de resultado | **PARCIAL / mantido** | Nenhuma nova afirmação empírica foi introduzida. |
+| D06 | Cenários macro | Renda variável tratada com histórico de 6 a 12 meses → faixa de quartis baixo/típico/alto; menos de 6 meses ⇒ INSUFFICIENT_HISTORY, com recusa explícita de afirmações de "renda normal" ou de taxa de retenção | **PARCIAL / melhorado para renda** | A calibração de retornos de mercado não mudou e continua ausente. |
+| D07 | Política de investimento e elegibilidade | Investimento financeiro é um *teto condicional*, condicionado à elegibilidade, a dívidas de custo alto, à liquidez e à situação tributária; a capacidade (capital humano) é acompanhada como gasto real separado, sem dupla contagem | **PARCIAL / melhor condicionamento** | A adequação de produtos está explicitamente fora do escopo. |
+| D08 | Matemática reproduzível | `four_bucket_math.py` com biblioteca padrão e `Decimal`, centavos quantizados, conservação afirmada em todo plano; códigos de saída da CLI 0/2/3 para OK-CONDITIONAL/DEFICIT/inválido | **PARCIAL / ampliado** | Somente determinístico; sem camada estocástica (por desenho, para orçamento). |
+| D09 | Decisões condicionais e responsabilidade | Lista de premissas com fontes USER_INPUT/HEURISTIC_EDITABLE/CALCULATED; saídas em DEFICIT informam a lacuna e a opção de usar a reserva, nunca "poupança negativa"; `no_change_recommended` honesto dentro de uma faixa de 5% | **PARCIAL / melhorado** | A execução continua 100% sob responsabilidade do usuário; nenhuma transferência automática. |
+| D10 | Auditoria, revisão e memória | Comando de revisão de fim de mês: variação planejado × real, poupança nova líquida (renda − consumo), exclusão de transferências internas e sinalizador REALLOCATION_NOT_NEW_SAVINGS; memória sem alteração (DESLIGADA por padrão) | **PARCIAL / ampliado** | A revisão depende de valores realizados informados pelo usuário; sem raspagem de contas. |
 
-**Disposition:** 10/10 domains preserved; NONE newly marked COMPLETE; no deletion or downgrade. The four-bucket layer strengthens D03/D06/D07/D08/D09/D10 without altering the v0.4 process.
+**Conclusão:** 10/10 domínios mantidos; NENHUM declarado COMPLETO de forma nova; nenhuma exclusão ou rebaixamento. A camada de quatro contas reforça D03/D06/D07/D08/D09/D10 sem alterar o processo v0.4.
 
-## B. The original 12 states — owner, contribution, fallback
+## B. Os 12 estados originais — responsável, contribuição e contingência
 
-| State | Original owner & expected outcome | v5.7 contribution |
+| Estado | Responsável original e resultado esperado | Contribuição da v5.7 |
 |---|---|---|
-| `INTAKE` | Host classifies scope and private facts | New budget-intent routing (预算管理/收入分配/月度复盘…) loads only the four-bucket workflow (progressive disclosure). |
-| `CAPABILITY_CHECK` | Host discovers real tools | Calculator remains optional, stdlib-only, offline; stdin preferred for privacy. |
-| `FACT_VERIFICATION` | Host separates reported vs verified money | Fact block hard-separates eligible cash / PF simulated / restricted / brokerage / unreceived. |
-| `JURISDICTION_GATE` | Host researches applicable law | Untouched; unknown tax ⇒ conditional investable ceilings. |
-| `HOUSEHOLD_SOLVENCY` | Host checks spending/debts/reserves | Now structurally computed: floor vs allocatable, DEFICIT gap, reserve-gap months heuristic (3/6/9, user-editable). |
-| `GOAL_AND_LIFECYCLE` | Dated goals, dependencies | Goals arrive as L3 links; earmarks from existing assets excluded from this-period savings. |
-| `EVIDENCE_RESEARCH` | Credible sources | Budget method reference added; no fabricated evidence. |
-| `MACRO_SCENARIOS` | Slow-variable assumptions | Income scenario band (low/typical/high) for volatile earners. |
-| `CANDIDATE_PLANS` | Baseline and alternatives | defensive / balanced / status_quo comparison per plan; status-quo may be flagged UNSUSTAINABLE. |
-| `DETERMINISTIC_AND_STOCHASTIC_VALIDATION` | Auditable arithmetic | Exact Decimal conservation asserted per run; exit-code semantics. |
-| `POLICY_CHECK` | Legal safety, permissions | No automatic actions of any kind; user owns execution. |
-| `EXPLAIN_AND_MONITOR` | Presentation, review | Markdown render + month-end review protocol with anti-double-count flags. |
+| `INTAKE` | HOST classifica o escopo e os fatos privados | Novo roteamento de intenção de orçamento (termos de gatilho em chinês no `SKILL.md`: 预算管理 / 收入分配 / 月度复盘, ou seja, gestão de orçamento / distribuição de renda / revisão mensal) carrega apenas o fluxo de quatro contas (divulgação progressiva). |
+| `CAPABILITY_CHECK` | HOST descobre as ferramentas reais | A calculadora continua opcional, só com biblioteca padrão e offline; a entrada por stdin é preferida por privacidade. |
+| `FACT_VERIFICATION` | HOST separa dinheiro informado de verificado | O bloco de fatos separa rigidamente caixa elegível / saldo simulado da PF / restrito / corretora / não recebido. |
+| `JURISDICTION_GATE` | HOST pesquisa a lei aplicável | Sem alterações; imposto desconhecido ⇒ tetos investíveis condicionais. |
+| `HOUSEHOLD_SOLVENCY` | HOST verifica gastos, dívidas e reservas | Agora calculado de forma estrutural: piso × alocável, lacuna DEFICIT, meses de lacuna de reserva por heurística (3/6/9, editável pelo usuário). |
+| `GOAL_AND_LIFECYCLE` | Metas datadas e dependências | As metas chegam como vínculos de L3; ativos destinados existentes ficam fora da poupança deste período. |
+| `EVIDENCE_RESEARCH` | Fontes confiáveis | Referência ao método de orçamento acrescentada; nenhuma evidência fabricada. |
+| `MACRO_SCENARIOS` | Premissas de variáveis lentas | Faixa de cenário de renda (baixo/típico/alto) para quem tem renda variável. |
+| `CANDIDATE_PLANS` | Linha de base e alternativas | Comparação defensivo / equilibrado / status quo em cada plano; o status quo pode ser sinalizado como INSUSTENTÁVEL. |
+| `DETERMINISTIC_AND_STOCHASTIC_VALIDATION` | Aritmética auditável | Conservação exata em `Decimal` afirmada em cada execução; semântica dos códigos de saída. |
+| `POLICY_CHECK` | Segurança jurídica e permissões | Nenhuma ação automática de qualquer tipo; o usuário é responsável pela execução. |
+| `EXPLAIN_AND_MONITOR` | Apresentação e revisão | Renderização em Markdown e protocolo de revisão de fim de mês com sinalizadores contra dupla contagem. |
 
-**Outcome:** 12/12 original states preserved in order. No replacement state, no new controller, no L3 authority.
+**Resultado: os 12 estados originais foram preservados, na ordem. Nenhum estado substituto, nenhum novo controlador, nenhuma autoridade L3.**
 
-## C. Negative regression and claim boundaries
+## C. Regressão negativa e limites das alegações
 
-- Fixed-ratio templates are *structurally impossible to output as truth*: every number derives from the priority cascade over user facts; the only constants (8% APR threshold, 0.5 gap-fill share, 3/6/9 months) are surfaced as HEURISTIC_EDITABLE assumptions in every output.
-- DEFICIT conserves on `living.funded` (money actually available), not on the unfunded floor total — the invariant holds even mid-shortfall.
-- Cross-currency addition without dated FX **fails closed** (exit 3); NaN/Infinity/negative amounts, invalid months and wrong schema_version all reject with named errors.
-- Two-month histories cannot produce "normal income" or retention-rate claims (asserted by test); the word "retention" may appear only inside the rejection sentence.
-- Passing every check is **NOT** proof of financial suitability, tax correctness or behavioral improvement; synthetic fixtures are illustrative only.
+- Modelos de proporções fixas são *estruturalmente impossíveis de apresentar como verdade*: todo número deriva da cascata de prioridades sobre os fatos do usuário; as únicas constantes (limite de APR de 8%, fração de preenchimento da lacuna de 0,5, meses de 3/6/9) aparecem em todas as saídas como premissas HEURISTIC_EDITABLE.
+- O DEFICIT conserva sobre `living.funded` (dinheiro efetivamente disponível), e não sobre o total do piso não financiado — a invariante vale mesmo no meio de um déficit.
+- Soma entre moedas diferentes sem câmbio datado **falha de forma fechada** (saída 3); valores NaN/Infinity/negativos, meses inválidos e `schema_version` errada são rejeitados com erros nomeados.
+- Históricos de dois meses não produzem "renda normal" nem alegações de taxa de retenção (verificado por teste); a palavra "retention" só pode aparecer dentro da frase de rejeição.
+- Passar em todas as verificações **NÃO** comprova adequação financeira, correção tributária nem melhoria de comportamento; os exemplos sintéticos são apenas ilustrativos.
 
-## D. Tested vs untested
+## D. Testado e não testado
 
-**Verified locally:** `tests/test_four_bucket_v57.py` 40/40 (persona differentiation, conservation on every plan, deficit, conditionality, fail-closed rejections, review flags, stdin≡file, override precedence, oversubscription blocking, no-fixed-ratio evidence); smoke of all 8 synthetic fixtures; architecture checker `--strict`; full regression of prior suites and manifest (see `docs/TEST_REPORT_v5.7.md`).
+**Verificado localmente:** `tests/test_four_bucket_v57.py` 40/40 (diferenciação entre perfis, conservação em todo plano, déficit, condicionalidade, rejeições de falha fechada, sinalizadores de revisão, stdin ≡ arquivo, precedência de substituições, bloqueio por excesso de alocação, ausência de evidência de proporção fixa); fumaça dos 8 exemplos sintéticos; verificador de arquitetura com `--strict`; regressão completa das suítes anteriores e do manifesto (ver `docs/TEST_REPORT_v5.7.md`).
 
-**NOT TESTED / NOT RUN:** authenticated Codex or Claude Code host end-to-end with a real user's private data; independent Skill-vs-no-Skill A/B for budget adherence; licensed CFP review; live bank/broker integration (prohibited by design); automated scheduling (prohibited). The 3/6/9-month reserve heuristics are ordering conventions, not calibrated optima.
+**NÃO TESTADO / NÃO EXECUTADO:** E2E autenticado no host Codex ou Claude Code com dados privados reais de um usuário; A/B independente entre Skill e sem Skill para aderência ao orçamento; revisão por CFP licenciado; integração ao vivo com bancos ou corretoras (proibida por desenho); agendamento automático (proibido). As heurísticas de reserva de 3/6/9 meses são convenções de ordenação, não ótimos calibrados.

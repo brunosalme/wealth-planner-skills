@@ -1,35 +1,35 @@
 # Wealth Planner Skill v5.3 — Developer Preview, Skill-First
 
-**Binding baseline:** original v0.4 plan (10 professional domains; 12 states), unchanged SHA256. Codex/Claude Code host performs search/research/inference/file/compute; Skill supplies professional methods and user-facing quality gates. Optional calculator and encrypted local memory are support utilities only.
+**Linha de base vinculante:** plano original v0.4 (10 domínios profissionais; 12 estados), SHA256 inalterado. O host Codex/Claude Code faz a busca, a pesquisa, a inferência, o trabalho com arquivos e os cálculos; a Skill fornece os métodos profissionais e os portões de qualidade voltados ao usuário. A calculadora opcional e a memória local criptografada são apenas utilitários de apoio.
 
-## Implemented and tested offline
+## Implementado e testado offline
 
-- v5.3 complete-plan consultative **interview → client-specific diagnosis → root cause vs hypothesis → compare options → prioritized execution → review** procedure.
-- Financial-math helper to exclude emergency/near-term cash and refill shortfalls before modeling contributions; warning that hypothetical fixed returns are not forecasts.
-- Structural report acceptance checker that detects missing root cause, unlinked actions, arithmetic inconsistencies, overbudget assumptions and unauthorized action claims.
-- Synthetic Shenzhen sample plan and planned blind A/B evaluation protocol. Old tax/legal/theory/scenario/memory functions retained with their prior scope.
+- Procedimento de consultoria para plano completo da v5.3: **entrevista → diagnóstico específico do cliente → causa raiz versus hipótese → comparação de opções → execução priorizada → revisão**.
+- Auxiliar matemático que exclui a reserva de emergência e o caixa de curto prazo e recompõe a lacuna antes de modelar as contribuições; aviso de que os retornos fixos hipotéticos não são previsões.
+- Verificador estrutural de aceitação de relatórios, que detecta causa raiz ausente, ações sem vínculo, inconsistências aritméticas, premissas acima do orçamento e alegações de ação não autorizada.
+- Plano de exemplo sintético de Shenzhen e protocolo planejado de avaliação cega A/B. As funções antigas de tributação/jurídico/teoria/cenário/memória foram mantidas com o escopo anterior.
 
-## Still missing or not proven
+## Ainda faltando ou não comprovado
 
-1. **Actual host client effectiveness**: Codex and Claude Code consultation run/anonymous no-Skill A/B **NOT_TESTED**; the mock contrast test does not establish user-perceived quality gains.
-2. **Finance expertise**: independent planner review, comprehensive insurance, estate, social security, household obligations and real statement verification not completed.
-3. **Local jurisdiction**: no certified exact country/state tax engine, source validity depends on actual host retrieval; cross-border legal advice requires professional checks.
-4. **Portfolio**: no advanced tax-after-fee asset allocation, region-specific product suitability, fee/portfolio optimization; intentionally deferred for v5.3.
-5. **Economics**: return/inflation assumptions in examples are synthetic; stochastic simulations are not calibrated forecasts.
-6. **Memory**: opt-in encrypted local memory has partial OS testing only; no default sync, unattended monitoring or real cross-host E2E.
-7. **Publishing**: the v5.3 implementation was created as local patch/snapshot against inspected GitHub main, not pushed by this environment; GitHub product README is separately maintained and must not be overwritten by an older ZIP copy.
+1. **Eficácia real no cliente do host**: a execução da consultoria no Codex e no Claude Code e o A/B cego sem Skill estão **NOT_TESTED**; o teste de contraste com mock não estabelece ganho de qualidade percebido pelo usuário.
+2. **Competência financeira**: revisão independente por planejador, seguros completos, herança, previdência social, obrigações familiares e verificação real de extratos não concluídas.
+3. **Jurisdição local**: não há motor tributário certificado por país/estado; a validade das fontes depende da busca real do host; a consultoria jurídica transfronteiriça exige verificação profissional.
+4. **Carteira**: não há alocação avançada de ativos após impostos e custos, adequação de produtos por região nem otimização de taxas/carteira; adiado de propósito para a v5.3.
+5. **Economia**: as premissas de retorno e inflação dos exemplos são sintéticas; as simulações estocásticas não são previsões calibradas.
+6. **Memória**: a memória local criptografada opcional tem apenas testes parciais no sistema operacional; não há sincronização por padrão, monitoramento sem supervisão nem E2E real entre hosts.
+7. **Publicação**: a implementação da v5.3 foi criada como patch/snapshot local em relação à `main` do GitHub inspecionada, e não foi enviada por este ambiente; o README do produto no GitHub é mantido separadamente e não deve ser sobrescrito por uma cópia antiga em ZIP.
 
-**Release documentation:** `ARCHITECTURE_ALIGNMENT_v5.3.0.md`, `TEST_REPORT_v5.3.md`, `DEVELOPMENT_RELEASE_GATE.md`. Do not state professional planning quality is proven merely because unit/structure checks pass.
+**Documentação de liberação:** `ARCHITECTURE_ALIGNMENT_v5.3.0.md`, `TEST_REPORT_v5.3.md`, `DEVELOPMENT_RELEASE_GATE.md`. Não afirme que a qualidade do planejamento profissional está comprovada só porque as verificações unitárias ou estruturais passaram.
 
-## v5.6 additional deliverable — Personal Wealth Master Plan (Developer Preview)
+## Entregável adicional da v5.6 — Plano Mestre de Patrimônio Pessoal (Developer Preview)
 
-- Added a professionally structured, **client-owned** comprehensive wealth charter (unique owned-asset ledger, lifecycle goals, once-only-purpose earmarks, conditional policy rules, status quo/alternative/stress, 30/90/365 actions, review scorecard) that the host can produce using the optional template.
-- Does not create a new financial advisor Agent, trade engine, wealth management account, fiduciary service, or automatic monitor. Optional `master_plan_quality.py` is a pure static/audit helper only.
-- Not complete: actual current tax calculations, client records and beneficial ownership verification, income/portfolio risk calibration, fully operational retirement/estate implementation, consented real-host E2E, blind comparison of advice quality.
-- Always treat `docs/ARCHITECTURE_ALIGNMENT_v5.6.0.md` and `docs/TEST_REPORT_v5.6.md` as current release-specific evidence; the older sections above are retained for historical context.
+- Acrescentada uma carta patrimonial abrangente, de nível profissional e **de posse do cliente** (livro único de ativos próprios, metas de ciclo de vida, destinações de finalidade usadas uma única vez, regras de política condicional, status quo/alternativa/estresse, ações de 30/90/365 dias e placar de revisão), que o host pode produzir usando o modelo opcional.
+- Não cria um novo Agente consultor financeiro, motor de negociação, conta de gestão de patrimônio, serviço fiduciário nem monitor automático. O `master_plan_quality.py` opcional é apenas um auxiliar estático/de auditoria.
+- Não está completo: cálculos tributários atuais, verificação de registros do cliente e de titularidade efetiva, calibração de risco de renda/carteira, implementação plenamente operacional de aposentadoria/sucessão, E2E consentido em host real, comparação cega da qualidade das recomendações.
+- Considere sempre `docs/ARCHITECTURE_ALIGNMENT_v5.6.0.md` e `docs/TEST_REPORT_v5.6.md` como evidência atual específica da liberação; as seções anteriores são mantidas apenas como contexto histórico.
 
-## v5.7 additional deliverable — Four-bucket cashflow management (Developer Preview)
+## Entregável adicional da v5.7 — Gestão de fluxo de caixa em quatro contas (Developer Preview)
 
-- Implemented and tested offline: four-bucket monthly allocation engine (exact Decimal conservation, priority cascade, editable assumptions, DEFICIT gap semantics, fail-closed FX/validation, exit-code contract 0/2/3), month-end review with net-new-savings vs reallocation separation, six-step budget decision method reference, fill-in template, 8 synthetic fixtures and 41 tests across three differentiated personas.
-- Still not proven: real-user budget adherence (no A/B run), calibrated reserve-month optima (3/6/9 are ordering conventions), account-statement ingestion (facts are user-entered by design), host E2E with private data (NOT_RUN by policy), licensed planner review. Fixed-ratio *rejection* is tested structurally; it is not a claim that this allocation beats any particular rule for any particular household.
-- Treat `docs/ARCHITECTURE_ALIGNMENT_v5.7.0.md` and `docs/TEST_REPORT_v5.7.md` as current release-specific evidence; earlier sections retained for historical context.
+- Implementado e testado offline: motor de alocação mensal em quatro contas (conservação exata em `Decimal`, cascata de prioridades, premissas editáveis, semântica de lacuna DEFICIT, falha fechada para câmbio/validação, contrato de códigos de saída 0/2/3), revisão de fim de mês com separação entre poupança nova e realocação, referência do método de decisão orçamentária de seis etapas, modelo para preenchimento, 8 exemplos sintéticos e 41 testes em três perfis diferenciados.
+- Ainda não comprovado: aderência real ao orçamento por usuários reais (sem execução de A/B), ótimos calibrados de meses de reserva (3/6/9 são convenções de ordenação), ingestão de extratos de contas (os fatos são informados pelo usuário por desenho), E2E no host com dados privados (NOT_RUN por política), revisão por planejador licenciado. A *rejeição* de proporções fixas é testada estruturalmente; não é uma afirmação de que esta alocação supera qualquer regra específica para qualquer família específica.
+- Considere `docs/ARCHITECTURE_ALIGNMENT_v5.7.0.md` e `docs/TEST_REPORT_v5.7.md` como evidência atual específica da liberação; as seções anteriores são mantidas como contexto histórico.

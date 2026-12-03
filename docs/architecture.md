@@ -1,113 +1,113 @@
-> **Legacy v0.3 background document.** For implemented current architecture see `ARCHITECTURE_v0.4.md`.
+> **Documento histórico de contexto da v0.3.** Para a arquitetura atual implementada, veja `ARCHITECTURE_v0.4.md`.
 
-# 从可移植 Skill 升级为完整财务规划 Agent：技术路线
+# De Skill portátil a Agente financeiro completo: rota técnica
 
-## 模块与职责
+## Módulos e responsabilidades
 
 ```text
-用户（文字/安全导入本地CSV等）
+Usuário (texto / importação local segura de CSV etc.)
    │
    ▼
-LLM主编排器 ──> SKILL.md（标准操作流程、限制与证据层级）
+Orquestrador principal com LLM ──> SKILL.md (procedimento padrão, limites e níveis de evidência)
    │
-   ├── [确定性数据校验] → 真实到账收入、资产所有权、币种、债务一致性
-   ├── [现金流/负债引擎] → 月度预算、储备、偿债模拟
-   ├── [目标复利引擎] → 可行性、缺口、三情景
-   ├── [研究证据检索] → 金融研究、官方规定，附来源+更新时间
-   ├── [未来独立风险引擎] → 收益路径、相关性、尾部、收入共振
-   └── [未来只读MCP工具] → 财务账本，不自动转账或交易
+   ├── [validação determinística de dados] → recebimentos reais, titularidade dos ativos, moedas, consistência das dívidas
+   ├── [motor de fluxo de caixa/passivos] → orçamento mensal, reservas, simulação de amortização
+   ├── [motor de metas compostas] → viabilidade, lacuna, três cenários
+   ├── [busca de evidências de pesquisa] → pesquisa financeira e normas oficiais, com fonte + data de atualização
+   ├── [motor futuro independente de risco] → trajetórias de retorno, correlações, caudas, choque de renda
+   └── [ferramenta futura somente leitura via MCP] → livro-razão financeiro, sem transferências ou negociações automáticas
    │
    ▼
-说明书式报告：事实/模型/证据/假设/行动/局限性
+Relatório em estilo de manual: fatos / modelo / evidências / premissas / ações / limitações
 ```
 
-### 为什么先做一个Skill？
+### Por que começar com uma única Skill?
 
-它用一个 `SKILL.md` 汇总知识调用逻辑，安装路径简单，跨模型容易迁移。脚本随 Skill 一起部署，不会出现“只下载了提示词却丢了算法”的问题。过早做多个重叠 Skill，会使版本同步和互相调用的责任边界变得复杂。
+Ela reúne a lógica de chamada do conhecimento em um único `SKILL.md`, tem instalação simples e é fácil de migrar entre modelos. Os scripts são distribuídos junto com a Skill, então não ocorre o problema de "baixou o prompt mas perdeu o algoritmo". Criar muitas Skills sobrepostas cedo demais complica a sincronização de versões e as fronteiras de responsabilidade entre elas.
 
-### 为什么不直接写成单个超长 Prompt？
+### Por que não escrever um único Prompt longo?
 
-- 长Prompt无法可靠替代可复算金额计算。
-- 投资大师建议有数学、样本、时代背景及适用条件差异。
-- 资产配置需要额外风险/期限/合规数据，不能单靠月薪确定。
-- 金融账户信息不应该变成公开仓库里的提示词上下文。
+- Um Prompt longo não substitui de forma confiável o cálculo reproduzível de valores.
+- As recomendações de grandes investidores têm diferenças de matemática, amostra, contexto histórico e condições de aplicação.
+- A alocação de ativos exige dados adicionais de prazo, risco e conformidade, que não podem ser determinados apenas pelo salário mensal.
+- Informações de contas financeiras não deveriam virar contexto de prompt em um repositório público.
 
-## 0.1（保留的原始能力）
+## 0.1 (capacidades originais preservadas)
 
-- [x] 通用Agent Skills SKILL.md
-- [x] 真实到账口径与基本财务数据校验
-- [x] 单币种月现金流/现金储备/聚合债务模型
-- [x] 固定收益情景、六个月收入中断假设
-- [x] 目标缺口与报告输出JSON/Markdown
-- [x] 9个收入阶梯示例及测试
-- [x] 证据登记与中国合规核验边界
+- [x] SKILL.md no formato geral de Agent Skills
+- [x] Critério de recebimentos reais e validação básica de dados financeiros
+- [x] Modelo mensal de fluxo de caixa, reserva de caixa e dívidas agregadas em uma única moeda
+- [x] Cenários de renda fixa e hipótese de interrupção de renda de seis meses
+- [x] Saída da lacuna da meta em JSON/Markdown
+- [x] 9 exemplos de degraus de renda e testes
+- [x] Registro de evidências e limites da verificação de conformidade na China
 - [x] GitHub Actions CI
 
-## 0.2 已实现（长周期宏观 × 微观证据层）
+## 0.2 implementado (camada de macro de longo prazo × evidência micro)
 
-- [x] 原投资大师研究从摘要提升到来源/数学/适用条件/失效条件的政策映射。
-- [x] 引入Modigliani生命周期假说、Fisher公式、Campbell/Shiller长期估值研究。
-- [x] 10/20年宏观慢变量优先级与季度/年度检索规范；不将单月CPI直接外推20年。
-- [x] 时间戳、来源、币种、口径的宏观证据快照验证；美国10年TIPS Breakeven近似及人民币10年国债收益率通胀情景分析。
-- [x] 带通胀开支/收入增长的10/20年确定性现金流与实际购买力计算。
-- [x] 可选FRED官方CSV适配器（实际联网请求的可用性依宿主/网络环境）。
-- [x] 增量自动化测试；并保留v0.1既有核心功能。
+- [x] Os estudos de grandes investidores passaram do resumo para o mapeamento de política com fonte/matemática/condições de aplicação/condições de falha.
+- [x] Inclusão da hipótese do ciclo de vida de Modigliani, da fórmula de Fisher e dos estudos de avaliação de longo prazo de Campbell/Shiller.
+- [x] Prioridade das variáveis lentas de macro de 10/20 anos e normas de pesquisa trimestrais/anuais; não extrapolar um IPC mensal para 20 anos.
+- [x] Validação de instantâneos de evidência macro com data, fonte, moeda e critério; aproximação do breakeven de TIPS de 10 anos dos EUA e análise de cenários de inflação com o rendimento de títulos do Tesouro chinês de 10 anos em RMB.
+- [x] Fluxo de caixa determinístico de 10/20 anos com crescimento de gastos/renda pela inflação e cálculo do poder de compra real.
+- [x] Adaptador opcional de CSV oficial do FRED (a disponibilidade de requisições reais de rede depende do host e do ambiente de rede).
+- [x] Testes automatizados incrementais; funcionalidades centrais da v0.1 preservadas.
 
-## 0.2 后续建议
+## Próximas recomendações da 0.2
 
-- [ ] 多个有日期的收入流水 -> 按真实分布估计收入下行风险，并记录收入质量评分的局限。
-- [ ] 多债务利息/还款计划，提前还款手续费，税费与分期支出。
-- [ ] Cash bucket 与 Portfolio bucket 更强可解释性；停止复利后提款顺序。
-- [ ] 收入阶梯自动生成CSV、图表；与既有Excel工作簿在同一口径下做逐项对账。
-- [ ] 用户风险承受能力、损失厌恶和投资期限的可审核问卷。
+- [ ] Vários fluxos de renda com data → estimar o risco de queda da renda a partir de distribuições reais e registrar as limitações da pontuação de qualidade da renda.
+- [ ] Juros e planos de pagamento de várias dívidas, taxas de pagamento antecipado, impostos e despesas parceladas.
+- [ ] Maior explicabilidade entre o balde de caixa e o balde de carteira; ordem de saque depois de interromper os juros compostos.
+- [ ] Geração automática de CSV e gráficos da escada de renda; conciliação item a item com as planilhas Excel existentes sob a mesma base.
+- [ ] Questionário auditável de tolerância ao risco, aversão a perdas e horizonte de investimento do usuário.
 
-## 0.3 建议（尚未实现）
+## 0.3 sugerido (ainda não implementado)
 
-- [ ] 官方宏观数据的可恢复同步缓存、完整VINTAGE记录、法规与价格数据时效审查。
-- [ ] 宏观事实与长期预期收益模型的研究级校准；分币种、分期限比较与误差回测。
+- [ ] Cache sincronizável e retomável de dados macro oficiais, registro VINTAGE completo, revisão da vigência de normas e dados de preço.
+- [ ] Calibração em nível de pesquisa para os fatos macro e as expectativas de retorno de longo prazo; comparação por moeda e por prazo e backtest de erro.
 
-- [ ] 基于公开、可追溯且已取得使用授权的历史市场指数与债券收益，建立带时间戳的数据源。
-- [ ] 蒙特卡洛/分块bootstrap，显式考虑通胀、税费、收益顺序风险、收入与市场冲击共振。
-- [ ] 不同收益假设、风险溢价、年费、汇率假设的敏感性和模型校准。
-- [ ] 更完整的财务自由提取率模拟；不得把美国退休研究直接迁移为中国用户必然结果。
+- [ ] Fonte de dados com data e rastreável baseada em índices e retornos de títulos históricos públicos e com uso licenciado.
+- [ ] Monte Carlo / bootstrap em blocos, considerando explicitamente inflação, impostos, risco de sequência de retornos e choques conjuntos de renda e mercado.
+- [ ] Sensibilidade e calibração do modelo para diferentes premissas de retorno, prêmios de risco, taxas anuais, câmbio.
+- [ ] Simulação mais completa da taxa de retirada para independência financeira; não transferir diretamente as conclusões de pesquisas de aposentadoria americanas para o usuário chinês como resultado certo.
 
-## 1.0 才称得上真正的“完整Agent”
+## 1.0 para ser de fato um "Agente completo"
 
-- [ ] 持久化个人资产账本（PostgreSQL）、多用户权限、加密、删除和导出机制。
-- [ ] MCP 只读财务数据连接，明确授权范围与撤销路径。
-- [ ] 含生效日期/司法管辖区的法规和金融产品事实检索；人工审查具体监管边界。
-- [ ] 审计日志与回测：每条建议映射输入快照+模型版本+参数+证据来源。
-- [ ] 风险规则引擎与人工确认工作流；交易资金划拨必须与教育/规划隔离。
-- [ ] 独立的统计模型验证、隐私威胁模型、质量评估集和财务规划专家评审。
+- [ ] Livro-razão patrimonial pessoal persistente (PostgreSQL), permissões multiusuário, criptografia, exclusão e exportação.
+- [ ] Conexão MCP somente leitura com dados financeiros, com escopo de autorização explícito e caminho de revogação.
+- [ ] Busca de normas e de produtos financeiros com data de vigência e jurisdição; revisão humana dos limites regulatórios específicos.
+- [ ] Log de auditoria e retroteste: cada recomendação mapeada para o instantâneo de entrada + versão do modelo + parâmetros + fontes de evidência.
+- [ ] Motor de regras de risco e fluxo de confirmação humana; a transferência de recursos para negociação deve ficar separada da parte educativa/de planejamento.
+- [ ] Validação estatística independente dos modelos, modelagem de ameaças à privacidade, conjunto de avaliação de qualidade e revisão por especialistas em planejamento financeiro.
 
-## 在未来何时拆分为多个 Skills？
+## Quando dividir em várias Skills no futuro?
 
-只有当某模块能独立维护、独立测试、有稳定的输入输出契约时再拆：
+Só quando um módulo puder ser mantido e testado de forma independente, com um contrato estável de entradas e saídas:
 
-- `cash-flow-audit`：收入和现金流核验；
-- `goal-feasibility`：目标缺口与复利；
-- `portfolio-policy`：投资政策与成本；
-- `risk-and-stress-test`：收入/市场联合模拟；
-- `evidence-and-compliance`：研究/监管检索和溯源。
+- `cash-flow-audit`: verificação de renda e de fluxo de caixa;
+- `goal-feasibility`: lacuna da meta e juros compostos;
+- `portfolio-policy`: política de investimento e custos;
+- `risk-and-stress-test`: simulação conjunta de renda/mercado;
+- `evidence-and-compliance`: busca em normas/reguladores e rastreabilidade.
 
-**现在优先保证一个能安装、能运行、能测试的Skill**，随后再把共用引擎抽象成可由多个 Skills 调用的独立Python包或MCP服务。
+**Agora, a prioridade é garantir uma única Skill que possa ser instalada, executada e testada.** Depois disso, o motor compartilhado pode ser abstraído em um pacote Python independente ou em um serviço MCP que várias Skills utilizem.
 
-## v0.3 已完成（从原v0.2向前兼容）
+## v0.3 concluído (compatível com a v0.2 original)
 
-- [x] 经典书籍/原始研究/专业规划/法律体系的证据标签和科学评价框架。
-- [x] 理论冲突图与条件处置器（七组关系），保留真实法理和实证争议。
-- [x] 中国内地/香港/美国/泰国/欧盟元规则/法国规则研究包，以及官方来源、查阅时间与重查标记。
-- [x] 实际居住地 vs 税收居民国 vs 公民国 vs 活动发生地 vs 银行所在地 vs 资产所在地的分离路由。
-- [x] 离线JSON+Markdown综合输出与单元测试；不做个税税率猜测、不冒充合法开户或财富管理执照。
+- [x] Rótulos de evidência para livros clássicos, pesquisas originais, planejamento profissional e sistemas jurídicos, com um framework de avaliação científica.
+- [x] Grafo de conflitos teóricos e processador condicional (sete grupos de relações), preservando as controvérsias jurídicas e empíricas reais.
+- [x] Pacotes de pesquisa de regras da China continental, Hong Kong, EUA, Tailândia, meta-regras da União Europeia e regras da França, com fontes oficiais, data de consulta e marcação de revisão.
+- [x] Roteamento separado entre residência real, residência fiscal, nacionalidade, local de atividade, local do banco e local dos ativos.
+- [x] Saída integrada offline em JSON + Markdown e testes unitários; sem chute de alíquotas de imposto de renda pessoal, sem simular abertura legal de conta ou licença de gestão de patrimônio.
 
-> 上文标题“0.3建议（尚未实现）”属于v0.2原始历史路线图，其中多数高级功能（如自动法规同步和概率模型）**至今仍未实现**；本次v0.3聚焦循证规则治理与跨境预检，而非完整法律计算器。
+> O título "Sugestões da 0.3 (ainda não implementadas)" pertence ao roteiro histórico original da v0.2; a maior parte das funcionalidades avançadas (como a sincronização automática de normas e os modelos probabilísticos) **continua não implementada até hoje**. A v0.3 deste trabalho focou em governança de evidências baseadas em regras e na pré-verificação transfronteiriça, e não em uma calculadora jurídica completa.
 
-### v0.3 集成数据流
+### Fluxo integrado de dados da v0.3
 
 ```
-User profile -> schema/units/source-quality -> multi-country contacts
-   -> jurisdiction_router + official source verification by host
-   -> tax legal known/unknown/blocked -> cashflow buffers + debt + short-term ALM
-   -> theory_adjudicator -> long-horizon macro & scenarios
-   -> conservative alternatives -> evidence audit + human review handoff
+Perfil do usuário -> esquema/unidades/qualidade da fonte -> contatos em múltiplos países
+   -> jurisdiction_router + verificação de fonte oficial pelo host
+   -> tributação conhecida/desconhecida/bloqueada -> colchões de caixa + dívida + ALM de curto prazo
+   -> theory_adjudicator -> macro de longo prazo & cenários
+   -> alternativas conservadoras -> auditoria de evidências + entrega para revisão humana
 ```

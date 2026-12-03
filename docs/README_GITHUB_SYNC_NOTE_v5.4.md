@@ -1,11 +1,11 @@
-# v5.4 GitHub sync note — IMPORTANT
+# Nota de sincronização com o GitHub v5.4 — IMPORTANTE
 
-**Remote repository:** `bojing951-hash/wealth-planner-skills`; last observed default branch `main` had v5.2 on 2026-10-12. The user's product `README.md` was edited directly on GitHub and **must be preserved**. Full-source ZIP contains a reproducible source snapshot, but may differ from customized remote documentation. Do not replace the entire remote tree.
+**Repositório remoto:** `bojing951-hash/wealth-planner-skills`; a última branch padrão `main` observada tinha a v5.2 em 2026-10-12. O README do produto do usuário foi editado diretamente no GitHub e **deve ser preservado**. O ZIP com o código-fonte completo contém um snapshot reproduzível, mas pode diferir da documentação personalizada no remoto. Não substitua a árvore inteira do remoto.
 
-**Recommended sync:** on a fresh checkout, check version in `skills/personal-finance-planner/SKILL.md`. If v5.2, apply existing `v5.2_to_v5.3.patch` and then `v5.3_to_v5.4.patch` (supplied in the patch bundle). If v5.3, apply only second patch. Stop and inspect diffs if the branch has additional independent changes. Neither patch modifies repository root `README.md`, `README.zh-CN.md` or `docs/DEVELOPMENT.md`.
+**Sincronização recomendada:** em um checkout novo, verifique a versão em `skills/personal-finance-planner/SKILL.md`. Se for a v5.2, aplique primeiro o `v5.2_to_v5.3.patch` existente e depois o `v5.3_to_v5.4.patch` (incluídos no pacote de patches). Se já for a v5.3, aplique apenas o segundo patch. Pare e inspecione os diffs se a branch tiver alterações independentes adicionais. Nenhum dos dois patches modifica o `README.md` da raiz do repositório, o `README.zh-CN.md` nem o `docs/DEVELOPMENT.md`.
 
-After applying: `python tools/manifest.py --write` in the actual checkout; `python tools/check_architecture.py --strict`; run both unit suites and smoke cases; inspect and commit regenerated MANIFEST. If a patch does not apply cleanly, stop rather than forcing or overwriting users' changes.
+Depois de aplicar: execute `python tools/manifest.py --write` no checkout real; `python tools/check_architecture.py --strict`; rode as duas suítes de testes unitários e os casos de fumaça; inspecione e faça commit do MANIFEST regenerado. Se um patch não se aplicar limpamente, pare em vez de forçar ou sobrescrever as alterações dos usuários.
 
-**GitHub write status:** current tool connection has read-only permissions (`push=false`); this work was not pushed by this environment. Updating GitHub requires an authorized user/workstation workflow.
+**Situação de escrita no GitHub:** a conexão atual da ferramenta tem permissões somente de leitura (`push=false`); este trabalho não foi enviado por este ambiente. Atualizar o GitHub exige um fluxo autorizado pelo usuário ou por sua estação de trabalho.
 
-Only synthetic JSON cases in public examples/tests. Financial private memory vault and keys must never be copied into Git.
+Apenas casos JSON sintéticos nos exemplos e testes públicos. O cofre de memória financeira privada e as chaves nunca devem ser copiados para o Git.

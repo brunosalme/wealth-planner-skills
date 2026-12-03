@@ -1,34 +1,34 @@
-# Wealth Planner Skill v0.4 — 本地验收记录
+# Wealth Planner Skill v0.4 — registro de aceitação local
 
-日期：2026-10-11。源版本：从 v0.3 ZIP 继承所有知识文档、研究路线、旧 CLI 与旧测试。
+Data: 2026-10-11. Versão de origem: herdou todos os documentos de conhecimento, a rota de pesquisa, o CLI antigo e os testes antigos da versão v0.3 (ZIP).
 
-## 实际运行（本地 Python，离线）
+## Execução real (Python local, offline)
 
-- v0.3 回归：46/46 项通过。
-- v0.4 新验收：27/27 项通过。
-- 共 73 项已运行自动测试通过（不是 73 项独立的真实税务法规验证）。
-- 4城与跨境 PF 五份 **虚构测试案例** 通过金额和 jurisdiction routing 断言。
-- 只复制 `skills/personal-finance-planner` 文件夹到临时隔离目录后，CLI 照常运行，验证无需仓库根包。
-- 能力允许/不可用/需审批/无隐私同意/来源年份不符/域名伪造/未来日期/重复收据等测试通过。
-- `SKILL.md` frontmatter 本地 YAML 解析成功，名称符合规范；参考文件链接存在。
+- Regressão da v0.3: 46/46 itens aprovados.
+- Nova aceitação da v0.4: 27/27 itens aprovados.
+- Total de 73 testes automatizados executados com aprovação (não são 73 verificações independentes de legislação tributária real).
+- Cinco casos **fictícios** de PF (4 cidades e PF transfronteiriça) aprovados nas asserções de valores e de roteamento por jurisdição.
+- Copiada apenas a pasta `skills/personal-finance-planner` para um diretório temporário isolado, o CLI continuou funcionando, o que confirma que ele não depende do pacote da raiz do repositório.
+- Testes de permissão permitida/indisponível/exigindo aprovação, ausência de consentimento de privacidade, ano de fonte incompatível, falsificação de domínio, data futura e recibo duplicado aprovados.
+- Frontmatter do `SKILL.md` analisado com sucesso como YAML local, nome conforme a especificação; os links para os arquivos de referência existem.
 
-## 虚构输入所对应的严格计算
+## Cálculos estritos para as entradas fictícias
 
-| 虚构用户 | 原币种 | 税后到账**假设** | 月支出假设 | 条件月结余 | 应急储备规则的目标 |
+| Usuário fictício | Moeda original | Valor líquido creditado **assumido** | Despesa mensal assumida | Saldo mensal condicional | Meta da regra de reserva de emergência |
 |---|---|---:|---:|---:|---:|
-| 深圳 | CNY | 15,800 | 9,750 | 6,050 | 49,500 |
-| 上海 | CNY | 15,700 | 11,950 | 3,750 | 62,700 |
-| 纽约 | USD | 12,800 | 7,150 | 5,650 | 35,700 |
-| 芝加哥 | USD | 13,700 | 5,500 | 8,200 | 26,400 |
+| Shenzhen | CNY | 15.800 | 9.750 | 6.050 | 49.500 |
+| Xangai | CNY | 15.700 | 11.950 | 3.750 | 62.700 |
+| Nova York | USD | 12.800 | 7.150 | 5.650 | 35.700 |
+| Chicago | USD | 13.700 | 5.500 | 8.200 | 26.400 |
 
-这些收入、税后到账和房租全是**模拟输入数据**，不是 v0.4 引擎根据 2026 年中国/美国税法计算出的结论；v0.4 故意不含税率引擎。6个月储备是规则演示，不是最优比例的科学定理。
+Todos esses valores de renda, renda líquida creditada e aluguel são **dados de entrada simulados**, não conclusões que o motor da v0.4 tenha calculado com base nas leis tributárias da China ou dos EUA de 2026; a v0.4 deliberadamente não inclui um motor de alíquotas. A reserva de 6 meses é uma demonstração de regra, não uma proporção ótima com base científica.
 
-PF 跨境虚构案例：10,000 USD 实收流水声明仍被判为税务不确定；50,000 USD PF 模拟账户名义资金不进入个人金融资产；CNY 消费不按无来源汇率抵消 USD 收入。
+Caso fictício de PF transfronteiriça: a declaração de recebimento de 10.000 USD ainda foi classificada como incerta do ponto de vista tributário; os 50.000 USD de saldo nominal da conta simulada da PF não entram nos ativos financeiros pessoais; despesas em CNY não são compensadas com receitas em USD sem uma taxa de câmbio com origem comprovada.
 
-## 未完成且不能冒充通过
+## Não concluído e que não pode ser apresentado como aprovado
 
-- 未在真实 Codex / Claude Code 客户端完成安装与工具调用 E2E，因为当前环境没有安装上述 CLI；`tests/host_e2e` 是待运行的手动验收清单。
-- 未实时抓取、解读或核验当前全部法律/税表；工具收据校验仅对元数据/域名作合理性检测。
-- 未建立美国 401(k)、联邦州城税、中国社保公积金税费引擎；v0.5 才实现。
-- 未计算真实长期资产配置、蒙特卡洛成功概率、投资推荐或自动交易。
-- 未开 GitHub 仓库或推送远程，不涉及真实用户财务数据。
+- A instalação e as chamadas de ferramentas nos clientes reais Codex / Claude Code não foram concluídas de ponta a ponta, porque esses CLIs não estão instalados no ambiente atual; `tests/host_e2e` é uma lista manual de aceitação ainda por executar.
+- Não houve busca em tempo real, interpretação nem verificação de todas as leis e tabelas fiscais atuais; a validação dos recibos fiscais faz apenas uma checagem de plausibilidade de metadados e de domínio.
+- Não foram criados motores para 401(k) dos EUA, impostos e fundos estaduais e municipais americanos, nem contribuições e tributos de previdência e fundo habitacional chineses; isso está previsto para a v0.5.
+- Não foram calculadas alocações reais de longo prazo, probabilidades de sucesso por Monte Carlo, recomendações de investimento nem negociação automática.
+- Nenhum repositório GitHub foi criado nem houve envio remoto; nenhum dado financeiro real de usuário está envolvido.

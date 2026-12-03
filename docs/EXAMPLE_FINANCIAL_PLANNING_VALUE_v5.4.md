@@ -1,47 +1,47 @@
-# Wealth Planner v5.4 — 财务规划的行为与财富增量（虚构演示）
+# Wealth Planner v5.4 — comportamento financeiro e acúmulo de riqueza incremental no planejamento (demonstração fictícia)
 
-**场景为纯假设数据，未读取任何真实财务账户，也不是实际改善证明。** 2026年10月，工作起始20年、年化净投资回报固定5%、未投入资金收益0%、通胀2.5%全部为演算参数，不是未来预测。
+**O cenário usa apenas dados hipotéticos; nenhuma conta financeira real foi lida, e este não é uma prova de melhoria real.** Em outubro de 2026, o período de trabalho de 20 anos, o retorno líquido anual fixo de 5% sobre investimentos, o retorno de 0% sobre valores não investidos e a inflação de 2,5% são todos parâmetros de cálculo, não previsões futuras.
 
-## 用户的两种选择
+## As duas escolhas do usuário
 
-税后收入每月¥20,000；必要消费¥8,000；已独立保护的应急资金¥50,000（假设目标¥48,000）；已有可长期投资资产¥50,000；账户本金归用户所有、无其他流动现金。
+Renda líquida mensal após impostos: ¥20.000; despesas essenciais: ¥8.000; reserva de emergência já protegida: ¥50.000 (meta assumida: ¥48.000); ativos de longo prazo já existentes: ¥50.000; o capital da conta pertence ao usuário e não há outro caixa líquido.
 
-**方案A（维持原状）：** 每月非必要消费¥7,000，长期投入¥5,000。
+**Alternativa A (manter como está):** gastos não essenciais de ¥7.000 por mês e investimento de longo prazo de ¥5.000.
 
-**方案B（仅在不损害生活质量时）：** 非必要消费降低至¥4,000，长期投入提高至¥8,000。这里假设减少的¥3,000确实来自能够调整的消费；如果削减会严重损害健康、社交或家庭生活，方案可能不适合。
+**Alternativa B (apenas se não prejudicar a qualidade de vida):** gastos não essenciais reduzidos para ¥4.000 por mês e investimento de longo prazo aumentado para ¥8.000. Aqui se supõe que os ¥3.000 economizados vêm de gastos realmente ajustáveis; se o corte prejudicar seriamente a saúde, a vida social ou a família, a alternativa pode não ser adequada.
 
-两套方案使用相同起始资金、币种、收益和时间，假设每月月末缴入投资组合、投资不提现；模拟的财务资产**不包含**两边同样保留的¥50,000应急储备。
+As duas alternativas usam o mesmo capital inicial, a mesma moeda, o mesmo retorno e o mesmo prazo; supõe-se que os aportes mensais são feitos no fim de cada mês, sem resgates. O patrimônio financeiro simulado **não inclui** a reserva de ¥50.000 mantida igualmente nas duas alternativas.
 
-| 时间 | 方案A（未计储备） | 方案B（未计储备） | 新增留存本金 | 假设收益增量 | 方案差额 |
+| Tempo | Alternativa A (sem reserva) | Alternativa B (sem reserva) | Capital novo retido | Ganho de retorno hipotético | Diferença entre alternativas |
 |---|---:|---:|---:|---:|---:|
-| 1 | ¥11.39万 | ¥15.07万 | ¥3.60万 | ¥0.08万 | ¥3.68万 |
-| 5 | ¥40.29万 | ¥60.63万 | ¥18.00万 | ¥2.34万 | ¥20.34万 |
-| 10 | ¥85.33万 | ¥131.64万 | ¥36.00万 | ¥10.31万 | ¥46.31万 |
-| 20 | ¥216.17万 | ¥337.91万 | ¥72.00万 | ¥49.74万 | ¥121.74万 |
+| 1 | ¥11,39 mil | ¥15,07 mil | ¥3,60 mil | ¥0,08 mil | ¥3,68 mil |
+| 5 | ¥40,29 mil | ¥60,63 mil | ¥18,00 mil | ¥2,34 mil | ¥20,34 mil |
+| 10 | ¥85,33 mil | ¥131,64 mil | ¥36,00 mil | ¥10,31 mil | ¥46,31 mil |
+| 20 | ¥216,17 mil | ¥337,91 mil | ¥72,00 mil | ¥49,74 mil | ¥121,74 mil |
 
-**20年差额 ¥1217413.46**，包含真正额外留存的**¥720000.00本金**，和在固定5%收益假设下的**¥497413.46市场增长**。差额折算为2026年购买力约 **¥742952.06**。如果实际投资零收益，额外财富差额就是720,000元。以上仍只是未发生的假设。
+**Diferença em 20 anos: ¥1.217.413,46**, que inclui **¥720.000,00 de capital efetivamente retido a mais** e **¥497.413,46 de crescimento de mercado** sob a premissa fixa de 5%. A diferença, trazida ao poder de compra de 2026, equivale a cerca de **¥742.952,06**. Se o retorno real do investimento fosse zero, a diferença patrimonial adicional seria exatamente 720.000 yuans. Tudo isso continua sendo uma hipótese que ainda não aconteceu.
 
-**不能把预测写成“Skill已帮助用户创造121.74万元”：行为尚未执行，收益未发生。**
+**Não se pode escrever "a Skill ajudou o usuário a criar ¥1,2174 milhão": o comportamento ainda não foi executado e o retorno ainda não ocorreu.**
 
-## 关键反例：多投资≠多积累本金
+## Contraexemplo essencial: investir mais não é acumular mais capital
 
-另一种方案：用户原本已经每月结余¥8,000，却只投¥5,000，将另外¥3,000保留为普通现金。如果只是把后者转去股票/ETF，则两种方案每月**新留存资金相同**，20年新增本金差额为 **¥0.00**。在投资固定5%、现金0%的假设下，投资与现金之间的重新配置会有 **¥497413.46** 的条件性差额，但同时承担了更高市场风险。不能称这部分是“通过节俭新增的财富”，也不能把它当作确定收益。
+Outra alternativa: o usuário já poupa ¥8.000 por mês, mas investe apenas ¥5.000 e guarda os ¥3.000 restantes como dinheiro comum. Se esse valor for apenas transferido para ações ou ETFs, as duas alternativas retêm **o mesmo capital novo por mês**, e a diferença de capital novo em 20 anos é de **¥0,00**. Com as premissas de 5% para investimentos e 0% para caixa, a realocação entre investimento e caixa gera uma diferença condicional de **¥497.413,46**, mas com risco de mercado maior. Isso não pode ser chamado de "riqueza nova obtida por economia", nem tratado como retorno certo.
 
-## 真实行为怎么验证？
+## Como verificar o comportamento real?
 
-**建议行为（尚未发生）：** 30天内梳理可调整消费，经用户确认后进行一个月的可逆试验；每月比较真实工资到账、实际消费、储备余额、投资入账和生活满意度，观察是否至少连续3个月持续保留更多资金。税负、负债与投资收益需额外核验。
+**Comportamento recomendado (ainda não ocorreu):** nos 30 dias seguintes, levantar os gastos ajustáveis e, após confirmação do usuário, fazer um teste reversível de um mês; a cada mês comparar o salário efetivamente recebido, os gastos reais, o saldo da reserva, os aportes efetivamente feitos e a satisfação com a vida, observando se pelo menos por 3 meses seguidos sobra mais dinheiro retido. Impostos, dívidas e retorno dos investimentos precisam ser verificados separadamente.
 
-**模拟跟踪：** 如果用户以后自报每月消费从¥7,000降到¥4,000、投入从¥5,000增到¥8,000，review 计算器可以记录 *观察到* 的结余变化+¥3,000/月；但这并不能证明投资收益是Skill造成的。真实结果还需核对工资变动、意外消费、市场盈亏、资产估值等。
+**Acompanhamento simulado:** se o usuário informar depois que os gastos mensais caíram de ¥7.000 para ¥4.000 e os aportes subiram de ¥5.000 para ¥8.000, a calculadora de revisão pode registrar o saldo **observado** adicional de +¥3.000 por mês; mas isso não prova que o retorno do investimento se deve à Skill. Um resultado real exige conferir também as variações de salário, gastos inesperados, ganhos e perdas de mercado e a avaliação dos ativos.
 
-## 价值评估清单
+## Lista de valor
 
-| 价值 | 期望改善行为 | 可验证的指标 | 目前可宣称 |
+| Valor | Comportamento esperado | Indicador verificável | O que pode ser afirmado hoje |
 |---|---|---|---|
-| 现金留存 | 少花真正低价值的¥3,000 | 真实月度净结余 | **尚未发生** |
-| 复利 | 被保留资金长期参与投资 | 真实每月流入/后续税费后回报 | **只有条件模拟** |
-| 财务安全 | 不动用¥50,000应急储备 | 可支撑必要生活的月数 | **只验证假设输入** |
-| 生活质量 | 削减不影响重要生活价值 | 用户报告的消费满意度/压力 | **未知，需用户评估** |
-| 投资成本与税务 | 遵守当地规则、控制费用 | 真实费用单、适用税年法律 | **本次未研究** |
-| 归因 | 排除收入上涨、汇率与市场变化 | 同期记录和可信反事实 | **因果效果无法确认** |
+| Retenção de caixa | Deixar de gastar ¥3.000 de consumo de baixo valor | Saldo líquido mensal real | **Ainda não ocorreu** |
+| Juros compostos | O dinheiro retido participa de investimentos de longo prazo | Aportes mensais efetivos e retorno após impostos e taxas | **Apenas simulação condicional** |
+| Segurança financeira | Não usar a reserva de ¥50.000 | Número de meses de despesas essenciais que a reserva cobre | **Apenas o pressuposto de entrada foi validado** |
+| Qualidade de vida | Cortar gastos sem afetar o que é importante | Satisfação com o consumo / estresse relatado pelo usuário | **Desconhecido; precisa de avaliação do usuário** |
+| Custos de investimento e impostos | Cumprir as regras locais e controlar taxas | Notas reais de taxas e legislação tributária aplicável ao ano | **Não estudado nesta versão** |
+| Atribuição | Separar a renda, o câmbio e as variações de mercado | Registros do mesmo período e contrafactual confiável | **Não é possível confirmar a causalidade** |
 
-完整机器可验算输入见 `skills/personal-finance-planner/examples/v5.4-spending-behavior-SYNTHETIC.json`，代码 `scripts/value_math.py`；价值卡合规检查见 `scripts/value_quality.py`。这是**D03/D04/D08/D09/D10**增强，不改变原始10领域/12状态，也不自行调用其他 Agent。
+O arquivo de entrada completo e verificável por cálculo está em `skills/personal-finance-planner/examples/v5.4-spending-behavior-SYNTHETIC.json`; o código está em `scripts/value_math.py`; a verificação de conformidade dos cartões de valor está em `scripts/value_quality.py`. Esta versão **reforça D03/D04/D08/D09/D10**, sem alterar os 10 domínios e os 12 estados originais, e não chama outro Agente por conta própria.

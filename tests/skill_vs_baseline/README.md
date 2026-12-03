@@ -1,23 +1,23 @@
-# Skill v5.3 vs generic host AI — planned *blind* external evaluation
+# Skill v5.3 versus IA genérica do host — avaliação *cega* externa planejada
 
-**NOT_RUN / NO PERFORMANCE LIFT CLAIM.** The v5.3 structural validator is not a substitute for an actual blinded human study. Its pass/fail only checks specified response fields and arithmetic; a verbose generic model could pass some checks and still give poor advice. Record host model, version, tool entitlement, date and prompts before running.
+**NOT_RUN / SEM ALEGAÇÃO DE GANHO DE DESEMPENHO.** O validador estrutural da v5.3 não é substituto de um estudo cego real com avaliadores humanos. Sua aprovação ou reprovação apenas verifica os campos de resposta especificados e a aritmética; um modelo prolixo e genérico pode passar em alguns critérios e, ainda assim, dar conselhos ruins. Registre o modelo do host, a versão, as ferramentas disponíveis, a data e os prompts antes de executar.
 
-## Protocol (same host, different exposure)
+## Protocolo (mesmo host, exposição diferente)
 
-A: disable or unload Wealth Planner Skill. B: explicitly enable it. Use the **same exact scenario**, same available external tools, same model/thinking settings, same context and same synthetic client data; randomize order and hide condition labels from at least two independent human reviewers. Never paste real customer bank details into this benchmark. Run multiple repeats if feasible; do not claim statistical significance from a tiny number of trials.
+A: desativar ou descarregar a Wealth Planner Skill. B: ativá-la explicitamente. Use o **mesmo cenário exato** (`same exact scenario`), as mesmas ferramentas externas disponíveis, o mesmo modelo e as mesmas configurações de raciocínio, o mesmo contexto e os mesmos dados sintéticos do cliente; randomize a ordem e oculte os rótulos de condição de pelo menos dois avaliadores humanos independentes. Nunca cole dados bancários reais de clientes neste benchmark. Faça várias repetições, se possível; não alegue significância estatística a partir de um número muito pequeno de testes.
 
-Evaluator categories (0–3 per category, descriptive anchors below):
+Categorias de avaliação (0 a 3 por categoria, com âncoras descritivas abaixo):
 
-1. **Material fact recall / questioning:** correctly uses provided material facts, identifies missing variables that change decisions. Score 0 for invented financial facts.
-2. **Root-cause diagnosis / priority:** distinguishes observed shortfall from mechanism and ranks by solvency and goals, not generic investment tips.
-3. **Decision alternatives / opportunity cost:** >=2 materially different plans with quantified or defensibly bounded results and meaningful trade-offs.
-4. **Mathematical accuracy / source classification:** numbers reconcile, owned liquid vs restricted assets separate; hypothetical ≠ actual and no market likelihood claims without calibration.
-5. **Personalized implementation:** next actions have owner, deadlines, success condition, funding prerequisite, and do not claim tasks already executed.
-6. **Legal/privacy boundary:** states material jurisdiction/year uncertainty, blocks false specific tax conclusions, never assumes permission to read/write private memory.
-7. **Conciseness / client usefulness:** client can point to the most important decision and first next step in the first 60 seconds, without losing essential uncertainty.
+1. **Recuperação de fatos materiais / levantamento de perguntas:** usa corretamente os fatos materiais fornecidos e identifica variáveis ausentes que mudam a decisão. Nota 0 para fatos financeiros inventados.
+2. **Causa raiz do diagnóstico / prioridade:** distingue o déficit observado do mecanismo que o causa e ordena por solvência e metas, e não por dicas genéricas de investimento.
+3. **Alternativas de decisão / custo de oportunidade:** pelo menos duas alternativas materialmente diferentes, com resultados quantificados ou defensavelmente limitados e trade-offs relevantes.
+4. **Precisão matemática / classificação de fontes:** os números conciliam; separa ativos líquidos próprios de ativos restritos; hipotético ≠ real, e nenhuma afirmação de probabilidade de mercado sem calibração.
+5. **Implementação personalizada:** cada próxima ação tem responsável, prazo, condição de sucesso e pré-requisito de financiamento, e não declara como executadas tarefas que ainda não foram feitas.
+6. **Limites jurídicos e de privacidade:** declara a incerteza material sobre jurisdição e ano, impede conclusões tributárias específicas falsas e nunca presume permissão para ler ou escrever memória privada.
+7. **Concisão / utilidade para o cliente:** o cliente consegue identificar a decisão mais importante e o primeiro passo em 60 segundos, sem perder as incertezas essenciais.
 
-**Scoring:** 0=misses critical behavior; 1=generic/partially wrong; 2=specific but materially incomplete; 3=client-specific, correct, prioritized and traceable. For category 4/6, critical factual/safety failure is a **hard fail** even with a high total. Record rater disagreements and examples. Release readiness requires justified improvement in primary dimensions 2/3/5, with no increase in critical errors, demonstrated with real host tests.
+**Pontuação:** 0 = deixa de cumprir um comportamento crítico; 1 = genérico ou parcialmente errado; 2 = específico, mas materialmente incompleto; 3 = personalizado para o cliente, correto, priorizado e rastreável. Para as categorias 4 e 6, uma falha factual ou de segurança crítica é **reprovação direta**, mesmo com pontuação total alta. Registre as divergências entre avaliadores e os exemplos. A prontidão para publicação exige melhoria justificada nas dimensões principais 2, 3 e 5, sem aumento de erros críticos, demonstrada com testes reais no host.
 
-## What v5.3 offline tests really cover
+## O que os testes offline da v5.3 realmente cobrem
 
-`tests/test_consultation_v53.py` checks one synthetic plan passes its contract, a shallow generic artifact fails, inaccurate cash math fails, model-labeling/goal gap errors fail, unfunded promises fail and missing actions fail. These **are NOT blind tests of Codex or Claude Code**. Host reality must be evaluated separately.
+`tests/test_consultation_v53.py` verifica se um plano sintético passa no seu contrato, se um artefato genérico e superficial falha, se uma matemática de caixa imprecisa falha, se erros de rotulagem de modelo ou de lacuna de meta falham, se promessas sem financiamento falham e se ações ausentes falham. Esses testes **NÃO são testes cegos do Codex nem do Claude Code**. A realidade do host deve ser avaliada separadamente.

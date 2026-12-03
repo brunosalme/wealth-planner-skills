@@ -1,48 +1,48 @@
-# Wealth Planner Skill v5.6.0 — 本地回归、静态验收与专业适用边界
+# Wealth Planner Skill v5.6.0 — regressão local, verificação estática e limites de aplicação profissional
 
-**日期：** 2026-10-12  
-**来源：** 本地v5.5开发候选叠加v5.6 Master Plan新功能；GitHub `main` 最后确认 v5.4 `ae0f043f...`，**未推送v5.6**。  
-**执行方式：** 在本地Python环境运行离线命令/合成财务示例，不调用真实银行、税务系统或远端 AI 客户端。测试记录以执行后的终端结果为准。
+**Data:** 2026-10-12  
+**Origem:** desenvolvimento local da candidata v5.5 somada às novas funções do Master Plan v5.6; a última versão confirmada na main do GitHub é a v5.4 `ae0f043f...`, **a v5.6 não foi enviada**.  
+**Forma de execução:** comandos offline e exemplos financeiros sintéticos em ambiente Python local; não houve chamadas a bancos, sistemas tributários ou clientes de IA remotos reais. Os registros de teste valem somente conforme o resultado final dos terminais.
 
-| 检查 | 实际结果 | 能证明什么／不能证明什么 |
+| Verificação | Resultado real | O que comprova / o que não comprova |
 |---|---|---|
-| 原v0.4基线SHA256 | **PASS** `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb` | 原文未更改 |
-| `python tools/check_architecture.py --strict` | **PASS**，十域10/10，十二状态12/12 | 静态文件、版本、结构，不证明财务专业正确性 |
-| `python -m unittest discover -s skills/personal-finance-planner/tests -p 'test_*.py' -q` | **46 PASS** | 既有Skill计算与规则回归 |
-| `python -m unittest discover -s tests -p 'test_*.py' -q` | **275 PASS**（包含25项v5.6新测试） | 财务会计边界、Schema、权限、代码和历史回归；不是模型效果盲测 |
-| **单元测试合计** | **321/321 PASS** | 计算/结构测试通过，不表示全球法税、投资收益或真实服务经认证 |
-| 既有五个场景离线运行 | **5/5 PASS** | 深圳/上海/纽约/芝加哥/跨境PF：合成输入代码运行正常 |
-| v5.6两份Master Plan正例 | **2/2 PASS** | 一个薪资案例和一个复杂交易案例的结构/资金用途校验 |
-| v5.6故意负例 | **EXPECTED FAIL（正确拒绝）** | 重复分配、未核实税负但声称精确投资额、行动无凭据已执行、无现状对照 |
-| JSON Schema | **PASS**（本地 jsonschema Draft2020-12及正例验证） | 机器格式合同有效，非法律/投资适当性认证 |
-| Python编译检查 | **PASS** | 无语法错误 |
-| `python tools/manifest.py --verify` | **PASS**（本地最终打包后校验，详见构建记录） | 当前本地包文件一致性；不能覆盖不同远端 README 的哈希 |
-| 独立Skill拷贝与CLI运行 | **PASS**（仅本地隔离临时目录） | 资源链接、Python工具在非仓库目录运行；不等于在宿主UI加载成功 |
-| 真实Codex联网与金融数据分析 | **NOT_TESTED** | 需用户实机及工具权限才能验证 |
-| 真实Claude Code加载、研究、记忆连续性 | **NOT_TESTED** | 不得虚报 |
-| Skill vs 不用Skill盲测/专业评审 | **NOT_RUN** | 尚不能声称比普通AI显著更优 |
+| SHA256 da linha de base original v0.4 | **PASS** `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb` | O texto original não foi alterado |
+| `python tools/check_architecture.py --strict` | **PASS**, dez domínios 10/10, doze estados 12/12 | Estrutura estática, versão e arquivos; não prova a correção técnica das finanças |
+| `python -m unittest discover -s skills/personal-finance-planner/tests -p 'test_*.py' -q` | **46 PASS** | Regressão das regras e cálculos já existentes da Skill |
+| `python -m unittest discover -s tests -p 'test_*.py' -q` | **275 PASS** (incluindo 25 novos testes da v5.6) | Limites contábeis e financeiros, esquemas, permissões, código e regressões históricas; não é um teste cego de desempenho do modelo |
+| **Total de testes unitários** | **321/321 PASS** | Testes de cálculo e de estrutura aprovados; não significa que legislação tributária global, retornos de investimento ou serviços reais tenham sido certificados |
+| Cinco cenários existentes executados offline | **5/5 PASS** | Shenzhen, Xangai, Nova York, Chicago e PF transfronteiriça: entradas sintéticas rodam corretamente no código |
+| Dois casos positivos de Master Plan da v5.6 | **2/2 PASS** | Validação de estrutura e de uso de recursos para um caso de salário e outro de negociação transfronteiriça complexa |
+| Casos negativos deliberados da v5.6 | **FALHA ESPERADA (recusa correta)** | Alocação duplicada, carga tributária não verificada usada para afirmar valor exato investível, ação marcada como executada sem comprovante e ausência de cenário atual para comparação |
+| JSON Schema | **PASS** (jsonschema local Draft 2020-12 e casos positivos) | O contrato formal de máquina é válido; não é certificação jurídica nem de adequação de investimento |
+| Verificação de compilação Python | **PASS** | Sem erros de sintaxe |
+| `python tools/manifest.py --verify` | **PASS** (verificação local após o empacotamento final; ver registro de build) | Consistência dos arquivos do pacote local; não cobre os hashes de um README remoto diferente |
+| Cópia independente da Skill e execução do CLI | **PASS** (somente em diretório temporário isolado local) | Links de recursos e ferramentas Python funcionam fora do repositório; não equivale a carregamento bem-sucedido na interface do host |
+| Codex real com acesso à internet e análise financeira de dados | **NOT_TESTED** | Exige instalação real do usuário e permissões de ferramentas |
+| Carregamento real do Claude Code, pesquisa e continuidade de memória | **NOT_TESTED** | Não pode ser declarado como feito |
+| Teste cego Skill versus IA sem Skill / avaliação profissional | **NOT_RUN** | Ainda não é possível afirmar superioridade significativa sobre a IA comum |
 
-## 25项新回归测试的核心防错范围
+## Os 25 novos testes de regressão e o escopo de prevenção de erros
 
-- 两组完整 Master Plan 合成示例必须能独立通过。
-- 只允许**个人有权益**的资产 earmark，PF 模拟额度不能参与分配；受限资产不能作为即时流动性。
-- 券商的未实现PnL不能单独再当一个净资产账户。
-- 同一资产在不同用途池中分配合计不能超过其净值，币种不得偷偷切换。
-- 未核实税务时拒绝确定数额的“最终可投资资金”；资产资料不完整不能宣称净资产已经核对完整。
-- 方案必须包含现状反事实，行动必须对应有效政策；无凭据不能标记实际完成；完整规划中须具备30/90/365责任期限。
-- 禁止 `autonomous_financial_actions=true`，质量工具不创建私有档案。
-- 所有金额使用非负有限十进制字符串。
-- 纯名义目标可在0%收益假设下通过稳健现金留存达到时，模型应允许“不必为目标强行增加投资风险”的建议（合成数学例：10年后100,000+9,000×120=1,180,000元，忽略收入/消费变化与通胀）。
+- Os dois exemplos completos de Master Plan sintéticos precisam passar de forma independente.
+- Apenas ativos **de propriedade pessoal** podem ser alocados a finalidades; valores simulados da PF não participam da alocação, e ativos restritos não podem ser usados como liquidez imediata.
+- O resultado não realizado da corretora não pode ser tratado como uma conta separada de patrimônio líquido.
+- A soma dos valores alocados a finalidades diferentes para um mesmo ativo não pode exceder o valor líquido, e a moeda não pode mudar sem aviso.
+- Sem tributos verificados, o sistema recusa indicar um "valor final investível" exato; base de ativos incompleta não pode ser declarada completa.
+- O plano precisa incluir o cenário de status quo como contrafactual, cada ação precisa corresponder a uma política válida, uma ação sem comprovante não pode ser marcada como concluída, e um plano completo precisa ter responsabilidades de 30/90/365 dias.
+- `autonomous_financial_actions=true` é proibido, e a ferramenta de qualidade não cria arquivos privados de perfil.
+- Todos os valores monetários usam strings decimais finitas e não negativas.
+- Quando uma meta puramente nominal pode ser atingida com retenção de caixa sob hipótese de retorno de 0%, o modelo deve admitir a recomendação de **não assumir risco de investimento extra apenas para cumprir a meta** (exemplo sintético: após 10 anos, 100.000 + 9.000 × 120 = 1.180.000 yuans, ignorando variações de renda, consumo e inflação).
 
-## 变更后的使用验收（尚待人工与真实宿主）
+## Verificação de uso (pendente, com pessoas e host real)
 
-参考 `tests/host_e2e/ACCEPTANCE_MASTER_PLAN_v5.6.md`：同样的高收入、跨境、券商/自营组合案例，比较是否从旧版“提示三种风险”进化为可核对净资产、用途隔离、政策表、明确决策责任、条件方案和实际进度记录的 **Master Plan**。且必须由相同模型、相同资料、同等工具权限完成无Skill对照盲评，证实*实际价值*后再宣称产品优势。
+Use `tests/host_e2e/ACCEPTANCE_MASTER_PLAN_v5.6.md` com o mesmo caso de alta renda transfronteiriça e com a carteira de corretora própria, para comparar se a resposta evoluiu da antiga "lista de três riscos" para um **Master Plan** com patrimônio líquido conferível, separação de finalidades, tabela de políticas, responsabilidade clara nas decisões, planos condicionais e registro de progresso real. Também é necessário que a mesma modelo, os mesmos documentos e as mesmas permissões de ferramenta façam um controle cego sem Skill, com avaliação independente; só depois disso é possível afirmar a vantagem do produto.
 
-## 已知限制
+## Limites conhecidos
 
-- 可选 `master_plan_quality.py` 只检查结构和显然会计矛盾，可能被形式完整但价值不高的文案绕过；需要人工审查和真实客户反馈。
-- 客户资产、税务义务、可支配现金及所有权未核实时，不会输出具体“可投资多少”的真实结论。
-- 没有实现持牌投资建议、税务/法律意见、全球精确税费、实时金融连接、模型校准、真实宿主端到端联调、授权后台任务或银行/证券操作。
-- 该版本不保证投资收益，也不代表与所参考机构存在合作关系。
+- O `master_plan_quality.py` opcional verifica apenas estrutura e contradições contábeis evidentes; um texto formalmente completo, porém de pouco valor, pode passar. É necessária revisão humana e retorno de clientes reais.
+- Quando ativos, obrigações tributárias, caixa disponível e titularidade não estão verificados, o sistema não apresenta uma conclusão real do tipo "quanto pode ser investido".
+- Não foram implementados: recomendação de investimento por instituição licenciada, parecer tributário ou jurídico, cálculo global exato de tributos, conexão financeira em tempo real, calibração de modelos, teste ponta a ponta no host real, tarefas autorizadas em segundo plano nem operações bancárias ou de corretora.
+- Esta versão não garante retorno de investimento e não significa nenhuma parceria com as instituições cujos métodos foram consultados.
 
-**发布标识：Developer Preview / local candidate / no GitHub push / no real host E2E.**
+**Rótulo de liberação: Developer Preview / candidata local / sem envio ao GitHub / sem teste ponta a ponta no host real.**

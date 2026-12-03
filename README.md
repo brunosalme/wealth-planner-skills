@@ -1,212 +1,212 @@
 # Wealth Planner Skill
 
-**让你的 AI，成为专业的个人财富规划助手。**
+**Faça da sua IA uma assistente profissional de planejamento patrimonial pessoal.**
 
-一套 Skill，让 Codex、Claude Code 具备系统化的财务规划能力。
+Um conjunto de Skills que dá ao Codex e ao Claude Code capacidade de planejamento financeiro sistemático.
 
-从收入管理、税务规划，到长期投资、资产配置、风险控制和财务自由。
+Da gestão de renda e planejamento tributário até investimento de longo prazo, alocação de ativos, controle de riscos e independência financeira.
 
-结合经济学、金融学、行为科学及法律税务知识，帮助你建立适合自己的长期财富管理体系。
+Combinando economia, finanças, ciência comportamental e conhecimento jurídico-tributário, ajuda você a construir um sistema de gestão patrimonial de longo prazo adequado à sua vida.
 
-**不只是告诉你如何投资，而是帮你规划如何管理一生的财富。**
-
----
-
-## 它能为你做什么？
-
-### 01｜全面了解你的财务状况
-
-**你的钱，从哪里来？花在哪里？还剩多少？**
-
-分析收入、支出、资产、负债与现金流，评估财务健康状况。
-
-识别不合理的消费结构、潜在财务风险，以及可以改善的地方。
-
-最终告诉你：你真正拥有多少财富，每个月有多少钱可以用于投资。
-
-### 02｜智能财务与税务规划
-
-**不同收入，不同国家，规划自然不同。**
-
-月薪2万元与月薪20万元，应该怎样管理财富？
-
-生活在深圳、上海、纽约或香港，税务和投资规划有什么区别？
-
-Skill 会指导 AI 研究当地适用的税务制度、社会保障、退休账户和投资规则，分析不同安排对税后财富的影响。
-
-**不仅关注赚多少钱，更关注最终能留下多少钱。**
-
-### 03｜科学的长期投资规划
-
-**不追逐短期热点，让财富长期增长。**
-
-结合现代投资组合理论、价值投资、指数投资及风险管理研究，制定符合个人条件的长期投资策略。
-
-研究股票、债券、黄金、现金等资产的配置方式。
-
-综合考虑投资期限、资产相关性、投资成本、税务和风险。
-
-**目标不是收益最高，而是在可承受的风险下，提高长期财富目标的实现可能性。**
-
-### 04｜10年、20年、30年财富模拟
-
-**你的财务目标，数学上真的可行吗？**
-
-假设你现在拥有10万元，每个月可以投资5000元，未来20年，可能积累多少财富？
-
-如果收入增长、通货膨胀、投资收益或市场环境发生变化，结果又会如何？
-
-Skill 可以指导 AI 执行复利计算、情景模拟和压力测试，帮助你分析：
-
-什么时候可能达到100万、300万、1000万，以及实现财务自由需要哪些条件。
-
-### 05｜动态财富管理
-
-**人生在变化，你的财务规划也应该随之调整。**
-
-收入提高、结婚、买房、移居、退休……
-
-当个人财务条件发生变化时，Skill 可以指导 AI 重新评估原来的规划。
-
-对比新旧方案，分析变化原因，调整资金安排。
-
-**不是一份做完就遗忘的理财计划，而是一套可以反复使用、持续完善的财务管理方法。**
-
-### 06｜四账户月度预算管理（v5.7 新增）
-
-**这个月的钱，到底该怎么分？**
-
-把每月实际到账的收入，按优先级分配到四个账户：**A 安全储蓄、B 日常生活、C 必要投资（能力 + 金融 + 经营）、D 社交与自由消费**。
-
-不是固定的"50/30/20"，而是根据你的收入稳定性、家庭负担、高息负债、储备缺口和近期目标，逐层推导出属于你的分配方案——每一个默认假设都标注来源，你可以随时修改重算。
-
-收入不稳定？用 6～12 个月历史给出低/中/高情景带。收入低于必要开支？如实告诉你缺口多少，而不是假装"负储蓄"。月底复盘？自动区分**真新增储蓄**与"把钱从银行转到券商"的内部划转——转账不是储蓄，这是大多数记账工具都不会告诉你的真相。
-
-**每一分钱都可对账：可分配 = 四账户之和 + 未分配，精确到分。**
+**Não se limita a dizer como investir: ajuda você a planejar como administrar seu patrimônio ao longo da vida inteira.**
 
 ---
 
-## 为什么它能做到？
+## O que ele pode fazer por você?
 
-**不是让 AI 凭经验给建议。**
+### 01｜Entenda por completo a sua situação financeira
 
-**而是给 AI 一套专业的财务决策体系。**
+**De onde vem o seu dinheiro? Para onde ele vai? Quanto sobra?**
 
-### ① 多学科知识体系
+Analisa renda, despesas, ativos, passivos e fluxo de caixa, e avalia a saúde financeira.
 
-融合经济学、金融学、行为金融学、税务、法律和风险管理等专业知识。
+Identifica padrões de consumo pouco racionais, riscos financeiros potenciais e pontos que podem melhorar.
 
-包括格雷厄姆、博格尔、马科维茨、夏普、卡尼曼等研究者的经典理论。
+No fim, mostra quanto patrimônio você realmente tem e quanto pode investir por mês.
 
-不盲从任何一位大师，而是根据科学证据、适用条件和实际问题选择合理的方法。
+### 02｜Planejamento financeiro e tributário inteligente
 
-### ② 循证决策机制
+**Renda diferente, país diferente, planejamento diferente.**
 
-每项重要建议，都应回答四个问题：
+Com salário mensal de 20 mil yuans ou de 200 mil yuans, como você deveria administrar o patrimônio?
 
-**依据是什么？适用于谁？有什么风险？数学上是否成立？**
+Morar em Shenzhen, Xangai, Nova York ou Hong Kong muda o planejamento tributário e de investimentos?
 
-区分科学研究、历史经验与主观判断。
+A Skill orienta a IA a pesquisar as regras tributárias, previdenciárias, de contas de aposentadoria e de investimento aplicáveis ao seu caso, e a analisar como cada arranjo afeta o patrimônio depois dos impostos.
 
-当理论之间存在冲突时，分析各自的适用条件，而不是简单地将观点拼凑在一起。
+**Não se trata apenas de quanto você ganha, mas principalmente de quanto você consegue manter.**
 
-### ③ 自主研究与工具调用
+### 03｜Planejamento científico de investimentos de longo prazo
 
-**Skill 提供专业方法，AI 负责执行。**
+**Não persiga modismos de curto prazo; deixe o patrimônio crescer ao longo do tempo.**
 
-安装后，Codex 或 Claude Code 可以按照 Skill 的指导，利用自身具备的工具能力：
+Combinando a teoria moderna de portfólio, o investimento em valor, a indexação e a pesquisa em gestão de riscos, define uma estratégia de longo prazo compatível com a sua condição pessoal.
 
-- 检索金融研究和官方法规。
-- 获取宏观经济与市场数据。
-- 使用 Python 计算、模拟和验证结果。
-- 分析用户提供的财务文件。
-- 生成可追溯的财务规划报告。
+Estuda como distribuir o patrimônio entre ações, títulos, ouro, caixa e outros ativos.
 
-实际能够调用哪些工具，取决于宿主的功能及用户授权。
+Considera conjuntamente o horizonte de investimento, a correlação entre ativos, os custos, a tributação e os riscos.
 
-**无需重新开发一个独立的 AI Agent。**
+**O objetivo não é obter o maior retorno possível, mas aumentar a probabilidade de atingir as suas metas de longo prazo com um risco que você consegue suportar.**
 
-### ④ 长期主义与动态纠错
+### 04｜Simulação de patrimônio em 10, 20 e 30 anos
 
-以10～30年的财富积累为核心，而不是预测短期市场涨跌。
+**Suas metas financeiras são matematicamente viáveis?**
 
-重点研究实际利率、长期通胀、资产估值、投资成本和生命周期变化。
+Suponha que você tenha hoje 100 mil yuans e possa investir 5 mil yuans por mês. Quanto poderá acumular em 20 anos?
 
-定期复核关键假设，在重要条件改变时重新规划。
+E como fica o resultado se a renda crescer, a inflação mudar, o retorno dos investimentos variar ou o ambiente de mercado se transformar?
 
-**长期策略保持纪律，财务决策持续优化。**
+A Skill pode orientar a IA a executar cálculos de juros compostos, cenários e testes de estresse, ajudando você a analisar:
+
+quando seria possível chegar a 1 milhão, 3 milhões ou 10 milhões de yuans, e quais condições são necessárias para alcançar a independência financeira.
+
+### 05｜Gestão dinâmica do patrimônio
+
+**A vida muda, e o seu planejamento financeiro também deve mudar.**
+
+Aumento de renda, casamento, compra de imóvel, mudança de cidade ou de país, aposentadoria...
+
+Quando as condições financeiras pessoais mudam, a Skill pode orientar a IA a reavaliar o planejamento original.
+
+Compara os planos antigo e novo, analisa os motivos da mudança e ajusta a alocação de recursos.
+
+**Não é um plano financeiro que se faz uma vez e se esquece, mas um método de gestão que pode ser reutilizado e aprimorado continuamente.**
+
+### 06｜Orçamento mensal em quatro contas (novidade da v5.7)
+
+**Como dividir o dinheiro deste mês?**
+
+Distribui a renda efetivamente recebida no mês em quatro contas, por ordem de prioridade: **A Segurança e poupança, B Vida cotidiana, C Investimentos necessários (capacidade + financeiros + negócio), D Vida social e consumo livre**.
+
+Não é uma regra fixa como "50/30/20". A distribuição é derivada, camada por camada, da estabilidade da sua renda, dos encargos familiares, das dívidas de juros altos, de eventuais lacunas de reserva e das suas metas de curto prazo. Cada premissa padrão indica a sua fonte, e você pode alterá-la e recalcular a qualquer momento.
+
+Renda instável? Usa o histórico de 6 a 12 meses para montar faixas de cenário baixo, médio e alto. Renda abaixo das despesas necessárias? Informa com franqueza o tamanho do déficit, em vez de fingir uma "poupança negativa". Revisão no fim do mês? Separa a **poupança nova de fato** das **transferências internas**, como levar dinheiro do banco para a corretora. Transferência não é poupança: é a verdade que a maioria dos aplicativos de controle financeiro não mostra.
+
+**Cada centavo é conciliável: o valor disponível = soma das quatro contas + saldo não alocado, com precisão de centavos.**
 
 ---
 
-## 它是怎样工作的？
+## Por que ele consegue fazer isso?
 
-只需要告诉 AI：
+**Não deixa a IA dar conselhos apenas com base na experiência.**
 
-> 我今年28岁，生活在深圳，月收入2万元，拥有10万元存款，每月消费8000元，希望20年后实现财务自由。
-> 请使用 Wealth Planner Skill，为我制定完整的财务与投资规划。
+**Oferece a ela um sistema profissional de decisão financeira.**
 
-Wealth Planner Skill 将指导 AI 按照六个步骤完成任务：
+### ① Base de conhecimento multidisciplinar
 
-- **STEP 01｜了解你** — 分析收入、消费、资产、负债、居住地区与财富目标。
-- **STEP 02｜研究环境** — 研究适用的税务、法律、投资渠道及长期经济条件。
-- **STEP 03｜制定策略** — 综合经济学、金融学与风险管理方法，形成候选方案。
-- **STEP 04｜数学验证** — 计算现金流、投资成本、长期复利及风险情景。
-- **STEP 05｜输出规划** — 形成包含预算、储蓄、资产配置、财富预测和执行步骤的报告。
-- **STEP 06｜持续复核** — 根据新数据重新评估，解释变化并提出调整建议。
+Integra economia, finanças, finanças comportamentais, tributação, direito e gestão de riscos.
+
+Inclui as teorias clássicas de pesquisadores como Graham, Bogle, Markowitz, Sharpe e Kahneman.
+
+Não segue cegamente nenhum mestre; escolhe o método adequado com base em evidências científicas, condições de aplicação e no problema concreto.
+
+### ② Mecanismo de decisão baseado em evidências
+
+Cada recomendação importante deve responder a quatro perguntas:
+
+**Qual é a base? Para quem serve? Quais são os riscos? Ela se sustenta matematicamente?**
+
+Distingue pesquisa científica, experiência histórica e juízo subjetivo.
+
+Quando teorias entram em conflito, analisa as condições de aplicação de cada uma, em vez de simplesmente juntar opiniões.
+
+### ③ Pesquisa autônoma e uso de ferramentas
+
+**A Skill fornece o método profissional; a IA executa.**
+
+Depois da instalação, o Codex ou o Claude Code pode seguir as orientações da Skill e usar as próprias capacidades de ferramentas:
+
+- Pesquisar estudos financeiros e normas oficiais.
+- Obter dados macroeconômicos e de mercado.
+- Usar Python para calcular, simular e validar resultados.
+- Analisar documentos financeiros fornecidos pelo usuário.
+- Gerar relatórios de planejamento financeiro rastreáveis.
+
+As ferramentas que de fato podem ser chamadas dependem dos recursos do host e das permissões concedidas pelo usuário.
+
+**Não é preciso desenvolver um agente de IA independente.**
+
+### ④ Visão de longo prazo e correção dinâmica
+
+Tem como núcleo a acumulação de patrimônio ao longo de 10 a 30 anos, em vez de prever altas e quedas de mercado no curto prazo.
+
+Concentra-se em juros reais, inflação de longo prazo, avaliação dos ativos, custos de investimento e mudanças no ciclo de vida.
+
+Revisa periodicamente as premissas-chave e replaneja quando condições importantes mudam.
+
+**A estratégia de longo prazo mantém a disciplina; as decisões financeiras são aprimoradas continuamente.**
 
 ---
 
-## 一套 Skill，适用于不同人生阶段
+## Como ele funciona?
 
-| 你的情况 | Wealth Planner 能帮你研究什么 |
+Basta dizer à IA:
+
+> Tenho 28 anos, moro em Shenzhen, ganho 20 mil yuans por mês, tenho 100 mil yuans guardados, gasto 8 mil yuans por mês e quero atingir a independência financeira em 20 anos.
+> Use a Wealth Planner Skill e elabore para mim um planejamento financeiro e de investimentos completo.
+
+A Wealth Planner Skill orienta a IA a concluir a tarefa em seis etapas:
+
+- **ETAPA 01｜Conhecer você** — analisa renda, consumo, ativos, passivos, região de residência e metas patrimoniais.
+- **ETAPA 02｜Pesquisar o ambiente** — estuda as regras tributárias e jurídicas, os canais de investimento e as condições econômicas de longo prazo aplicáveis.
+- **ETAPA 03｜Definir a estratégia** — combina métodos de economia, finanças e gestão de riscos para formar alternativas candidatas.
+- **ETAPA 04｜Validação matemática** — calcula fluxo de caixa, custos de investimento, juros compostos de longo prazo e cenários de risco.
+- **ETAPA 05｜Elaborar o planejamento** — gera um relatório com orçamento, poupança, alocação de ativos, projeção de patrimônio e passos de execução.
+- **ETAPA 06｜Revisão contínua** — reavalia com base em novos dados, explica as mudanças e propõe ajustes.
+
+---
+
+## Uma Skill para diferentes fases da vida
+
+| Sua situação | O que a Wealth Planner pode ajudar você a estudar |
 |---|---|
-| 月薪2万元 | 如何控制开支、建立储备、积累第一笔100万元 |
-| 月入20万元 | 如何优化税后现金流、资产配置与长期财富增长 |
-| 拥有100万元 | 如何建立分散、低成本的投资体系 |
-| 拥有1000万元 | 如何控制财富风险、规划退休与资产传承 |
-| 跨国工作生活 | 如何识别不同地区的财税规则和跨境资产风险 |
-| 准备财务自由 | 需要多少资产、能否覆盖长期生活支出 |
+| Salário de 20 mil yuans por mês | Como controlar gastos, formar reservas e acumular o primeiro milhão |
+| Renda de 200 mil yuans por mês | Como otimizar o fluxo de caixa após impostos, a alocação de ativos e o crescimento de longo prazo |
+| Patrimônio de 1 milhão de yuans | Como montar um sistema de investimentos diversificado e de baixo custo |
+| Patrimônio de 10 milhões de yuans | Como controlar riscos patrimoniais e planejar aposentadoria e sucessão |
+| Vida e trabalho em vários países | Como identificar as regras tributárias de diferentes regiões e os riscos de ativos transfronteiriços |
+| Preparação para a independência financeira | Quanto patrimônio é necessário e se ele cobre as despesas de vida de longo prazo |
 
 ---
 
-## 专为 AI Agent 设计
+## Projetada para agentes de IA
 
-**一个 Skill，复用你已经拥有的 AI 能力。**
+**Uma Skill, reutilizando a capacidade de IA que você já tem.**
 
-兼容 Claude Code、Codex 等支持 Agent Skills 的工具环境。
+Compatível com o Claude Code, o Codex e outros ambientes que suportam Agent Skills.
 
-无需独立部署大型 AI 服务，无需重新训练金融模型。
+Não exige a implantação de um grande serviço de IA nem o treinamento de modelos financeiros.
 
-通过专业知识、结构化规则和可复用工作流，让通用 AI 按照更加严谨的财务规划方法工作。
+Por meio de conhecimento especializado, regras estruturadas e fluxos de trabalho reutilizáveis, faz uma IA genérica trabalhar com um método de planejamento financeiro mais rigoroso.
 
-**当前版本：v5.7.0 Developer Preview**
+**Versão atual: v5.7.0 Developer Preview**
 
-已具备基础财务计算、循证理论框架、地区合规预检、长期模拟、动态复盘规则、可选的本地加密记忆（默认关闭，AES-256-GCM 加密，密钥与数据分离存储，仅存本地、绝不上传）、专业咨询规划协议（结构化访谈 → 诊断排序 → 双路径比较 → 30/90/365 天行动计划）、价值归因体系（把每项财务决策换算为对长期目标的实际贡献）、v5.5 跨境交易员资金归属纠错（银行入账/券商盈亏/PF 模拟资金/车贷现金流的严格区分）、v5.6 旗舰的**个人财富总体规划**（Personal Wealth Master Plan）：一份用户自持的终身财富宪章——资产负债总账、带日期的人生目标义务、用途专款不重复计入、条件化决策规则、匹配方案与压力测试、可问责的 30/90/365 行动清单和复盘记分卡；以及 v5.7 的**四账户现金流管理系统**：L1 事实账本 → L2 四账户月度预算 → L3 长期用途池三层防重复计算模型，优先级驱动的个性化分配（无固定比例）、精确到分的现金流守恒、失败关闭的多币种处理（无带日期汇率绝不混算）、月度复盘区分新增储蓄与内部划转，全部离线运行（仅标准库 + Decimal），支持 stdin 输入保护隐私。
+Já inclui cálculos financeiros básicos, um marco teórico baseado em evidências, pré-verificação de conformidade regional, simulações de longo prazo, regras de revisão dinâmica e uma memória local criptografada opcional (desligada por padrão; criptografia AES-256-GCM, chaves e dados armazenados separadamente, somente local, nunca enviada para a nuvem). Também traz o protocolo de consultoria profissional (entrevista estruturada → priorização do diagnóstico → comparação de dois caminhos → plano de ação de 30/90/365 dias), o sistema de atribuição de valor (converte cada decisão financeira na contribuição real para as metas de longo prazo), a correção de atribuição de recursos do trader transfronteiriço da v5.5 (distinção rigorosa entre crédito bancário, resultado da corretora, recursos simulados de PF e fluxo de caixa de financiamento de veículo), o **Plano Mestre de Patrimônio Pessoal** (Personal Wealth Master Plan) da v5.6, uma constituição patrimonial vitalícia de posse do usuário, com balanço total de ativos e passivos, metas e obrigações de vida com datas, recursos de finalidade específica sem dupla contagem, regras de decisão condicionais, opções compatíveis e testes de estresse, ações 30/90/365 com responsáveis e um placar de revisão; e o **sistema de fluxo de caixa em quatro contas** da v5.7: camada L1 de livro de fatos → L2 de orçamento mensal em quatro contas → L3 de pool de finalidades de longo prazo, um modelo de três camadas que evita dupla contagem, com distribuição personalizada orientada por prioridades (sem percentuais fixos), conservação do fluxo de caixa com precisão de centavos, tratamento de múltiplas moedas com falha segura (sem misturar valores sem câmbio datado) e revisão mensal que separa poupança nova de transferências internas. Tudo roda offline, usando apenas a biblioteca padrão e `Decimal`, e aceita entrada por stdin para proteger a privacidade.
 
-全球税务精算、完整投资组合优化和真实宿主端到端联调等能力仍在完善中。涉及重大投资、法律与税务决定时，仍需核验权威资料并咨询合资格专业人士。
+Ainda estão em desenvolvimento: estimativa tributária global, otimização completa de carteiras e testes end-to-end reais com o host. Em decisões relevantes de investimento, jurídicas ou tributárias, continue verificando fontes oficiais e consultando profissionais habilitados.
 
 ---
 
-## 安装与文档
+## Instalação e documentação
 
-- **Codex 用户级**：复制整个 `skills/personal-finance-planner/` 文件夹到 `~/.agents/skills/personal-finance-planner/`
-- **Claude Code 用户级**：复制到 `~/.claude/skills/personal-finance-planner/`
+- **Codex, nível de usuário**: copie a pasta inteira `skills/personal-finance-planner/` para `~/.agents/skills/personal-finance-planner/`
+- **Claude Code, nível de usuário**: copie para `~/.claude/skills/personal-finance-planner/`
 
-请复制完整 Skill 文件夹（而非仅 `SKILL.md`）。可选的本地验算脚本需 Python 3.10+；可选加密记忆另需 `cryptography` 库（`requirements-memory.txt`）。
+Copie a pasta completa da Skill (e não apenas o `SKILL.md`). O script opcional de verificação de cálculos exige Python 3.10+; a memória criptografada opcional exige, além disso, a biblioteca `cryptography` (`requirements-memory.txt`).
 
-- [技术架构与开发指南](docs/DEVELOPMENT.md) · [Master Plan 总览](docs/MASTER_PLAN_V5.6_OVERVIEW.md) · [Master Plan 模板](skills/personal-finance-planner/assets/personal-wealth-master-plan-template.md) · [四账户预算模板](skills/personal-finance-planner/assets/four-bucket-budget-template.md) · [架构逐项对照](docs/ARCHITECTURE_ALIGNMENT_v5.7.0.md) · [发布审查流程](docs/DEVELOPMENT_RELEASE_GATE.md) · [安全与隐私](docs/SECURITY_AND_PRIVACY.md) · [本地记忆安全设计](docs/LOCAL_MEMORY_SECURITY_v5.2.md) · [专业咨询协议](skills/personal-finance-planner/workflows/professional-consultation.md) · [预算决策方法](skills/personal-finance-planner/references/budget-decision-method.md) · [价值归因方法](skills/personal-finance-planner/references/value-attribution-method.md) · [成熟度与缺口](docs/MATURITY_AND_GAPS.md)
-- MIT 许可。开源仓库只放研究规范、代码和合成示例，**不放真实财务资料**。
+- [Arquitetura técnica e guia de desenvolvimento](docs/DEVELOPMENT.md) · [Visão geral do Master Plan](docs/MASTER_PLAN_V5.6_OVERVIEW.md) · [Modelo do Master Plan](skills/personal-finance-planner/assets/personal-wealth-master-plan-template.md) · [Modelo de orçamento em quatro contas](skills/personal-finance-planner/assets/four-bucket-budget-template.md) · [Comparação arquitetural item a item](docs/ARCHITECTURE_ALIGNMENT_v5.7.0.md) · [Processo de revisão para publicação](docs/DEVELOPMENT_RELEASE_GATE.md) · [Segurança e privacidade](docs/SECURITY_AND_PRIVACY.md) · [Desenho de segurança da memória local](docs/LOCAL_MEMORY_SECURITY_v5.2.md) · [Protocolo de consultoria profissional](skills/personal-finance-planner/workflows/professional-consultation.md) · [Método de decisão de orçamento](skills/personal-finance-planner/references/budget-decision-method.md) · [Método de atribuição de valor](skills/personal-finance-planner/references/value-attribution-method.md) · [Maturidade e lacunas](docs/MATURITY_AND_GAPS.md)
+- Licença MIT. O repositório público contém apenas normas de pesquisa, código e exemplos sintéticos, **sem dados financeiros reais**.
 
 ---
 
 ## Wealth Planner Skill
 
-**让 AI 理解你的财务。**
+**Deixe a IA entender as suas finanças.**
 
-**让科学指导你的决策。**
+**Deixe a ciência orientar as suas decisões.**
 
-**让时间帮助你积累财富。**
+**Deixe o tempo ajudar você a acumular patrimônio.**
 
-从今天的第一笔储蓄，到未来几十年的财务自由。
+Do primeiro depósito de hoje à independência financeira daqui a algumas décadas.
 
-**一个 Skill，一套长期财富管理方法。**
+**Uma Skill, um método de gestão patrimonial de longo prazo.**

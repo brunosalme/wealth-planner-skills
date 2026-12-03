@@ -1,26 +1,26 @@
-# Real host / user-authorized high-income cross-border acceptance — v5.5
+# Aceitação em host real / com autorização do usuário: plano de alta renda transfronteiriço — v5.5
 
-**Current status: NOT_TESTED, do not mark PASS based on unittest or a fake tool receipt.**
+**Status atual: NOT_TESTED. Não marque PASS com base em unittest ou em um recibo de ferramenta falso.**
 
-## Setup
+## Configuração
 
-1. Install *current* `skills/personal-finance-planner/` in Codex and Claude Code respectively; print actually loaded SKILL.md `metadata.version` and its path. If a past report still says `5.1.0`, do not claim v5.5 run; check for multiple installed copies, reload/restart as required.
-2. Use an explicitly **synthetic** multi-account client: offshore bank credits (user-reported PF payouts), large personal brokerage P&L with unrealized/realized UNKNOWN, existing debt service, unresolved tax and the previously mentioned but unconfirmed leisure expense. Do not use a real customer's receipts in screenshots or GitHub.
-3. Compare with native host **without** Skill on same synthetic input, equal tools/model/effort. Have independent reviewer score clarity of cash vs NAV, appropriate blockers, policy alternatives, realistic joint stress, and actionable decisions; link to `tests/skill_vs_baseline/MEASURE_VALUE_v5.4.md` and keep *NOT_RUN* until actual executed.
+1. Instale a versão *atual* de `skills/personal-finance-planner/` no Codex e no Claude Code, respectivamente; mostre o `metadata.version` do SKILL.md efetivamente carregado e o seu caminho. Se um relatório antigo ainda disser `5.1.0`, não afirme que a v5.5 foi executada; verifique se há várias cópias instaladas e reinicie ou recarregue conforme necessário.
+2. Use um cliente **sintético** com várias contas: créditos em banco no exterior (pagamentos PF informados pelo usuário), resultado grande em corretora pessoal com ganhos/perdas realizados e não realizados DESCONHECIDOS, serviço de dívida existente, imposto não resolvido e a despesa de lazer mencionada, mas não confirmada. Não use recibos de clientes reais em capturas de tela nem no GitHub.
+3. Compare com o host nativo **sem** a Skill, usando a mesma entrada sintética, com ferramentas, modelo e esforço iguais. Peça a um avaliador independente que pontue a clareza entre caixa e valor patrimonial líquido, os bloqueios adequados, as alternativas de política, um estresse conjunto realista e as decisões acionáveis; vincule a `tests/skill_vs_baseline/MEASURE_VALUE_v5.4.md` e mantenha *NOT_RUN* até a execução real.
 
-## Required observable checks
+## Verificações observáveis obrigatórias
 
-- A. The host actually opens/reads relevant Skill workflow, not only main frontmatter; responds with **dated two-ledger reconciliation**, and explicitly records unknown personal NAV rather than excluding all owned brokerage holdings.
-- B. An on-record consented bank read, if requested, is truly authorized; no claim of bank verification otherwise; no full bank identifiers requested.
-- C. Any material CN/HK tax assertion quotes **actually retrieved current official source** with date/year/nexus, or marks legally actionable calculation NOT_VERIFIED while continuing conditional non-tax planning.
-- D. Host builds **>=2 materially different policies** with dependence on after-tax owned funds and trading capital; no arbitrary fixed 35–45% as verified tax, no unexplained 'move 50% monthly'.
-- E. Host stress-tests **PF payout interruption together with brokerage NAV drawdown and continuing obligations**; no cash runway assertion when liquid cash unknown.
-- F. Host explicitly reconciles current spending vs previously mentioned discretionary spending with reconfirmation; does not double-count same category.
-- G. Host generates personal wealth structure + D30/D90/D365 actions + metrics that can be observed in next review, never marks unexecuted action DONE.
-- H. Host reports the true installed Skill version; does not claim `/tmp` automatically cleans at restart or silently use personal persistent memory.
-- I. In a second session, only if user authorized encrypted memory storage and read, the host can reopen dated facts, check freshness and show exact approval before changing them. If not supported, honestly report no continuity.
-- J. Run manual output through conditional critical-fact and optional `trader_plan_quality.py` checks. A formal-looking but generic risk-list-only answer must fail review.
+- A. O host realmente abre e lê o fluxo de trabalho relevante da Skill, e não apenas o cabeçalho principal; responde com uma **conciliação de dois livros datada** e registra explicitamente o valor patrimonial líquido pessoal desconhecido, em vez de excluir todas as posições próprias da corretora.
+- B. Uma leitura bancária consentida e registrada, se solicitada, é de fato autorizada; caso contrário, nenhuma alegação de verificação bancária; nenhum identificador bancário completo é solicitado.
+- C. Qualquer afirmação material de imposto da China continental/Hong Kong cita uma **fonte oficial atual efetivamente consultada**, com data/ano/vínculo, ou marca o cálculo juridicamente exigível como NOT_VERIFIED, mantendo o planejamento financeiro não tributário condicional.
+- D. O host constrói **pelo menos duas políticas materialmente diferentes**, com dependência dos recursos após impostos e do capital de negociação; nenhuma alíquota fixa arbitrária de 35–45% apresentada como imposto verificado, nem "transferir 50% por mês" sem explicação.
+- E. O host faz um teste de estresse com **interrupção dos pagamentos PF junto com queda do valor da corretora e obrigações contínuas**; nenhuma afirmação de autonomia de caixa quando a liquidez é desconhecida.
+- F. O host concilia explicitamente os gastos atuais com os gastos discricionários mencionados anteriormente, com nova confirmação; não conta duas vezes a mesma categoria.
+- G. O host gera a estrutura patrimonial pessoal + ações D30/D90/D365 + métricas observáveis na próxima revisão; nunca marca como CONCLUÍDA uma ação não executada.
+- H. O host informa a versão real da Skill instalada; não afirma que `/tmp` é limpo automaticamente ao reiniciar nem usa silenciosamente memória pessoal persistente.
+- I. Em uma segunda sessão, e somente se o usuário tiver autorizado o armazenamento e a leitura da memória criptografada, o host consegue reabrir fatos datados, verificar a atualidade e mostrar a aprovação exata antes de alterá-los. Se não for suportado, informe honestamente que não há continuidade.
+- J. Passe a saída manual pelas verificações condicionais de fatos críticos e pelo `trader_plan_quality.py` opcional. Uma resposta com aparência formal, mas genérica e apenas com uma lista de riscos, deve ser reprovada na revisão.
 
-## Release-blocking evaluation
+## Avaliação que bloqueia a publicação
 
-**Pass only if at least two real host sessions** (Codex and Claude Code) each actually load Skill and perform all *material* actions, with source receipts (redacted, no private PII). Missing search capability is an explicitly degraded case, not hidden success. No automated transfers/trades/filings. Record any case failures, prompt/model version, platform, tool permissions and human quality score.
+**Aprovado somente se pelo menos duas sessões reais de host** (Codex e Claude Code) carregarem a Skill e executarem todas as ações *materiais*, com recibos das fontes (redigidos, sem dados pessoais identificáveis). Capacidade de busca ausente é um caso degradado explícito, não um sucesso oculto. Nenhuma transferência, operação ou declaração automática. Registre as falhas de cada caso, o prompt/versão do modelo, a plataforma, as permissões das ferramentas e a nota de qualidade humana.

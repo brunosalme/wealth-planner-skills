@@ -1,26 +1,26 @@
-# Personal Wealth Master Plan — 深圳月薪2万元虚构示例
+# Personal Wealth Master Plan — exemplo fictício de salário mensal de 20 mil yuans em Shenzhen
 
-> 演示用数据（不是用户实际收入）。收入20,000元/月**假设为已到账净额**；每月支出11,000元（必要8000，酌情3000），个人现金100,000元，未来10年目标名义金融资产100万元。尚未逐笔核验税费或资产负债，故以下属于 **CONDITIONAL** 草案。
+> Dados de demonstração (não são a renda real de nenhum usuário). A renda de 20.000 yuans/mês é **assumida como valor líquido já creditado**; as despesas mensais são de 11.000 yuans (8.000 essenciais e 3.000 discricionárias), o caixa pessoal é de 100.000 yuans e a meta é atingir 1 milhão de yuans em ativos financeiros nominais em 10 anos. Impostos e balanço patrimonial ainda não foram conferidos lançamento a lançamento, por isso o que segue é um rascunho **CONDITIONAL**.
 
-## 核心决策
+## Decisões centrais
 
-- 不急着推荐基金。先确定当下10万元现金的**不同职责**：48,000元作为6个月必要生活支出的**示意性**流动储备，52,000元继续保持未分配状态，等待短期消费和未来家庭目标核对。分层记录**不会使100,000变成200,000**，也不会自动转账。
-- 每月20,000元减去11,000元支出得到9,000元**条件性结余**。工资/其他义务核实后再确定可以持续投入的金额。
-- **反直觉的诊断：在收入支出不变、投资收益为0、无其他新支出且10万元本金始终属于用户的理想假设下，10年后名义资产=100,000+9,000×120=1,180,000元。** 所以名义100万元/10年的目标并不需要冒额外高风险才能数学上达到。真正需要研究的是途中收入中断、买房和家庭负担、通胀购买力与资金期限；**不要借助提高假设收益率来制造规划价值**。
+- Não há pressa em recomendar fundos. Primeiro é preciso definir **funções diferentes** para os 100.000 yuans em caixa: 48.000 yuans como reserva de liquidez **ilustrativa** para 6 meses de despesas essenciais, e 52.000 yuans mantidos sem alocação, aguardando a conferência das despesas de curto prazo e das metas familiares futuras. Separar os recursos por funções **não transforma 100.000 em 200.000**, nem gera transferências automáticas.
+- Os 20.000 yuans mensais menos 11.000 yuans de despesas resultam em um **saldo condicional** de 9.000 yuans por mês. O valor que pode ser investido de forma contínua só será definido depois de verificar salário e demais obrigações.
+- **Diagnóstico contraintuitivo: nas hipóteses ideais de renda e despesas constantes, retorno de investimento igual a zero, nenhum gasto novo e os 100.000 yuans de principal sempre pertencendo ao usuário, o patrimônio nominal em 10 anos seria 100.000 + 9.000 × 120 = 1.180.000 yuans.** Ou seja, a meta nominal de 1 milhão em 10 anos não exige, matematicamente, assumir risco extra. O que de fato precisa ser estudado é a interrupção de renda no caminho, a compra de imóvel e os encargos familiares, a inflação sobre o poder de compra e o prazo de cada recurso. **Não se deve inflar a taxa de retorno assumida para criar a aparência de valor no planejamento.**
 
-## 政策选项与取舍
+## Alternativas de política e trade-offs
 
-| 方案 | 行为 | 代价 | 可核实效果 |
+| Alternativa | Comportamento | Custo | Efeito verificável |
 |---|---|---|---|
-| A：维持9,000元条件性月结余 | 管好48,000元储备，核对真实收入/支出 | 名义目标在上述0%且现金流不变的数学情景下已经可行；未来现实约束仍会改变结果 | 每月实际留存资金、短期目标准备充足度 |
-| B：在用户认可前提下提高月结余 | 核查是否有可替代的费用/收入机会 | 可能占用闲暇或牺牲体验 | 一年实际额外留存 = 经确认的月增量 × 有效月份；不是“保证额外投资回报” |
+| A: manter o saldo condicional de 9.000 yuans/mês | Administrar a reserva de 48.000 yuans e conferir renda e despesas reais | Nas premissas de retorno nulo e fluxo constante, a meta nominal já é viável; restrições reais futuras ainda podem mudar o resultado | Quanto é de fato retido todo mês; adequação dos recursos para metas de curto prazo |
+| B: elevar o saldo mensal, se o usuário concordar | Verificar se há custos ou fontes de renda substituíveis | Pode consumir tempo livre ou reduzir a qualidade de vida | Aumento real retido em um ano = incremento mensal confirmado × meses efetivos; isso **não é uma “garantia de retorno extra de investimento”** |
 
-**联合压力：** 假设工资中断六个月、长期持有的风险资产也在下跌。48,000元最多覆盖6个月×8,000元必要支出，不含已未知的额外债务、医疗或家庭支出；其充分性须由用户验证。
+**Estresse combinado:** supondo seis meses sem salário e, ao mesmo tempo, queda dos ativos de risco de longo prazo. Os 48.000 yuans cobrem no máximo 6 meses de despesas essenciais de 8.000 yuans, sem contar dívidas, despesas médicas ou familiares desconhecidas; a suficiência dessa reserva precisa ser validada pelo usuário.
 
-## 用户负责的政策与实际行动
+## Responsabilidades do usuário e ações reais
 
-- **30天：** 核对工资净到账、消费、贷款、保险及近三年内大额目标；通过条件是完成有日期的资产/负债表。
-- **90天：** 与用户共同选择未来10年的目标币种、通胀口径及可承受风险，形成月度资金政策（而不是一张具体基金单）。
-- **365天：** 比较总个人金融净资产与累计真实净新储蓄，将内部银行/券商转账排除；解释为什么实际结果与预测不同。
+- **30 dias:** conferir o salário líquido creditado, consumo, empréstimos, seguros e metas grandes dos últimos três anos; critério de conclusão: ter um balanço patrimonial e de passivos com data.
+- **90 dias:** definir junto com o usuário a moeda da meta de 10 anos, a base de inflação e o nível de risco aceitável, formando uma política mensal de recursos (e não um fundo específico).
+- **365 dias:** comparar o patrimônio financeiro pessoal total com o novo capital líquido efetivamente poupado, excluindo transferências internas entre banco e corretora; explicar por que o resultado real diferiu da projeção.
 
-**复盘触发：** 收入显著变化、计划置业/婚育、出现高成本债务、储备低于约定值、税法或居民身份改变。遵循用户许可，Skill默认不保存个人数据、不创建定时任务。
+**Gatilhos de revisão:** mudança relevante de renda, planos de compra de imóvel ou casamento e filhos, dívida de alto custo, reserva abaixo do valor combinado, alteração das regras tributárias ou da residência fiscal. Seguindo a autorização do usuário, a Skill não guarda dados pessoais por padrão nem cria tarefas agendadas.

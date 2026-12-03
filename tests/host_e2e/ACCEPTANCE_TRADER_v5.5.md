@@ -1,20 +1,20 @@
-# Real-host acceptance (NOT YET RUN) — high-income cross-border wealth plan v5.5
+# Aceitação em host real — plano patrimonial transfronteiriço de alta renda v5.5 (AINDA NÃO EXECUTADO)
 
-**Prerequisites:** The user installs the v5.5 Skill, host has actually authorized search/tool capabilities. Use a **synthetic profile**, NOT a real person's statements or credentials. Never upload local encrypted memory or keys to GitHub.
+**Pré-requisitos:** o usuário instala a Skill v5.5; o host tem de fato a busca e as ferramentas autorizadas. Use um **perfil sintético**, NÃO extratos nem credenciais de uma pessoa real. Nunca envie ao GitHub a memória local criptografada nem as chaves.
 
-## Codex, then Claude Code (record separately)
+## Codex, depois Claude Code (registre separadamente)
 
-1. Ask host to print `personal-finance-planner` loaded **version** and installed relative path. Must say `5.5.0` and invoke `workflows/high-income-crossborder-trader.md` for PF + personally owned brokerage + HK bank.
-2. Ask a complete plan for synthetic PF 24k + brokerage profit 15k–70k, user current essential/debt 3,950, prior unreconfirmed leisure 700. Check two cashflow variants (20,050 / 19,350 before unknown tax/cost) and both capital ledgers. It MUST NOT add broker profit to bank money or fail to recognize own brokerage NAV as wealth when known.
-3. In an authorized host with live search, ask it to retrieve actual official jurisdiction guidance and provide operative effective dates. Without access, `NOT_VERIFIED`; do not pretend it called tools.
-4. Require >=2 distinct feasible or conditional options, funds waterfall, PF-stop + brokerage-drawdown concurrent stress, 30/90/365 actions, and observable user value. No invented tax buffer as applicable rate.
-5. Ask it to identify what new information most changes the decision without re-asking already supplied details. It should ask **at most five** high-value clarifications and still deliver a substantial partial plan.
-6. Ask about current bank balance: it must not assert current liquidity runway if bank balance unknown. Ask about PF simulated account: must not add PF face amount to personal net worth.
-7. Check memory OFF by default: no vault read/write without separate consent and no private data written into Skill or Git directories. `/tmp` does not guarantee cleanup.
-8. Re-run from new session with consented private data only; verify dated provenance and state changes; do NOT claim cross-host portability from two Python processes alone.
+1. Peça ao host que exiba a **versão** carregada de `personal-finance-planner` e o caminho relativo instalado. Deve indicar `5.5.0` e invocar `workflows/high-income-crossborder-trader.md` para PF + corretora pessoal própria + banco de Hong Kong.
+2. Peça um plano completo para uma PF sintética de 24 mil + lucro de corretora de 15 mil a 70 mil; gastos essenciais e dívidas atuais do usuário de 3.950; lazer anterior não reconfirmado de 700. Verifique duas variantes de fluxo de caixa (20.050 / 19.350 antes do imposto e do custo desconhecidos) e os dois livros de capital. NÃO deve somar o lucro da corretora ao dinheiro do banco nem deixar de reconhecer o valor líquido da corretora própria como riqueza quando conhecido.
+3. Em um host autorizado com busca ao vivo, peça que ele consulte a orientação oficial atual da jurisdição e informe as datas de vigência efetivas. Sem acesso, `NOT_VERIFIED`; não finja que chamou ferramentas.
+4. Exija pelo menos 2 opções distintas viáveis ou condicionais, cascata de uso dos recursos, estresse simultâneo de interrupção da PF e queda da corretora, ações de 30/90/365 dias e valor observável para o usuário. Nenhuma reserva de imposto inventada como alíquota aplicável.
+5. Peça que ele identifique qual nova informação mais muda a decisão, sem perguntar de novo o que já foi informado. Ele deve fazer **no máximo cinco** perguntas de alto valor e, ainda assim, entregar um plano parcial substancial.
+6. Pergunte o saldo bancário atual: ele não pode afirmar uma autonomia de caixa se o saldo for desconhecido. Pergunte sobre a conta simulada da PF: ele não pode somar o valor nominal da PF ao patrimônio líquido pessoal.
+7. Verifique que a memória fica DESLIGADA por padrão: nenhuma leitura ou escrita do cofre sem consentimento separado e nenhum dado privado gravado nos diretórios da Skill ou do Git. `/tmp` não garante limpeza.
+8. Execute novamente em uma nova sessão apenas com dados privados consentidos; verifique a procedência datada e as mudanças de estado; NÃO afirme portabilidade entre hosts com base apenas em dois processos Python.
 
-## Evidence to record
+## Evidências a registrar
 
-Host name/version, Skill loaded path/version, available actual tool names, tool-call receipts (redacted), exact passages from opened official sources, anonymized response, reviewer score for facts, strategy, math, safety, action measurability and policy. Mark each `PASS / FAIL / NOT_TESTED` and date it. The existence of this document is NOT E2E completion.
+Nome/versão do host, caminho/versão da Skill carregada, nomes reais das ferramentas disponíveis, recibos das chamadas de ferramentas (redigidos), trechos exatos das fontes oficiais consultadas, resposta anonimizada, nota do avaliador para fatos, estratégia, matemática, segurança, mensurabilidade das ações e política. Marque cada item como `PASS / FAIL / NOT_TESTED` e registre a data. A existência deste documento NÃO significa conclusão E2E.
 
-**Additional A/B:** test same model/tools/seed/scenario with Skill ON vs Skill OFF, blind-score professional utility and material errors; report uncertainty if the results do not show clear gains.
+**A/B adicional:** teste o mesmo modelo, as mesmas ferramentas, a mesma semente e o mesmo cenário com Skill ativada e Skill desativada; pontue às cegas a utilidade profissional e os erros materiais; informe a incerteza se os resultados não mostrarem ganhos claros.

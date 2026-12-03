@@ -1,37 +1,37 @@
-# v5.1.0 测试、架构对照及尚未验收事项
+# Testes da v5.1.0, comparação com a arquitetura e pendências de aceitação
 
-- **执行日期**：2026-10-11。
-- **本机**：Python 3.13；offline/local filesystem only。
-- **构建基线**：v5.0.0 源码；架构验收基准为原始 v0.4 规划文件，不是 v5 自己的代码结构。
-- **基线 SHA256**：`552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb`。
+- **Data de execução**: 2026-10-11.
+- **Máquina**: Python 3.13; apenas offline e sistema de arquivos local.
+- **Base de construção**: código-fonte da v5.0.0; a base de aceitação arquitetural é o arquivo original de planejamento v0.4, não a estrutura de código da própria v5.
+- **SHA256 da base**: `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb`.
 
-| 检查 | 实际结果 | 能证明什么／不能证明什么 |
+| Verificação | Resultado real | O que comprova / o que não comprova |
 |---|---|---|
-| 静态架构守卫 `tools/check_architecture.py --strict` | **PASS** | v0.4 原文未修改、10模块、12阶段、必要资源、合法 Skill 链接和对照报告存在；不能证明专业建议正确 |
-| 旧 Skill 单元测试 | **46 PASS** | 旧数学和解析回归；不是宿主工具执行 |
-| 仓库根目录测试（包含新增 Skill-First 与架构用例） | **108 PASS** | 可复算数学、5合成案例、原文哈希保护、角色/权限/研究文档约束；不是金融法规核定 |
-| 合计 | **154 PASS** | 只涵盖本地自动测试 |
-| Python 编译检查 | **PASS** | 可编译；不代表运行时无未知错误 |
-| JSON 语法检查 | **55/55 PASS** | JSON 可解析；不是所有外部法规意义或 Schema 都已验证 |
-| 5 个虚构案例 CLI 执行 | **5/5 PASS** | 深圳、上海、纽约、芝加哥、跨境PF可离线运行并未声称官方税额已被核实 |
-| 报告 Skill发布版本 / 旧计算模块版本 | **5.1.0 / 5.0.0** | 版本来源区别正确、旧输入 schema保持兼容 |
-| 真实 Codex 技能加载/网页工具使用 | **NOT_TESTED** | 需用户真实宿主会话才能验收 |
-| 真实 Claude Code 技能加载/网页工具使用 | **NOT_TESTED** | 同上 |
-| 官方法税来源实际检索和执法解释 | **NOT_TESTED** | 当前并无经权威人员确认的全面税务规则引擎 |
-| 实盘投资/银行授权连接及后台调度 | **NOT_IMPLEMENTED** | 本 Skill 禁止自动执行资金动作，不会暗中上传数据 |
+| Guarda estática da arquitetura `tools/check_architecture.py --strict` | **PASS** | O texto original v0.4 não foi alterado, há 10 módulos, 12 etapas, recursos obrigatórios, links válidos da Skill e o relatório de comparação existem; não comprova que a orientação profissional esteja correta |
+| Testes unitários da Skill antiga | **46 PASS** | Regressão da matemática e do parser antigos; não é execução de ferramentas pelo host |
+| Testes da raiz do repositório (incluindo os novos casos Skill-First e de arquitetura) | **108 PASS** | Matemática reproduzível, 5 casos sintéticos, proteção por hash do texto original, restrições de papéis, permissões e documentos de pesquisa; não é verificação de normas financeiras |
+| Total | **154 PASS** | Cobre apenas os testes automáticos locais |
+| Verificação de compilação Python | **PASS** | Compila; não garante ausência de erros desconhecidos em tempo de execução |
+| Verificação de sintaxe JSON | **55/55 PASS** | Os JSON são analisáveis; não significa que todas as implicações regulatórias ou os schemas foram validados |
+| CLI dos 5 casos fictícios | **5/5 PASS** | Shenzhen, Xangai, Nova York, Chicago e PF transfronteiriça rodam offline; não se afirma que os valores oficiais de imposto foram verificados |
+| Versão do pacote da Skill / versão do módulo de cálculo antigo | **5.1.0 / 5.0.0** | Origem de cada versão corretamente distinguida; esquema de entrada antigo mantido compatível |
+| Carregamento real da Skill no Codex / uso de ferramentas web | **NOT_TESTED** | Precisa de uma sessão real do host do usuário para validar |
+| Carregamento real da Skill no Claude Code / uso de ferramentas web | **NOT_TESTED** | Idem |
+| Busca real e interpretação de fontes tributárias oficiais | **NOT_TESTED** | Não há hoje um motor completo de regras tributárias confirmado por especialista autorizado |
+| Conexão real com corretoras/bancos, execução de investimentos e agendamento em segundo plano | **NOT_IMPLEMENTED** | A Skill proíbe execução automática de movimentações financeiras e não envia dados em segredo |
 
-## 本次新增测试专门防止的回归
+## Regressões que os novos testes evitam especificamente
 
-- 未经作者确认修改最初架构基线的 SHA256 会报错。
-- 十域或十二阶段任何一项删除都会报结构差异。
-- `host-queue` 不被误表述为必经步骤或真实远程调用。
-- 未核实税额／未运行宏观研究、蒙特卡洛校准等必须保留为未知。
-- PF 模拟余额不得当成本人净资产；人民币/美元不得无日期汇率混合。
-- 美国 NY 与 IL 的法域范围有区别，不可拿纽约的税务规则套用芝加哥。
-- 动态复盘不是常驻监控，必须基于已有合法快照或事件再执行。
+- Alterar o hash da linha de base original sem confirmação do autor gera erro.
+- Remover qualquer um dos dez domínios ou das doze etapas provoca diferença estrutural.
+- `host-queue` não pode ser descrito como etapa obrigatória nem como chamada remota real.
+- Valores de imposto não verificados e execuções de pesquisa macro ou calibração de Monte Carlo devem permanecer marcados como desconhecidos.
+- Saldos simulados de PF não podem ser tratados como patrimônio líquido do titular; real e dólar não podem ser misturados sem câmbio com data.
+- A jurisdição de Nova York e a de Illinois têm escopos diferentes; as regras tributárias de Nova York não podem ser aplicadas a Chicago.
+- A revisão dinâmica não é monitoramento permanente: só é executada com base em um snapshot legítimo já existente ou em um evento.
 
-## 交付状态
+## Situação da entrega
 
-**可发布为 Developer Preview / Skill-First 文档与工具重构版。** 本地结构和示例计算验收通过，但**真实两大宿主端到端验收未完成**；不能宣布原始 v0.4 的全部专业能力已达到生产就绪状态。
+**Pode ser publicada como Developer Preview / versão reestruturada de documentação e ferramentas Skill-First.** A aceitação local da estrutura e dos cálculos de exemplo foi aprovada, mas as **duas ponta a ponta reais nos hosts principais não foram concluídas**; não é possível declarar que todas as capacidades profissionais da v0.4 original estejam em estado de produção.
 
-查看一一对照 `docs/ARCHITECTURE_ALIGNMENT_v5.1.0.md`；每次开发结束后使用 `docs/DEVELOPMENT_RELEASE_GATE.md` 执行同样流程。
+Para a comparação item a item, veja `docs/ARCHITECTURE_ALIGNMENT_v5.1.0.md`; cada desenvolvimento concluído deve passar pelo mesmo fluxo com `docs/DEVELOPMENT_RELEASE_GATE.md`.

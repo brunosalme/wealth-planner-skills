@@ -1,47 +1,47 @@
-# v5.6.1 — executed offline test and truthful completion log
+# v5.6.1 — teste offline executado e registro verdadeiro de conclusão
 
-**Date:** 2026-10-12 (test environment); **scope:** portable Skill v5.6.1 integrity patch based on public GitHub `main` SHA `f7d64e24c5ef77bc4752e707c12523659a13e811` plus user-supplied local archive. The archive's original README is *not the current GitHub product README*, so the overlay deliberately preserves and minimally updates the actual GitHub README when applied. GitHub cannot be pushed from this read-only connection.
+**Data:** 2026-10-12 (ambiente de teste); **escopo:** patch de integridade da Skill portátil v5.6.1, baseado na main pública do GitHub `f7d64e24c5ef77bc4752e707c12523659a13e811` mais o arquivo local enviado pelo usuário. O README original do arquivo **não é o README atual do produto no GitHub**; por isso a sobreposição preserva e atualiza minimamente o README real do GitHub ao ser aplicada. Não é possível enviar ao GitHub a partir desta conexão, que é somente leitura.
 
-## Execution categories
+## Categorias de execução
 
-| Category | Meaning | Status |
+| Categoria | Significado | Situação |
 |---|---|---|
-| Original v0.4 architecture source SHA | Unmodified `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb` | PASS |
-| `tools/check_architecture.py --strict` | Ten domains, twelve states, release comparison, Skill-First invariants | PASS (structure) |
-| Legacy tests | `python -m unittest discover -s skills/personal-finance-planner/tests -p 'test_*.py' -q` | PASS |
-| Repo regression + new v5.6.1 | `python -m unittest discover -s tests -p 'test_*.py' -q` | PASS |
-| Synthetic four cities + cross-border PF smoke | Existing CLI examples; no actual bank/account access | PASS (offline synthetic) |
-| v5.6 Master Plan positive/negative JSON fixtures | CLI static checks, plus new v5.6.1 invalid enums/false reconciliation/false approval | PASS (offline synthetic) |
-| Synthetic blinded-score aggregator | `evaluate_blind.py` reads **invented** reviewer scores | PASS (math only; NOT outcome study) |
-| SHA256 content manifest | Regenerate/verify on this local source archive; remote README differs | PASS (local only) |
-| Actual installed Codex executing Skill to client-facing report | No Codex executable / authenticated host in current build | **NOT_TESTED** |
-| Actual installed Claude Code executing Skill | No Claude Code executable / authenticated host | **NOT_TESTED** |
-| Controlled same-model, same-tool Skill-vs-plain-AI blind outcome test | Cannot launch isolated authenticated identical hosts with this build | **NOT_RUN** |
-| Expert financial planner/tax counsel independent review | No licensed expert retained | **NOT_RUN** |
-| GitHub PR merge and post-merge CI for v5.6.1 | GitHub connection is read-only (pull=true, push=false) | **NOT_PUBLISHED** |
+| SHA da fonte arquitetural original v0.4 | Sem alteração `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb` | PASS |
+| `tools/check_architecture.py --strict` | Dez domínios, doze estados, comparação de release, invariantes Skill-First | PASS (estrutura) |
+| Testes legados | `python -m unittest discover -s skills/personal-finance-planner/tests -p 'test_*.py' -q` | PASS |
+| Regressão do repositório + novos testes da v5.6.1 | `python -m unittest discover -s tests -p 'test_*.py' -q` | PASS |
+| Smoke sintético das quatro cidades + PF transfronteiriça | Exemplos existentes do CLI; sem acesso real a banco ou conta | PASS (sintético offline) |
+| Fixtures JSON positivas/negativas do Master Plan v5.6 | Verificações estáticas do CLI, mais novos casos inválidos de enums, conciliação falsa e aprovação falsa na v5.6.1 | PASS (sintético offline) |
+| Agregador sintético de pontuação cega | `evaluate_blind.py` lê notas de avaliadores **inventadas** | PASS (somente matemática; não é estudo de resultado) |
+| Manifesto de conteúdo SHA256 | Gerar/verificar sobre este arquivo local; o README remoto é diferente | PASS (somente local) |
+| Codex real instalado executando a Skill até o relatório entregue ao cliente | Nenhum executável de Codex nem host autenticado nesta build | **NOT_TESTED** |
+| Claude Code real instalado executando a Skill | Nenhum executável de Claude Code nem host autenticado | **NOT_TESTED** |
+| Teste de resultado controlado, cego, mesmo modelo e mesmas ferramentas, Skill versus IA comum | Não é possível iniciar hosts idênticos, isolados e autenticados com esta build | **NOT_RUN** |
+| Revisão independente por planejador financeiro especializado ou assessoria tributária | Nenhum profissional licenciado contratado | **NOT_RUN** |
+| Merge de PR no GitHub e CI após o merge da v5.6.1 | Conexão com o GitHub somente leitura (pull=true, push=false) | **NOT_PUBLISHED** |
 
-**Why a passing `master_plan_quality.py` isn't a financial guarantee:** this optional code validates a local JSON contract and certain accounting/permission contradictions. It does not independently prove completeness of client statements, legal classification of income, suitability, actual user assent, causal wealth creation or forecasting performance.
+**Por que um `master_plan_quality.py` aprovado não é garantia financeira:** esse código opcional valida um contrato JSON local e algumas contradições contábeis e de permissão. Ele não comprova de forma independente a completude dos extratos do cliente, a classificação legal da renda, a adequação do produto, a concordância real do usuário, a criação causal de riqueza nem o desempenho de previsões.
 
-## Specific v5.6 shortcomings fixed
+## Falhas específicas da v5.6 que foram corrigidas
 
-1. Invalid `net_worth_status` enums no longer pass unnoticed.
-2. `asset_completeness=RECONCILED` while own brokerage NAV and vehicle-loan balance are unknown is rejected even if a `reconciliation_reference` text is supplied.
-3. Valid numeric balances, user-confirmed account inventory and explicit reference are now required **before a static completeness claim can pass**, although this is not proof the account information is true.
-4. `USER_APPROVED` status is rejected without a `plan_approval_reference`. Such text is not a permission grant; host must obtain approval in real conversation.
-5. Schema validations work with Python standard library (no `jsonschema` runtime requirement) across required fields, enum domains, amount strings, dates, nested types and extra properties. Unsupported schema keywords trigger fail-closed diagnostics; invalid nested types no longer crash the validator.
+1. Valores inválidos no enum `net_worth_status` não passam mais despercebidos.
+2. `asset_completeness=RECONCILED` é recusado enquanto o valor de NAV próprio da corretora e o saldo do empréstimo do veículo estiverem desconhecidos, mesmo que um texto de `reconciliation_reference` seja fornecido.
+3. Saldos numéricos válidos, inventário de contas confirmado pelo usuário e referência explícita agora são exigidos **antes que uma declaração estática de completude possa ser aprovada**; isso, porém, não prova que as informações da conta sejam verdadeiras.
+4. O status `USER_APPROVED` é recusado sem `plan_approval_reference`. Esse texto não é concessão de permissão; o host precisa obter a aprovação em uma conversa real.
+5. As validações do schema funcionam com a biblioteca padrão do Python (sem exigir `jsonschema` em tempo de execução), cobrindo campos obrigatórios, domínios de enum, strings de valores, datas, tipos aninhados e propriedades extras. Palavras-chave de schema não suportadas acionam diagnósticos com bloqueio por segurança; tipos aninhados inválidos não derrubam mais o validador.
 
-## Real-host run kit
+## Kit de execução com host real
 
-`tests/host_e2e/ACCEPTANCE_MASTER_PLAN_v5.6.1.md` provides exact actual Codex/Claude acceptance conditions. `tests/skill_vs_baseline/AB_PROTOCOL_v561.md` provides a controlled same-model no-Skill versus Skill study with 10 professional score dimensions, critical safety errors and conditional human-entered score aggregation; sample data are **fictional fixture values**. Until those real executions are independently documented, no claim of greater wealth/quality attributable to this Skill can be made.
+`tests/host_e2e/ACCEPTANCE_MASTER_PLAN_v5.6.1.md` define as condições exatas de aceitação real para Codex e Claude Code. `tests/skill_vs_baseline/AB_PROTOCOL_v561.md` define um estudo controlado, com o mesmo modelo, de Skill versus ausência de Skill, com 10 dimensões profissionais de pontuação, erros críticos de segurança e agregação de notas inseridas por humanos; os dados de amostra são **valores fictícios de fixture**. Até que essas execuções reais sejam documentadas de forma independente, não se pode afirmar nenhum ganho de patrimônio ou de qualidade atribuível a esta Skill.
 
-## Known residual weaknesses
+## Fragilidades residuais conhecidas
 
-- Static references do not authenticate human approval or historical bank/stock values. A missing real-world account can remain unknown to the program even if the user marks the inventory 'complete'.
-- No regulated tax calculation, funds transfer, licensed securities recommendation or fully calibrated asset-return model was added. Unknown tax blocks specific tax amounts, not all nontax planning.
-- `.git` branch protection, host integration, macOS/Windows ACL validation, long-running task scheduler and real client feedback remain out of scope and untested.
-- The remote `main` version remains v5.6.0 until the user's authorized PR is applied and merged; neither ZIP construction nor synthetic test results are evidence of remote publication.
+- Referências estáticas não autenticam a aprovação humana nem valores históricos reais de bancos ou ações. Uma conta real ausente pode continuar desconhecida pelo programa, mesmo que o usuário marque o inventário como "completo".
+- Não foi adicionado nenhum cálculo tributário regulado, transferência de fundos, recomendação de valores mobiliários por profissional licenciado nem modelo de retorno de ativos totalmente calibrado. Tributo desconhecido bloqueia valores tributários específicos, mas não o planejamento não tributário como um todo.
+- Controle de proteção de ramo `.git`, integração com o host, validação de ACL em macOS/Windows, agendador de tarefas de longa duração e retorno de clientes reais continuam fora do escopo e não foram testados.
+- A versão `main` remota continua sendo a v5.6.0 até que o PR autorizado pelo usuário seja aplicado e mesclado; nem a construção do ZIP nem os resultados de testes sintéticos são prova de publicação remota.
 
-**Repeatable release commands** and results must be recorded after applying this overlay to the **actual** repository checkout and merging:
+**Comandos de liberação repetíveis** e seus resultados devem ser registrados depois de aplicar esta sobreposição no checkout **real** do repositório e fazer o merge:
 
 ```bash
 python tools/check_architecture.py --strict

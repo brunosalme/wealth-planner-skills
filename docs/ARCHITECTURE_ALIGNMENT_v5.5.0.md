@@ -1,68 +1,68 @@
-# Wealth Planner Skill v5.5.0 — 原始 v0.4 架构逐项对照
+# Wealth Planner Skill v5.5.0 — comparação item a item com a arquitetura original v0.4
 
-**原始规范：** `docs/BASELINE_ORIGINAL_v0.4.md`；锁定 SHA256 `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb`，没有修改。  
-**开发来源：** GitHub `bojing951-hash/wealth-planner-skills` 在开发启动时的 `main`（commit `ae0f043f0e19ef49c8915fd2a53e324d10561245`，v5.4.0）。v5.5.0 为独立开发产物，**未直接推送用户仓库**。  
-**产品边界：** Skill-First / Developer Preview；宿主 Codex 或 Claude Code 负责自主研究、真正的工具调用、审批和报告。新增 Python 程序仅做可选会计核对及输出完整性校验，不提供独立 Agent、银行连接器或自动交易功能。
+**Especificação original:** `docs/BASELINE_ORIGINAL_v0.4.md`; SHA256 travado `552ac0ae1a7150fba23ae5a55a5fa6347b59d303a01b3517ed098a56a8a358bb`, sem alterações.  
+**Origem do desenvolvimento:** `main` do GitHub `bojing951-hash/wealth-planner-skills` no início do desenvolvimento (commit `ae0f043f0e19ef49c8915fd2a53e324d10561245`, v5.4.0). A v5.5.0 é um artefato de desenvolvimento independente, **não enviado diretamente ao repositório do usuário**.  
+**Limites do produto:** Skill-First / Developer Preview; o host Codex ou Claude Code cuida da pesquisa autônoma, das chamadas reais de ferramentas, da aprovação e do relatório. O novo programa Python faz apenas a conferência contábil opcional e a validação de completude da saída; não oferece Agente independente, conector bancário nem negociação automática.
 
-## 1. 十大专业模块：原始目标 → 本次证据 → 仍缺内容
+## 1. Os dez módulos profissionais: objetivo original → evidência desta versão → o que ainda falta
 
-| 域 | 原始 v0.4 要求 | 本次增加/保留的具体证据 | 完成状态 | 未完成、风险 |
+| Domínio | Exigência original v0.4 | Conteúdo concreto adicionado/mantido nesta versão | Estado de conclusão | Pendências e riscos |
 |---|---|---|---|---|
-| D01 财务画像与数据质量 | 收入来源、归属、资产真伪、日期、证据 | `workflows/high-income-crossborder-trader.md` 规定银行到账/PF/自有券商三账核对；`references/wealth-ownership-ledger.md`；合成案例、负例测试 | PARTIAL，显著增强 | 没有独立核验银行/券商文件、实际受益所有权、完整资产表 |
-| D02 司法辖区与合规 | 地区、税收居民、所得性质和有效法条 | 优先判断深圳生活/香港收款/境外付款三种联系点；严禁无依据税率；允许税务阻断与非税务规划并行 | PARTIAL，增强工作流 | 没有自动查现行法规或经确认的双边税务结论 |
-| D03 现金流与债务 | 实际收入、固定支出、义务、税款、经营资金 | `trader_wealth_reconcile.py` 将外部收款与券商内部转账分开；车贷作为现金支付而非全额消费；上次娱乐支出不静默消失 | PARTIAL，增强算术 | 无已授权流水自动核对、贷款分期本金/利息拆分、实际月税费 |
-| D04 生命周期与目标 | 家庭责任、购房、退休、保险、继承和期限 | 仍保留全域生命周期工作流；高收入分支要求在期限/资产底数未知时只给条件化结构，不伪造FI估计 | PARTIAL，未扩大投资选品 | 完整养老金、保险、医疗、信托和传承计算未交付 |
-| D05 循证经济学与理论 | 按原始研究/理论证据裁决 | 仍保留 `theory-evidence-and-conflicts.md` 和理论关系图；本次强调会计恒等式优先于未经核实的观点 | PARTIAL，保留 | 未独立执行原始文献的系统性评价 |
-| D06 长期宏观 | 实际利率、通胀、估值、情景有效期 | 保留慢变量研究，不因短期新闻进行交易建议；收入持续性未证实时不作20年收入外推 | PARTIAL，保留 | 资产回报分布、人民币/美元宏观假设未校准 |
-| D07 投资政策 | 分散、成本、风险、合规、个人目标 | 按用户此前决定，本次仅建资金分层和决策门槛，不扩大具体投资品种推荐 | PARTIAL，有意后置 | 具体可投产品、税后组合、IPS仍不成熟 |
-| D08 数学与风险 | 可复算模型、同时冲击、现金流压力 | 可选 `trader_wealth_reconcile.py`；现金储备两情景；收入停止且券商下跌同时发生的压力测试要求 | PARTIAL，增强 | 没有真实尾部风险分布或联合压力概率校准 |
-| D09 决策与执行 | 在硬约束内比较多个候选，具体可观察执行 | 防御/均衡/经营资本三路径，资金瀑布，30/90/365天行动；`trader_plan_quality.py` 检查用户价值与资金核对 | PARTIAL，增强 | 不能证明真实宿主遵循，不能替代有资质顾问 |
-| D10 审计、记忆与复盘 | 数据来源、上次状态、批准与更改历史 | 实际加载 Skill 版本要求，现金/股票NAV/税务状态与支出范围分项记录；保存仍默认关闭 | PARTIAL，增强 | 真实多宿主跨会话审批、动态后台、密钥系统审计未完成 |
+| D01 Perfil financeiro e qualidade dos dados | Fontes de renda, titularidade, autenticidade dos ativos, datas, evidências | `workflows/high-income-crossborder-trader.md` define a conferência dos três registros: recebimento bancário, PF e corretora própria; `references/wealth-ownership-ledger.md`; casos sintéticos e testes negativos | PARCIAL, bastante reforçado | Não há verificação independente de extratos bancários/da corretora, nem de beneficiário efetivo real, nem tabela completa de ativos |
+| D02 Jurisdição e conformidade | Região, residência fiscal, natureza da renda e normas vigentes | Prioriza a distinção entre três pontos de conexão: moradia em Shenzhen, recebimento em Hong Kong e pagamento no exterior; proíbe alíquotas sem base; permite bloqueio tributário com planejamento não tributário em paralelo | PARCIAL, fluxo de trabalho reforçado | Não consulta automaticamente a legislação vigente nem produz conclusões bilaterais tributárias confirmadas |
+| D03 Fluxo de caixa e dívidas | Renda real, despesas fixas, obrigações, impostos, capital operacional | `trader_wealth_reconcile.py` separa recebimentos externos de transferências internas da corretora; o financiamento de veículo é tratado como pagamento em caixa, e não como consumo integral; a despesa de lazer anterior não desaparece silenciosamente | PARCIAL, aritmética reforçada | Sem conciliação automática de extratos autorizados, sem separação de principal e juros do financiamento, sem valor real mensal de impostos |
+| D04 Ciclo de vida e metas | Responsabilidades familiares, compra de imóvel, aposentadoria, seguros, herança e prazos | O fluxo de trabalho geral do ciclo de vida é mantido; no ramo de alta renda, quando o prazo e a base patrimonial são desconhecidos, só se dão estruturas condicionais, sem estimar uma data de independência financeira | PARCIAL, sem ampliar a escolha de investimentos | Não foram entregues os cálculos completos de previdência, seguros, saúde, trust e sucessão |
+| D05 Economia baseada em evidências e teorias | Decisão por evidência de pesquisa original/teórica | Mantém `theory-evidence-and-conflicts.md` e o grafo de relações teóricas; esta versão destaca que a identidade contábil vem antes de opiniões não verificadas | PARCIAL, mantido | Não há avaliação sistemática independente da literatura original |
+| D06 Macro de longo prazo | Juro real, inflação, avaliações, validade dos cenários | Mantém a pesquisa de variáveis lentas, sem recomendação de negociação com base em notícias de curto prazo; quando a continuidade da renda não está comprovada, não se extrapola a renda para 20 anos | PARCIAL, mantido | Distribuições de retorno de ativos e premissas macro em RMB/USD não calibradas |
+| D07 Política de investimento | Diversificação, custos, risco, conformidade, objetivos pessoais | Conforme a decisão anterior do usuário, esta versão apenas cria a separação de recursos e os limites de decisão, sem ampliar a recomendação de produtos específicos | PARCIAL, adiado de propósito | Produtos investíveis concretos, carteira líquida após impostos e IPS continuam imaturos |
+| D08 Matemática e risco | Modelos reproduzíveis, choques simultâneos, testes de fluxo de caixa | `trader_wealth_reconcile.py` opcional; dois cenários de reserva de caixa; exigência de teste conjunto de interrupção de renda e queda da corretora | PARCIAL, reforçado | Sem distribuição real de risco de cauda nem calibração conjunta de probabilidades |
+| D09 Decisão e execução | Comparar várias alternativas dentro de restrições, com execução observável | Três caminhos: defensivo, equilibrado e capital operacional de negócio; cascata de recursos; ações de 30/90/365 dias; `trader_plan_quality.py` verifica a conciliação de valor e de recursos do usuário | PARCIAL, reforçado | Não é possível comprovar que o host real segue essas regras; não substitui um consultor habilitado |
+| D10 Auditoria, memória e revisão | Fontes de dados, estado anterior, aprovações e histórico de mudanças | Exige registro do Skill efetivamente carregado com versão; registra separadamente caixa, valor líquido de ações, status tributário e escopo de despesas; a memória continua desligada por padrão | PARCIAL, reforçado | Faltam aprovação real entre múltiplos hosts e sessões, sistema de chaves auditado e monitoramento dinâmico em segundo plano |
 
-**逐项结果：D01–D10 10/10 保留；所有域仍 `PARTIAL`，没有因这次升级冒称 `COMPLETE`。**
+**Resultado item a item: D01–D10 mantidos (10/10); todos os domínios continuam `PARCIAL`, sem declarar `CONCLUÍDO` por causa desta atualização.**
 
-## 2. 十二状态：原始状态 → v5.5 执行责任和差异
+## 2. Doze estados: estado original → responsabilidade na v5.5 e diferenças
 
-| 原始状态 | 执行责任与本次落实 | 失败/降级策略 |
+| Estado original | Responsabilidade de execução e o que foi implementado | Política de falha/degradação |
 |---|---|---|
-| `INTAKE` | HOST 识别 PF+自有券商交易+香港收款，启动专用分支；分离已知事实与旧记录 | 缺输入只出条件化建议 |
-| `CAPABILITY_CHECK` | HOST 核验实际搜索、文件、算术、记忆权限与所装 Skill 版本 | 不假装已访问账户/法条 |
-| `FACT_VERIFICATION` | HOST 区分外部到账/PF模拟/券商月收益/券商NAV/银行内部转账；可选确定性核对 | 净资产不明则标 UNKNOWN |
-| `JURISDICTION_GATE` | HOST 区分实际居住、税收居民、付款/交易主体、香港收款地址；核实法律有效期 | 未经核实不得给法律确定结论或计算实际税负 |
-| `HOUSEHOLD_SOLVENCY` | HOST 将生活支出/车贷/经营费用、应急现金、待缴税分开；两种消费情景 | 储备目标不等于已备足、税费未知不等于零 |
-| `GOAL_AND_LIFECYCLE` | HOST 将经营资本、生活保全、长期资产及短期目标资金按用途匹配 | 未知年龄和目标不伪造具体退休日期 |
-| `EVIDENCE_RESEARCH` | HOST 查真实适用源；使用财务会计逻辑和来源等级 | 来源不可得：`NOT_VERIFIED` |
-| `MACRO_SCENARIOS` | HOST 若目标为10–20年则研究慢变量；若目标未定则可暂缓 | 不把短期市场变动作为指令 |
-| `CANDIDATE_PLANS` | HOST 至少给可行条件化两路径：防御、长期资本配置、经营连续性权衡 | 条件不足不输出武断比例 |
-| `DETERMINISTIC_AND_STOCHASTIC_VALIDATION` | HOST 使用自身代码工具或可选核对程序；收入停止与证券损失联合压力 | 模型未校准则不给成功概率 |
-| `POLICY_CHECK` | HOST 做法律、流动性、资产归属、重复计算、保密和用户授权硬门槛 | 未获得授权不进行账户操作和私有记忆写入 |
-| `EXPLAIN_AND_MONITOR` | HOST 输出对个人有价值的资金管理结构、行动、来源、未解决问题及复核指标 | 无调度器不宣称实时监控 |
+| `INTAKE` | O HOST identifica PF + negociação em corretora própria + recebimento em Hong Kong e inicia o ramo específico; separa fatos conhecidos de registros antigos | Entradas faltantes geram apenas recomendações condicionais |
+| `CAPABILITY_CHECK` | O HOST confere a busca real disponível, os arquivos, a aritmética, as permissões de memória e a versão da Skill instalada | Não finge ter acessado contas ou leis |
+| `FACT_VERIFICATION` | O HOST distingue recebimento externo, saldo simulado da PF, lucro mensal da corretora, patrimônio líquido da corretora e transferências bancárias internas; conferência determinística opcional | Patrimônio líquido não determinado é marcado como UNKNOWN |
+| `JURISDICTION_GATE` | O HOST distingue residência de fato, residência fiscal, pagador/titular da operação e o endereço de recebimento em Hong Kong; verifica a vigência das leis | Sem verificação, não se dá conclusão jurídica definitiva nem se calcula a carga tributária real |
+| `HOUSEHOLD_SOLVENCY` | O HOST separa despesas de vida/financiamento de veículo/despesas de negócio, caixa de emergência e impostos a pagar; dois cenários de consumo | Meta de reserva não significa reserva formada; imposto desconhecido não é zero |
+| `GOAL_AND_LIFECYCLE` | O HOST associa capital operacional, preservação da vida, ativos de longo prazo e recursos de metas de curto prazo, por finalidade | Não se inventam datas de aposentadoria quando idade e metas são desconhecidas |
+| `EVIDENCE_RESEARCH` | O HOST busca fontes reais aplicáveis, usando lógica contábil/financeira e níveis de qualidade das fontes | Fonte indisponível: `NOT_VERIFIED` |
+| `MACRO_SCENARIOS` | O HOST estuda variáveis lentas quando a meta é de 10–20 anos; se a meta não estiver definida, pode adiar | Não trata variações de mercado de curto prazo como instrução |
+| `CANDIDATE_PLANS` | O HOST oferece pelo menos dois caminhos condicionais viáveis: defensivo, alocação de capital de longo prazo e trade-off de continuidade do negócio | Sem condições suficientes, não se emite percentual arbitrário |
+| `DETERMINISTIC_AND_STOCHASTIC_VALIDATION` | O HOST usa suas próprias ferramentas de código ou o programa opcional de conferência; teste de estresse conjunto de interrupção de renda e perda de títulos | Sem calibração do modelo, não se dá probabilidade de sucesso |
+| `POLICY_CHECK` | O HOST aplica os portões rígidos de lei, liquidez, titularidade de ativos, dupla contagem, confidencialidade e autorização do usuário | Sem autorização, não há operação em conta nem gravação em memória privada |
+| `EXPLAIN_AND_MONITOR` | O HOST entrega uma estrutura de gestão de recursos útil ao indivíduo, com ações, fontes, questões em aberto e métricas de revisão | Sem agendador, não se declara monitoramento em tempo real |
 
-**状态结果：12/12 名称与顺序没有改变；没有引入第十三个状态。**
+**Resultado dos estados: 12/12 nomes e ordem mantidos; nenhum 13.º estado introduzido.**
 
-## 3. 关键角色与安全审计
+## 3. Papéis-chave e auditoria de segurança
 
-- **宿主是执行者：** 真正调查、文献审查、网络/文件获取、专业判断、运行可选程序、输出报告。
-- **Skill是专业规范：** 规定问题分类、三账核对、证据、风险、分层政策、报告顺序与质量门槛。
-- **可选代码是会计核验：** `trader_wealth_reconcile.py` 标记用户自述与账单核验的区别，不能判定真实税务身份、银行到账真实性或投资适当性。
-- **保留约束：** L0公共资料按宿主权限；L1个人记录需许可；L2写私有记忆需逐次批准；L3自主转账/开户/报税/交易仍被禁止；不传私人资料到Git仓库。
-- **PF 与券商区别：** 非本人拥有的 PF 模拟名义资本不计个人资产；本人有受益所有权的券商净权益可以是资产，但需要识别融资、限制和估值。券商内部转账不能重复认定为新增财富。
-- **内地/香港/美元：** 香港银行仅是收款地点；税收居民、所得分类、汇兑和可投渠道须独立查证，不自动推定税收结论。
+- **O host é o executor:** realiza a investigação, a revisão da literatura, a obtenção de dados da rede e de arquivos, o julgamento profissional, executa os programas opcionais e produz o relatório.
+- **A Skill é a norma profissional:** define a classificação dos problemas, a conferência dos três registros, as evidências, os riscos, a estrutura de políticas por camadas, a ordem do relatório e os portões de qualidade.
+- **O código opcional faz a conferência contábil:** `trader_wealth_reconcile.py` marca a diferença entre declarações do usuário e comprovação por extrato; não consegue determinar a identidade fiscal real, a autenticidade dos recebimentos bancários nem a adequação de investimentos.
+- **Limites mantidos:** L0 (informação pública, de acordo com as permissões do host); L1 (registros pessoais, mediante autorização); L2 (gravação na memória privada, aprovada caso a caso); L3 (transferências, abertura de contas, declarações fiscais e negociações autônomas continuam proibidas); nenhum dado privado vai para o repositório Git.
+- **PF versus corretora:** o valor nominal simulado de uma conta PF que não pertence ao usuário não é patrimônio pessoal; o patrimônio líquido de uma corretora em que o usuário tem titularidade efetiva pode ser patrimônio, mas é preciso identificar alavancagem, restrições e avaliação. Transferências internas da corretora não podem ser contadas de novo como nova riqueza.
+- **Continente/Hong Kong/dólar:** Hong Kong é apenas o local de recebimento; residência fiscal, classificação da renda, câmbio e canais de investimento devem ser verificados separadamente, sem presumir conclusões tributárias automáticas.
 
-## 4. 相对于 v5.4 的差异与偏离审计
+## 4. Diferenças em relação à v5.4 e auditoria de desvios
 
-**新增：** 专门的高收入跨境多账户咨询分支、账户所有权核对表、假设性费用与支出区间、同时压力测试、资金层/资金瀑布、可选纯会计核对程序、可选报告质量检查、合成正负样例。
+**Acrescentado:** ramo específico de consultoria transfronteiriça de alta renda com várias contas; tabela de verificação da titularidade dos ativos; intervalos hipotéticos de custos e despesas; estresse simultâneo; camadas de recursos/cascata de recursos; programa contábil opcional e puro; verificador opcional de qualidade do relatório; exemplos sintéticos positivos e negativos.
 
-**保留：** v5.3专业咨询，v5.4财务行为—价值归因，v5.2加密记忆与原始 v0.4 总体架构。用户要求复杂投资配置后置，此次未添加资产择时规则。
+**Mantido:** consultoria profissional da v5.3; valor e atribuição comportamental da v5.4; memória criptografada da v5.2 e a arquitetura original v0.4. A pedido do usuário, a alocação complexa de investimentos fica para depois; nenhuma regra de temporização de ativos foi acrescentada.
 
-**未发现结构性偏离，但存在未解决的交付风险：** 数据核对仅是数学而非法律；结构化报告检查容易被模板式文字满足，不能证明实际建议价值；无真实宿主双盲比较；不能将不确定税负预设35–45%写成准确信息；对主账户当前装载的Skill旧版本有误判风险。
+**Nenhum desvio estrutural encontrado, mas há riscos de entrega não resolvidos:** a conferência de dados é apenas matemática, não jurídica; uma verificação estrutural do relatório pode ser satisfeita por texto de modelo e não comprova o valor real da recomendação; não há comparação cega com o host real; não se deve assumir como fato uma tributação incerta de 35–45%; há risco de que o host carregue por engano uma versão antiga da Skill instalada na conta principal.
 
-## 5. 测试、验收与剩余工作
+## 5. Testes, aceitação e trabalho restante
 
-- 静态架构与回归测试：见 `docs/TEST_REPORT_v5.5.md`，它记录**运行后**的实际结果。未经本地运行不能标为 PASS。
-- 主场景：合成用户拥有 PF 自报已到账收入、个人券商收益区间、可能持续的旧娱乐开支、车贷，税务与券商NAV待核。不得把此合成数据当成真实用户验证。
-- 真实 Codex、Claude Code 新分支加载、实际官方法条检索、被允许的金融数据读取、跨宿主记忆：**NOT_TESTED**。
-- 使用Skill与不使用Skill的用户价值盲测：**NOT_RUN**。
-- 当前GitHub仓库 main 是否包含v5.5：**NO — 尚未推送**。GitHub App 在本轮仅有只读权限；用户需要通过授权的宿主/本地Git完成发布。
+- Verificação estática da arquitetura e testes de regressão: ver `docs/TEST_REPORT_v5.5.md`, que registra os resultados **após a execução**. Sem execução local, nada pode ser marcado como PASS.
+- Cenário principal: usuário sintético com PF que informa recebimentos já creditados, faixa de lucro da corretora pessoal, possível despesa antiga de lazer que continua, financiamento de veículo, com impostos e patrimônio líquido da corretora pendentes de verificação. Esses dados sintéticos não podem ser usados como validação com um usuário real.
+- Codex e Claude Code reais, carregamento em novas sessões de branch, consulta às leis oficiais reais, leitura autorizada de dados financeiros e memória entre hosts: **NOT_TESTED**.
+- Comparação cega de valor para o usuário, com e sem a Skill: **NOT_RUN**.
+- O branch `main` atual do GitHub contém a v5.5? **NÃO — ainda não foi enviado.** Nesta rodada, o aplicativo do GitHub tem apenas permissão de leitura; o usuário precisa concluir a publicação por meio de um host autorizado ou de um Git local.
 
-**发布判断：** 仅当原架构检查、单元测试、合成正/负例、manifest和可移植 ZIP 全部通过，允许以 `v5.5.0 Developer Preview` 发布；不允许宣称用户已得到经过验证的具体税务、投资建议或真实财务改善。
+**Decisão de publicação:** só se pode liberar como `v5.5.0 Developer Preview` se a verificação arquitetural, os testes unitários, os casos sintéticos positivos e negativos, o manifesto e o pacote portátil em ZIP passarem todos. Não é permitido afirmar que o usuário recebeu conselho tributário ou de investimento verificado nem melhora financeira real.

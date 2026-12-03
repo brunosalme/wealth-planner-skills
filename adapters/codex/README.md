@@ -1,24 +1,24 @@
-# Codex integration — Wealth Planner Skill v5.7 Developer Preview
+# Integração com Codex — Wealth Planner Skill v5.7 Developer Preview
 
-This repository uses the open Agent Skills `SKILL.md` contract. The Codex host performs **all actual reasoning, tool calls, file access and report creation**. The Skill only describes professional methods and optional finite Python validators. Do not use the legacy `host-queue` as a required runtime step or treat it as proof of executing a tool.
+Este repositório usa o contrato aberto `SKILL.md` de Agent Skills. O host Codex realiza **todo o raciocínio, as chamadas de ferramentas, o acesso a arquivos e a criação do relatório**. A Skill descreve apenas métodos profissionais e validadores Python opcionais e finitos. Não use o `host-queue` legado como etapa obrigatória de execução nem o trate como prova de que alguma ferramenta foi executada.
 
-Install the **entire** directory `skills/personal-finance-planner/` in `~/.agents/skills/personal-finance-planner/` (or a Codex-supported project Skill directory). Check your actual Codex version and supported Skills search paths.
+Instale o diretório **inteiro** `skills/personal-finance-planner/` em `~/.agents/skills/personal-finance-planner/` (ou em um diretório de Skill de projeto suportado pelo Codex). Verifique a sua versão do Codex e os caminhos de busca de Skills suportados.
 
-For a comprehensive scenario use the exact invocation:
+Para um cenário completo, use exatamente esta invocação:
 
-> Use `$personal-finance-planner` to act as a professional financial planning research assistant. Treat my information as synthetic unless verified. Diagnose my binding constraints, quantify the financial goal gap without using emergency cash, compare >=2 actionable alternatives with costs and conditions, and give a 30/90/365-day user-owned plan with explicit review criteria. Include current-law caveats and check your professional-report quality before responding.
+> Use `$personal-finance-planner` para atuar como assistente profissional de pesquisa em planejamento financeiro. Trate minhas informações como sintéticas, a menos que sejam verificadas. Diagnostique minhas restrições determinantes, quantifique a lacuna da meta financeira sem usar caixa de emergência, compare pelo menos duas alternativas acionáveis com custos e condições, e apresente um plano de 30/90/365 dias sob responsabilidade do usuário, com critérios de revisão explícitos. Inclua ressalvas sobre a legislação vigente e verifique a qualidade do relatório profissional antes de responder.
 
-Read `workflows/professional-consultation.md` after `SKILL.md` for complete plans, then load the interview/diagnosis/action references on demand. Narrow questions should receive narrow answers.
+Leia `workflows/professional-consultation.md` depois de `SKILL.md` para planos completos e carregue sob demanda as referências de entrevista, diagnóstico e ações. Perguntas pontuais devem receber respostas pontuais.
 
-Optional if Python is available and permission given:
+Opcional, se houver Python disponível e permissão concedida:
 
 ```bash
 python skills/personal-finance-planner/scripts/consultation_math.py --input <PRIVATE_HYPOTHETICAL_INPUT_JSON>
 python skills/personal-finance-planner/scripts/plan_quality.py --input <PRIVATE_REPORT_JSON>
-# v5.7 four-bucket monthly budget (stdin keeps private figures off disk; exit 0/2/3 = OK-CONDITIONAL/DEFICIT/invalid):
+# Orçamento mensal em quatro contas da v5.7 (stdin mantém os valores privados fora do disco; saída 0/2/3 = OK-CONDITIONAL/DEFICIT/inválido):
 python skills/personal-finance-planner/scripts/four_bucket_math.py plan --input -
 ```
 
-Do not write real financial data to the public repository, run financial transactions or create/read/write persistent memory without specific user permission. Current tax, legal, research citations and return forecasts are not supplied automatically by a Skill install.
+Não grave dados financeiros reais no repositório público, não execute transações financeiras e não crie, leia nem escreva memória persistente sem permissão específica do usuário. A instalação de uma Skill não fornece automaticamente informações tributárias ou jurídicas atuais, citações de pesquisa nem previsões de retorno.
 
-End-to-end live Codex consultation + blinded baseline-vs-Skill comparison remain **NOT_TESTED** in this project release, see `tests/host_e2e/ACCEPTANCE_CONSULTATION_v5.3.md`.
+As consultas ao vivo completas no Codex e a comparação cega entre baseline e Skill continuam **NOT_TESTED** nesta versão do projeto; consulte `tests/host_e2e/ACCEPTANCE_CONSULTATION_v5.3.md`.

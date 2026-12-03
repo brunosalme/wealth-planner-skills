@@ -1,32 +1,32 @@
-# v5 本地测试报告（2026-10-11）
+# Relatório de testes locais da v5 (2026-10-11)
 
-**Release tested**: `Wealth Planner Skills v5.0.0 — Developer Preview`。
+**Versão testada**: `Wealth Planner Skills v5.0.0 — Developer Preview`.
 
-## Automatic tests
+## Testes automáticos
 
-- Legacy old Skill tests: **46 passed** (v0.1–0.3 CLI/math and jurisdiction/theory regression).
-- Repository tests including v0.4 and new v5: **86 passed** (27 legacy v0.4 + 59 v5 and additional boundary tests).
-- **Combined 132 unittest cases passed locally**.
-- Python compileall on new libs and CLI: passed.
-- JSON Schema draft 2020-12: profile + model schemas valid. Five synthetic profile samples and two scenario bundles validated.
-- Five synthetic city/PF CLI runs: passed. Single-folder portability v5 CLI: tested without repo root.
+- Testes da Skill antiga: **46 aprovados** (regressão do CLI e da matemática da v0.1–0.3 e da jurisdição/teoria).
+- Testes do repositório, incluindo a v0.4 e a nova v5: **86 aprovados** (27 da v0.4 antiga + 59 da v5 e testes adicionais de limite).
+- **132 casos de unittest aprovados no total, executados localmente**.
+- Compilação Python (`compileall`) das novas bibliotecas e do CLI: aprovada.
+- JSON Schema draft 2020-12: schemas de perfil e de modelo válidos. Cinco exemplos sintéticos de perfil e dois pacotes de cenários validados.
+- Cinco execuções do CLI com casos sintéticos de cidades e PF: aprovadas. Portabilidade da v5 em pasta única: testada sem a raiz do repositório.
 
-### Covered failure modes
+### Falhas cobertas
 
-- PF simulated nominal funds incorrectly treated as income/owned net wealth; gross-only income;
-- cross-currency money aggregation and missing income currency;
-- fake source receipts, unavailable permissions, dubious official domains or future law effective dates;
-- theoretical conflict context, multi-country tax residence checks;
-- non-finite/incompatible covariance, user-assumption validation, mis-specified tax schedule;
-- seed replay, FI heuristic arithmetic, annuity targets, model-created probabilities guarded;
-- changed income/region/tax year/model assumptions trigger review; unchanged run id remains stable;
-- portability of standalone Skill directory, both old and new CLIs.
+- Saldos nominais simulados de PF tratados como renda ou patrimônio líquido pessoal; renda apenas bruta;
+- agregação de moedas diferentes e renda sem moeda declarada;
+- recibos de fonte falsos, permissões indisponíveis, domínios oficiais suspeitos ou datas de vigência de lei futuras;
+- contexto de conflito teórico e verificação de residência fiscal em vários países;
+- covariância não finita ou incompatível, validação de premissas do usuário, cronograma tributário mal especificado;
+- reprodução por semente (seed), aritmética da heurística de independência financeira, metas de anuidade, probabilidades geradas pelo modelo protegidas;
+- mudanças de renda, região, ano fiscal ou premissas do modelo disparam revisão; um run_id inalterado permanece estável;
+- portabilidade da pasta da Skill independente, tanto no CLI antigo quanto no novo.
 
-### Not covered and NOT claimed
+### Não coberto e não afirmado
 
-- Live Claude Code and Codex host E2E (separate checklist, **not run**).
-- Live official tax-law fetching/interpretation and audit of actual tax return calculations.
-- Real bank/portfolio integrations, production penetration testing, legal counsel sign-off.
-- Historical forecast calibration, market regime and fat-tail backtesting, empirical retirement success odds.
+- Teste de ponta a ponta ao vivo nos hosts Claude Code e Codex (lista separada, **não executada**).
+- Busca ao vivo e interpretação de leis tributárias oficiais, nem auditoria de declarações de imposto reais.
+- Integrações com bancos ou carteiras reais, teste de penetração em produção, parecer de advogado.
+- Calibração de previsões históricas, backtesting de regimes de mercado e caudas pesadas, probabilidades empíricas de sucesso na aposentadoria.
 
-See `tests/host_e2e/README.md` and `docs/MATURITY_AND_GAPS.md`. Passing local tests is not a professional financial advice certification.
+Veja `tests/host_e2e/README.md` e `docs/MATURITY_AND_GAPS.md`. Passar nos testes locais não equivale a uma certificação de consultoria financeira profissional.

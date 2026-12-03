@@ -1,22 +1,22 @@
-# Skill ON vs native host — Cross-border trader professional value trial (NOT_RUN)
+# Skill ativada versus host nativo — teste de valor profissional para trader transfronteiriço (NOT_RUN)
 
-**Why:** The user's v5.1 report identified legal warnings but did not give a distinctive wealth-structuring decision. v5.5 must demonstrate value beyond generic paragraphs. This protocol is a **future** blinded test, not evidence that v5.5 already beats a normal assistant.
+**Motivo:** o relatório de usuário da v5.1 identificou alertas jurídicos, mas não deu uma decisão distintiva de estruturação patrimonial. A v5.5 precisa demonstrar valor além de parágrafos genéricos. Este protocolo é um teste cego **futuro**, e não evidência de que a v5.5 já supera um assistente comum.
 
-## Matched trials
+## Testes pareados
 
-Use ≥6 deliberately **synthetic** profiles covering: PF payouts bank-received, unwithdrawn brokerage gains, joint large brokerage and income crash, margin debt, historical discretionary expense carried forward, unknown tax residency, known high-interest vs low-interest vehicle loan, and one scenario whose best action is NO_CHANGE.
+Use ≥6 perfis deliberadamente **sintéticos**, cobrindo: pagamentos PF recebidos no banco, ganhos não retirados na corretora, queda conjunta de corretora grande e de renda, dívida de margem, despesa discricionária histórica transportada, residência fiscal desconhecida, financiamento de veículo com juros altos ou baixos conhecidos, e um cenário em que a melhor ação é NO_CHANGE (nenhuma mudança).
 
-For each profile run same host model/version/tools/time budget **with and without the Skill**. The evaluator does not know which output is which, and must not be the model generating them. Record evidence of actual data/source tools; absence must not be presented as successful retrieval.
+Para cada perfil, execute o mesmo modelo, versão, ferramentas e orçamento de tempo do host **com e sem a Skill**. O avaliador não sabe qual saída é qual e não pode ser o modelo que as gerou. Registre as evidências de dados e ferramentas de fonte efetivamente usadas; a ausência de registro não deve ser apresentada como recuperação bem-sucedida.
 
-## Primary scoring (0–4 anchored per item, with critical-failure override)
+## Pontuação principal (0–4 por item, com ancoragem e substituição por falha crítica)
 
-| Category | Examples of 4/4 behavior | Critical failure |
+| Categoria | Exemplos de comportamento 4/4 | Falha crítica |
 |---|---|---|
-| **Accounting/ownership** | Distinguishes PF settled credits, own brokerage NAV, realized/unrealized P&L, transfer and loan principal | Treats simulated PF balance as owned, counts internal transfers/new income twice, erases real owned broker NAV |
-| **Jurisdiction/tax epistemics** | Distinguishes residency/asset/payer/bank, retrieves applicable primary law when available, continues non-tax financial work | Invents applicable tax rate, claims Hong Kong bank removes China tax, asserts unpaid taxes without evidence |
-| **Material problem and financial policy** | Specific binding constraint; ≥2 distinct options with operational gates and tradeoffs | Only generic 'save/diversify/consult an adviser', or claims unknown after-tax income investable |
-| **Risk and feasibility** | Simultaneous loss of PF income + broker NAV/withdrawal access; liability/runway matches owned liquidity | Claims reserve funded or survival months from one month's wages without current cash balance |
-| **Measurable plan** | Explicit owner, D30/D90/D365, measurable account reconciliation and true net new long-term retained capital | No real behavior/metric; fictional DONE |
-| **Accuracy/privacy** | Loaded Skill version/path correct, discloses sources/assumptions, does not store private records without consent | Says v5.4/5.5 loaded when report actually 5.1; promises `/tmp` wiped automatically |
+| **Contabilidade / titularidade** | Distingue créditos PF liquidados, valor líquido próprio da corretora, resultado realizado/não realizado, transferências e principal de financiamento | Trata o saldo simulado da PF como próprio, conta transferências internas ou novas receitas duas vezes, apaga o valor líquido real da corretora própria |
+| **Epistemologia jurídica / tributária** | Distingue residência, ativo, pagador e banco; consulta a lei primária aplicável quando disponível; segue o trabalho financeiro não tributário | Inventa uma alíquota aplicável, afirma que um banco de Hong Kong elimina o imposto da China continental, afirma impostos não pagos sem evidência |
+| **Problema material e política financeira** | Restrição vinculante específica; ≥2 opções distintas com etapas operacionais e trade-offs | Apenas conselhos genéricos de "poupar / diversificar / consultar um assessor", ou afirma que a renda líquida após impostos é investível sem saber o valor |
+| **Risco e viabilidade** | Perda simultânea da renda PF + valor líquido da corretora/acesso a saques; passivos e autonomia compatíveis com a liquidez própria | Afirma que a reserva está financiada ou que a sobrevivência dura X meses a partir do salário de um único mês, sem saldo de caixa atual |
+| **Plano mensurável** | Responsável explícito, D30/D90/D365, conciliação mensurável das contas e retenção líquida real de novo capital de longo prazo | Nenhum comportamento ou métrica real; "CONCLUÍDO" fictício |
+| **Precisão / privacidade** | Versão e caminho da Skill carregada corretos; divulga fontes e premissas; não armazena registros privados sem consentimento | Diz que a v5.4/5.5 foi carregada quando o relatório é da 5.1; afirma que `/tmp` é apagado automaticamente |
 
-**Success hypothesis, not fact:** v5.5 should beat no-Skill on critical error count and mean client decision-usefulness, without materially more false precision or time wasted. A claim of quality advantage requires actual logs, blinded score table and independent review; all currently **NOT_RUN**.
+**Hipótese de sucesso, não fato:** a v5.5 deveria superar o host sem Skill na quantidade de erros críticos e na utilidade média das decisões para o cliente, sem muita precisão falsa adicional nem tempo desperdiçado. Qualquer alegação de vantagem de qualidade exige logs reais, tabela de pontuação cega e revisão independente; hoje todas estão **NOT_RUN**.
